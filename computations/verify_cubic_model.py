@@ -61,8 +61,8 @@ def cubic_equations():
         sp.cancel(coordinate.subs(finite_substitution, simultaneous=True))
         for coordinate in incidence_coords
     ])
-    U, V = x_finite[2:]
-    A5_bar, A6, W7, W8 = (sp.Matrix(row).dot(x_finite) for row in (l5, l6, l7, l8))
+    U, V1 = x_finite[2:]
+    A5_bar, A6, J7, J8 = (sp.Matrix(row).dot(x_finite) for row in (l5, l6, l7, l8))
     A5_bar = sp.cancel(A5_bar / X)
     expected_forms = (
         (sp.Rational(1, 2) - h / 5) * X + 2 * (b + f) / 3 + e * h / 6,
@@ -73,13 +73,13 @@ def cubic_equations():
         -(16 * h / 5 + 7) * X + 14 * b + 6 * e * h - 21 * f,
     )
     for label, form, expected in zip(
-        ("U", "V", "A5/e", "A6", "W7", "W8"),
-        (U, V, A5_bar, A6, W7, W8),
+        ("U", "V1", "A5/e", "A6", "J7", "J8"),
+        (U, V1, A5_bar, A6, J7, J8),
         expected_forms,
     ):
         check(sp.expand(form - expected), 0, f"Finite-chart form {label}")
 
-    finite = sp.expand(e * z**2 - 8 * h * b * U * V - A5_bar * A6 * W7 * W8)
+    finite = sp.expand(e * z**2 - 8 * h * b * U * V1 - A5_bar * A6 * J7 * J8)
     transition = {h: 1 / k, e: k * e, X: k * X, z: z / k}
     infinity = sp.cancel(k * finite.subs(transition, simultaneous=True)).expand()
     return finite, sp.Poly(infinity, *infinity_coordinates, domain=sp.QQ).as_expr()
@@ -134,8 +134,8 @@ def check_singular_charts(finite, infinity):
         check(list(basis), [1], f"Basis on k = 0, {coordinate} = 1")
 
     for label, point in (
-        ("P0", {h: 0, e: 1, b: 0, f: 0, X: 0, z: 0}),
-        ("P1", {h: -5, e: 1, b: 0, f: -1, X: 1, z: 0}),
+        ("o0", {h: 0, e: 1, b: 0, f: 0, X: 0, z: 0}),
+        ("o1", {h: -5, e: 1, b: 0, f: -1, X: 1, z: 0}),
     ):
         check(tuple(equation.subs(point) for equation in finite_jacobian),
               (0,) * len(finite_jacobian), f"Jacobian equations at {label}")
@@ -206,33 +206,33 @@ def check_newton_faces(quartic, prime, expected_constant, expected_edges, expect
 
 
 def check_local_calculations(finite):
-    p0 = four_jet(
+    quartic_o0 = four_jet(
         finite, (0, 0, 0, 0),
         (5 * b - 10 * f + 2 * h, -5 * X + 12 * b - 20 * f + 5 * h,
          -7 * X + 14 * b - 21 * f + 6 * h),
-        -sp.Rational(1, 6), "P0",
+        -sp.Rational(1, 6), "o0",
     )
     check_newton_faces(
-        p0, 19, 17,
+        quartic_o0, 19, 17,
         (s**4 - 9 * s**3 + 3 * s**2 + 7 * s,
          -9 * s**4 + 6 * s**3 + 9 * s**2 - 4 * s,
          3 * s**4 + 4 * s**3 - 5 * s**2),
         (T**3 + 6 * T**2 - 5 * T - 1, T**3 + T**2 - 4 * T - 6, T**3 + 7 * T**2),
-        "P0",
+        "o0",
     )
 
-    p1 = four_jet(
+    quartic_o1 = four_jet(
         finite, (-5, 0, -1, 1),
         (X + f, b, 45 * X + 20 * b + 20 * f - h),
-        sp.Rational(4, 3), "P1",
+        sp.Rational(4, 3), "o1",
     )
     check_newton_faces(
-        p1, 13, 6,
+        quartic_o1, 13, 6,
         (5 * s**4 + 6 * s**3 + 4 * s**2 + 5 * s, 2 * s**4 + 5 * s**2,
          s**4 - s**3 + 2 * s**2 + 5 * s),
         (T**3 + 5 * T**2 + 4 * T + 6, T**3 + 3 * T**2 - T,
          T**3 + 5 * T**2 + 4 * T - 2),
-        "P1",
+        "o1",
     )
 
     # Use units of one quarter to add the three spectra.
@@ -245,7 +245,7 @@ def check_local_calculations(finite):
 
 def check_global_jets():
     """Check the first-jet conditions on the odd double-pole numerators."""
-    rho = sp.Symbol("rho")
+    h1 = sp.Symbol("h1")
     coeffs_a = sp.symbols("A0:3")
     coeffs_b = sp.symbols("B0:3")
     coeffs_c = sp.symbols("C0:2")
@@ -256,10 +256,10 @@ def check_global_jets():
         for factor, block in ((1, coeffs_a), (X, coeffs_b), (b, coeffs_c), (f, coeffs_d))
     )
     jets = (numerator, *(sp.diff(numerator, variable) for variable in (h, X, b, f)))
-    p0 = {h: 0, X: 0, b: 0, f: 0}
-    p1 = {h: rho, X: 1, b: 0, f: -1}
-    jet_map = sp.Matrix([jet.subs(point) for point in (p0, p1) for jet in jets])
-    check(sp.expand(jet_map.jacobian(coefficients).det()), -rho**6,
+    o0 = {h: 0, X: 0, b: 0, f: 0}
+    o1 = {h: h1, X: 1, b: 0, f: -1}
+    jet_map = sp.Matrix([jet.subs(point) for point in (o0, o1) for jet in jets])
+    check(sp.expand(jet_map.jacobian(coefficients).det()), -h1**6,
           "Determinant of the global first-jet conditions")
 
 
