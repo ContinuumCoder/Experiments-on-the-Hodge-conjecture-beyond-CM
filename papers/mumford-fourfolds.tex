@@ -1,0 +1,1052 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[bookmarksnumbered,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pj}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\CH}{CH}
+\DeclareMathOperator{\Cor}{Cor}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hg}{Hg}
+\DeclareMathOperator{\IH}{IH}
+\DeclareMathOperator{\Nm}{N}
+\DeclareMathOperator{\Nrd}{Nrd}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\PGL}{\mathrm{PGL}}
+
+\title{Exceptional Hodge Classes on Mumford Fourfolds}
+\hypersetup{pdftitle={Exceptional Hodge Classes on Mumford Fourfolds}}
+\subjclass[2020]{14C30, 14K22, 14H30, 11G18}
+\keywords{Hodge conjecture, generalized Hodge conjecture, Mumford fourfold, cyclic cover, quaternion algebra}
+
+\begin{document}
+\raggedbottom
+\begin{abstract}
+Let \(F\) be a totally real cubic field and \(D/F\) a quaternion algebra split at exactly one real place, with split corestriction to \(\Q\). If \(F(i)\) or \(F(\sqrt{-3})\) embeds in \(D\), we prove the rational Hodge conjecture on every power of every fiber of the classical Mumford family attached to \((F,D)\). This includes all such data unramified at finite places. We use an exterior cube of the first cohomology of an auxiliary abelian sixfold, tensored with two CM elliptic factors and Tate-twisted to weight one. This realization lets us contract the three standard representations independently and gives cycles spanning the two exceptional directions on the square of a non-CM fiber. We also allow mixed products with CM abelian varieties, Weil fourfolds of arbitrary discriminant, and generalized Kummer varieties. We prove the generalized Hodge conjecture for self-powers. For relative powers over the corresponding compact Shimura curves we prove the ordinary and generalized Hodge conjectures, the Lefschetz standard conjecture, and the rational Tate conjecture over number fields.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+In 1969 Mumford constructed families of abelian fourfolds on Shimura curves whose non-CM members \(A\) have rational endomorphism algebra \(\Q\). Their Hodge group is strictly smaller than the symplectic group of the polarization, which in this case is the Lefschetz group. The example shows that scalar endomorphisms can coexist with Hodge tensors on powers beyond the symplectic invariants \cite{mumford,moonen-zarhin,moonen-zarhin-low}. On the square, the Hodge classes in the Künneth summand \(H^2(A)\otimes H^2(A)\) form a four-dimensional space. Products of divisors span two dimensions there. The remaining quotient is the two-dimensional space of exceptional classes studied in this paper.
+
+Proposition~\ref{sixfold} uses cyclic covers to realize the normalized exterior cube of an auxiliary abelian sixfold by correspondences. Its summand with three distinct embeddings of the cubic field gives a split algebraic realization of \(H^1(A)\) that separates the three two-dimensional factors in its complex tensor decomposition. Section~\ref{invariant-tensors} pairs these factors independently across copies of \(H^1(A)\). At a non-CM period the contractions give the two exceptional directions on the square and generate the Hodge tensors in every tensor degree. The split corestriction forces the negative determinant of the auxiliary sixfold's Hermitian form to be a norm from the chosen imaginary quadratic field. This is the hypothesis of Proposition~\ref{sixfold}.
+
+Moonen and Zarhin showed that divisors generate the Hodge classes on a single non-CM Mumford fourfold \cite[Theorem~2.11]{moonen-zarhin}. Markman's 2025 theorem on Weil classes gives the Hodge conjecture for every abelian fourfold \cite[Corollary~1.6.1]{markman-weil}. The exceptional classes above occur on the eight-dimensional variety \(A^2\). Prior constructions of exceptional cycles on non-CM abelian varieties include Schoen's Weil classes and the work of Floccari and Fu on powers of Weil fourfolds of discriminant one \cite{schoen,ff-weil}. Van Hoften and Sempliner give a proof for CM abelian varieties following the OpenAI preprint released on October 6, 2026. We use the theorem in their revised preprint for the CM factors of the products below \cite{openai-cm,vanhoften-sempliner}.
+
+Bhattacharjee and Bhattacharya construct algebraic real multiplication on associated K3 surfaces for the cubic fields \(\Q(\zeta_7)^+\) and \(\Q(\zeta_9)^+\), with quaternion algebra ramified only at the two compact real places \cite[Theorem~14]{bhattacharjee-bhattacharya-sixfold}. Their sixfold construction identifies a line of Hodge tensors over the cubic field. These tensors compare two copies of a nine-dimensional representation, one in the tensor square of \(H^1\) of the Mumford fourfold and the other in \(H^2\) of the sixfold. An algebraic generator implies the Hodge conjecture on every power of the Mumford fourfold. At a very general point, the conjecture for mixed powers of the two varieties is equivalent to algebraicity of this generator. When the degree-six CM field is the compositum of the cubic field and an imaginary quadratic field, they prove algebraicity of the generator on a countable dense set of CM points \cite[Theorem~7]{bhattacharjee-bhattacharya-sixfold}.
+
+A \emph{classical Mumford datum} is a pair \((F,D)\) consisting of a totally real cubic field \(F\) and a quaternion algebra \(D/F\) split at exactly one real place, with split corestriction \(\Cor_{F/\Q}D\). The group \(G_D=\Res_{F/\Q}\SL_1(D)\) acts on the eight-dimensional standard module of the corestriction. After extending scalars to \(\C\), this module is the tensor product of the two-dimensional standard representations of the three \(\SL_2\) factors. It defines the family of polarized weight-one Hodge structures on the corresponding Shimura curve \cite{mumford,noot}. A \emph{period} specifies the Hodge structure at a point of this curve. A \emph{classical Mumford fourfold} of the datum \((F,D)\) is an abelian variety in the corresponding isogeny family, at any period and any level, including the CM points.
+
+\begin{theorem}\label{main}
+Let \(A_1,\ldots,A_s\) be classical Mumford fourfolds over \(\C\). For each datum \((F_j,D_j)\), assume that one of \(F_j(i)\) and \(F_j(\sqrt{-3})\) embeds in \(D_j\) as an \(F_j\)-algebra. Let \(A_{\mathrm{CM}}\) be any CM abelian variety. Then the rational Hodge conjecture holds on
+\[
+   A_1^{r_1}\times\cdots\times A_s^{r_s}\times A_{\mathrm{CM}}
+   \qquad (r_1,\ldots,r_s\geq 0).
+\]
+Every self-power of each \(A_j\) satisfies the generalized Hodge conjecture. For varieties defined over number fields, the asserted mixed products satisfy the rational Tate conjecture.
+\end{theorem}
+
+By the quaternion embedding criterion, the field hypothesis is equivalent to one of the two indicated extensions remaining a field at every ramified place of \(D\). In particular it holds for every datum unramified at finite places. Example~\ref{ramification-example} gives data with finite ramification satisfying the hypothesis, as well as a datum where it fails. Example~\ref{exceptional-cycle} gives cycles spanning the two exceptional directions.
+
+Theorem~\ref{mixed-weil} adjoins independently chosen Weil fourfolds of arbitrary discriminant and projective generalized Kummer varieties to these products. Theorem~\ref{relative} uses the fiber cycles to prove the ordinary and generalized Hodge conjectures and the Lefschetz standard conjecture for relative powers over compact Mumford Shimura curves satisfying the field hypothesis. These relative powers satisfy the rational Tate conjecture over number fields. Appendix~\ref{even-conductors} constructs the normalized exterior square and cube for an eight-point cyclic family in every even degree.
+
+All cohomology is rational Betti cohomology unless otherwise specified. We write \(N^rH^j(X)\) for geometric coniveau. The generalized Hodge conjecture asks that every rational Hodge substructure of level at most \(j-2r\) lie in \(N^rH^j(X)\) \cite{grothendieck}. A split algebraic realization means that both the inclusion and a cohomological left inverse are induced by algebraic cycles with rational coefficients. A field action on \(H^1\) of an abelian variety is understood up to isogeny. After extending coefficients, an embedding of the field labels the corresponding eigenspace. A slot is a specified position in a tensor product. The Hodge circle acts by \(z^{p-q}\) on the \((p,q)\)-part for \(z\in\mathrm U(1)\). In the Mumford representation it acts through the factor at the split real place, which we call the active factor.
+
+\section{The middle exterior power of the auxiliary sixfold}
+
+Let \(K=\Q(i)\) or \(\Q(\sqrt{-3})\). Let \(B\) be a polarized abelian sixfold with compatible \(K\)-action and Hermitian form \(h_K\). Suppose \(V=H^1(B)\) has \(K\)-signature \((1,5)\) at a chosen embedding. Let \(E_K\) be an elliptic curve with CM by \(K\), with the action chosen so that \(L=H^1(E_K)\) is holomorphic at the same embedding. Define the normalized exterior cube by
+\[
+    \mathcal W(B)=\left(\bigwedge\nolimits_K^3 V
+                      \otimes_K L^{\otimes_K2}\right)(2).
+\]
+The separability projectors for \(K\) and the antisymmetrizer specify this substructure of \(H^5(B^3\times E_K^2)(2)\).
+
+\begin{proposition}\label{sixfold}
+If \(-\det_K h_K\) is in \(\Nm_{K/\Q}(K^\times)\), then \(\mathcal W(B)\) has a split algebraic realization as the first cohomology of an abelian variety.
+\end{proposition}
+
+We prove the Gaussian case first. For the Eisenstein case we use the degree-six member of the cyclic family in Appendix~\ref{even-conductors} and compute its Hermitian determinant and period differential in Section~\ref{eisenstein-periods}.
+
+\subsection{The Gaussian quotient}\label{gaussian-quotient}
+
+Let \(p_1,\ldots,p_8\) be distinct finite points of \(\Pj^1\). Consider the smooth models of
+\[
+ C:\ w^4=\prod_{j=1}^8(t-p_j),\qquad
+ E_0:\ y_0^2=x_0^3+x_0,\qquad
+ E_g:\ z_g^4=s^3(s-1)^3.
+\]
+The summand \(H\subset H^1(C)\) for characters of order four has \(K\)-rank six. The holomorphic forms on its two labels are spanned by \(dt/w\) and \(t^jdt/w^3\) for \(0\leq j\leq4\), respectively. The first space has eigenvalue \(-i\) for \(w\mapsto iw\). On \(E_0\) use \(\epsilon(x_0,y_0)=(-x_0,iy_0)\), which acts on the holomorphic differential with eigenvalue \(i\). The branch exponents of \(E_g\) at \(0,1,\infty\) are \((3,3,2)\), so it has genus one by Riemann--Hurwitz. The differential \(ds/z_g\) is holomorphic and has eigenvalue \(-i\). Choose the \(K\)-actions on \(H^1(E_0)\) and \(H^1(E_g)\) by \(\epsilon^{-1}\) and the deck generator, respectively. Both elliptic structures have their holomorphic line at the embedding where \(H^{1,0}\) has dimension one.
+
+Put \(P=C^3\times E_0\times E_g\). The group
+\[
+     G=(\Z/4\Z)^4\rtimes\mathfrak S_3
+\]
+acts on \(P\). An element \((j_1,j_2,j_3,j_4)\) rotates the three roots \(w_r\) by \(i^{j_r}\) and \(z_g\) by \(i^{j_4}\), and acts on \(E_0\) by \(\epsilon^{j_1+j_2+j_3+j_4}\). The symmetric group permutes the three copies of \(C\) and the first three cyclic group factors. Write \(\Pj^3=\operatorname{Sym}^3\Pj^1\), and let \(L_j\) be the incidence plane of degree-three divisors containing \(p_j\). Put \(P_4=\prod_{j=1}^4L_j\), \(Q_4=\prod_{j=5}^8L_j\). The quotient \(P/G\) has the function field of
+\begin{equation}\label{gauss-weierstrass}
+ W:\qquad  Y_W^2=X_W^3+
+ P_4Q_4s^3(s-1)^3X_W
+\end{equation}
+over \(\Pj^3\times\Pj^1_s\). Set \(\xi=w_1w_2w_3z_g\), \(X_W=\xi^2x_0\), and \(Y_W=\xi^3y_0\). Both functions are \(G\)-invariant. Over the cover obtained by ordering the three points and adjoining the four roots, \(x_0=X_W/\xi^2\) and \(y_0=Y_W/\xi^3\) recover the generic elliptic fiber. This identifies the invariant function field.
+
+The primitive character condition for the four matching rotations selects the same \(K\)-label on the three \(C\) factors and on the two oriented elliptic factors. In degree one on each curve the permutation action includes the Koszul sign, so its invariant part is the indicated exterior cube. Let \(\Pi\) be the projector on the resulting weight-five substructure
+\begin{equation}\label{target-five}
+  V_P=\bigwedge\nolimits_K^3 H\otimes_K H^1(E_0)\otimes_K H^1(E_g)
+  \subset H^5(P).
+\end{equation}
+It is algebraic and consists of the types \((3,2),(2,3)\). The automorphism \(\epsilon^2\) on the \(E_0\) factor commutes with \(G\) and induces the involution \(\iota\) given by \(Y_W\mapsto -Y_W\). The image of \(V_P\) on a smooth model of \(W\) is odd for \(\iota\).
+
+Let \(Z=P/G\) and let \(W'\to Z\) be a smooth projective resolution preserving the smooth locus over the branch-free base. Write \(\rho:P\dashrightarrow W'\) for the quotient correspondence. It satisfies
+\begin{equation}\label{trace}
+     \Pi \rho^*\rho_*\Pi=|G|\Pi.
+\end{equation}
+For an invariant class write \(\alpha=f_G^*\beta\), where \(f_G:P\to Z\) is the quotient map, by rational cohomological transfer. Take a common graph resolution with maps \(p:P'\to P\), \(q:P'\to W'\), and \(r:W'\to Z\). The degree formulas give \(q_*p^*\alpha=|G|r^*\beta\) and \(p_*q^*r^*\beta=\alpha\). This establishes \eqref{trace}, including over repeated unramified roots.
+
+Over the open base avoiding the eight incidence planes and \(s=0,1,\infty\), the quotient is the smooth elliptic family in \eqref{gauss-weierstrass} with its section at infinity. On the ordered base the fourth roots are locally units and the descended variables identify the matching quotient with a smooth elliptic fibration. Permutations act on the ordered base and fix the fiber coordinates. Thus repeated unramified roots belong to the same smooth quotient chart. The projected pullback of a cohomology class supported over the complement of this base is zero. The graph lies over the common base map, so the pullback is supported on the inverse images of the branch loci in \(P\). Each is a union of product divisors with one curve coordinate fixed, and its Gysin images are killed by that coordinate's degree-one projector.
+
+\subsection{The compact fixed-parameter models}
+
+Write \(x_j=L_j\) for \(1\leq j\leq4\) and \(L_j=\sum_{i=1}^4c_{ji}x_i\) for the remaining planes. For \([u:v]\) use the linear substitution
+\[
+ \begin{aligned}
+ x_1&=a(u-v), & x_2&=bv, & x_3&=U=\ell u+d_0v, & x_4&=V_1=eu+fv.
+ \end{aligned}
+\]
+Here
+\[
+ \ell=-\frac{c_{61}a+c_{64}e}{c_{63}},
+ \qquad d_0=\frac{c_{51}a-c_{52}b-c_{54}f}{c_{53}}.
+\]
+This gives \(L_5=A_5u\), \(L_6=A_6v\) and \(L_j=J_j\) for \(j=7,8\), where \(J_j\) is the evaluated linear form. We use configurations with \(c_{53}c_{63}(c_{53}c_{64}-c_{54}c_{63})\ne0\). Evaluation is invertible for \(uv(u-v)\ne0\) by its determinant
+\[
+ -\frac{uv^2(u-v)(c_{53}c_{64}-c_{54}c_{63})}{c_{53}c_{63}}.
+\]
+These conditions hold on a nonempty open of the ordered configurations.
+
+In the homogeneous \(s\)-coordinate \([u:v]\), start from \(s=u/v\) and multiply the affine coefficient from \(E_g\) by \(v^8\), with corresponding Weierstrass coordinate changes \(X_W\mapsto v^4 X_W\) and \(Y_W\mapsto v^6 Y_W\). The homogeneous factor from \(E_g\) is \(u^3(u-v)^3v^2\). The factors from \(x_1,x_2,L_5,L_6\) give \(u(u-v)v^2\). Dividing the homogenized \(X_W\) by \((uv(u-v))^2\) and \(Y_W\) by \((uv(u-v))^3\) gives coordinates \(x,y\) with
+\[
+  y^2=x^3+abA_5A_6UV_1J_7J_8 x.
+\]
+Take \(c=x/(abUV_1)\), \(n=y/(abUV_1)\). We then obtain
+\begin{equation}\label{fixed-gauss}
+  n^2=c(c^2abUV_1+A_5A_6J_7J_8).
+\end{equation}
+For a fixed \(c\ne0\), divide \(n\) by \(\sqrt c\). The result is the equation in Section~\ref{sec:cubic-intersection} with \(\lambda=c^2\). To form the compact cubic model put \(h=a/e\). In \(v=1\) the cubic coordinates are \(X=eu\), \(z=n/e\), and the transition over the \(h\)-line is
+\[
+  k=1/h,\qquad (e_\infty,b,f,X_\infty,z_\infty)
+                  =(he,b,f,hX,z/h).
+\]
+The scalar identification is regular on both compact charts, commutes with \(\iota\), and gives a family isomorphism after the finite étale base change adjoining \(\sqrt c\). Lemma~\ref{lem:fixed-c-tate} therefore gives the odd Tate property and the two horizontal singular sections on a nonempty open of Gaussian configurations and parameters.
+
+We verify rational connectedness for all fibers that meet the regular chart. In the original coordinates one has
+\begin{equation}\label{fixed-original}
+ X_W=cP_4s^2(s-1),
+ \qquad
+ \left(\frac{Y_W}{P_4s^2(s-1)}\right)^2
+    =c\,s(s-1)(c^2P_4s+Q_4(s-1)).
+\end{equation}
+For every nonzero \(c\), the general \(s\)-fiber is a double cover of \(\Pj^3\) branched along a smooth quartic of the pencil \(P_4,Q_4\). Away from the base locus this follows from Bertini. At a base point at most three incidence planes meet because any four distinct incidence planes are independent. If one factor from each product vanishes, the gradients are independent. If one product has two vanishing factors, the other has one and its gradient is nonzero. Thus a general quartic of the pencil is smooth. Its double solid is Fano, and rational connectedness of the fixed-\(c\) smooth models and of the total smooth fivefold follows from \cite{ghs}. At \(c=0\) the component meeting the original smooth elliptic open is the rational two-torsion section \(X_W=Y_W=0\). At \(c=\infty\) it is the rational section at infinity.
+
+\subsection{The odd intersection cohomology of the cubic model}
+\label{sec:cubic-intersection}
+
+Write \(\lambda\) for the coefficient of \(abUV\) in the equation
+\[
+ n^2=\lambda abUV+A_5A_6W_7W_8 ,
+\]
+with the linear forms from the line-graph substitution, denoting
+\(V_1,J_7,J_8\) by \(V,W_7,W_8\) in this proof. The involution changes
+the sign of \(n\). In the following argument \(\lambda\) is a free
+parameter, so the conclusion also applies after a dominant
+reparametrization of its line.
+
+\begin{lemma}\label{lem:fixed-c-tate}
+For a nonempty Zariski-open set of pairs consisting of an ordered
+eight-point configuration and \(\lambda\), the compact cubic model
+\(Z_\lambda\) has two isolated singularities and
+\(IH^4(Z_\lambda,\mathbb Q)^-\) is of type \((2,2)\).
+The superscript is the negative eigenspace for the sign of \(n\).
+\end{lemma}
+
+\begin{proof}
+\medskip
+\noindent\emph{The equations and singular points.}
+Put \(h=a/e\), \(X=eu\), \(z=n/e\) on \(v=1\). Write
+\(\overline A_5=A_5/e\), which is linear in \(h\), and now
+evaluate \(U,V,A_6,W_7,W_8\) at \(u=X/e,\ v=1,\ a=he\).
+Each of these is linear in \(e,b,f,X\), with coefficients in
+\(\mathbb C[h]\). The compact cubic equation over the \(h\)-line is
+\begin{equation}\label{eq:ih-cubic-finite}
+ F=e z^2-\lambda hbUV-\overline A_5A_6W_7W_8=0 .
+\end{equation}
+Its ambient fivefold \(Y\) is the projective bundle on the \(h\)-line
+completed by the chart \(k=1/h\), with fiber coordinate transition
+\[
+ (e_\infty,b_\infty,f_\infty,X_\infty,z_\infty)
+   =(he,b,f,hX,z/h).
+\]
+In that chart the equation is \(F_\infty=F/h\), expressed in the new
+coordinates. It is regular because \(k\overline A_5\)
+is regular and every occurrence of \(h\) in a linear form is
+multiplied by \(e\) or \(X\). The involution is \(z\mapsto-z\).
+
+Use the configuration \(p_i=i-1\), \(1\leq i\leq8\), and
+\(\lambda=8\). The four rows of coefficients of \(L_5,\dots,L_8\)
+in \(x_1,\dots,x_4\) follow by degree-three Lagrange interpolation.
+They are
+\[
+ (-1,4,-6,4),\quad (-4,15,-20,10),\quad
+ (-10,36,-45,20),\quad (-20,70,-84,35).
+\]
+Consequently the forms in \eqref{eq:ih-cubic-finite} are
+\begin{align*}
+ U&=(1/2-h/5)X+2(b+f)/3+eh/6, & V&=X+f,\\
+ \overline A_5&=1+h/5, & A_6&=(5b+2eh-10f)/3,\\
+ W_7&=-(h+5/2)X+6b+(5/2)eh-10f,\\
+ W_8&=-(16h/5+7)X+14b+6eh-21f.
+\end{align*}
+The singularities are, with \(e=1\),
+\begin{equation}\label{eq:ih-cubic-points}
+ (h,X,b,f,z)=(0,0,0,0,0),\qquad (-5,1,0,-1,0).
+\end{equation}
+Here is an exact arithmetic check. On the \(e=1\) chart,
+\(\partial_z F=0\) forces \(z=0\). When \(s=X\) is different from
+\(0,1\), the line-graph map to \(\mathbb P^3\times(\mathbb A^1
+\setminus\{0,1\})\) is an isomorphism onto an open. After
+multiplication by a unit, the equation for the branch divisor there
+is \(\lambda sP_4+(s-1)Q_4=0\). Its \(s\)-derivative forces
+\(P_4=Q_4=0\) at a singular point. At such a point at most three
+of the incidence planes meet. If one factor of each product vanishes
+they have independent differentials. If two factors of one
+product vanish, the other product has nonzero differential.
+The branch divisor is therefore smooth on this open.
+
+The remaining checks are the following polynomial divisions over
+\(\mathbb Q\). For a polynomial \(G\) in a list \(\mathbf y\), let
+\(J(G;\mathbf y)\) denote the list consisting of \(G\) and its first
+partial derivatives in \(\mathbf y\). Put
+\[
+\begin{aligned}
+ J_0&=J(F;h,e,b,f,X,z),&
+ J_\infty&=J(F_\infty;k,e,b,f,X,z),\\
+ J_e&=J(F|_{e=0};h,b,f,X).
+\end{aligned}
+\]
+In every row take the reduced
+Gr\"obner basis in graded reverse lexicographic order, using the
+displayed variable order with the specialized variables omitted.
+The symbol \(\operatorname{rem}\) denotes the remainder of division
+by this basis.
+\begin{center}
+\begin{tabular}{ll}
+Input in the indicated chart & Output\\[2pt]
+\(J_0|_{e=1,\ X=z=0}\)
+  & \(\operatorname{rem}(h^4,b^4,f^4)=(0,0,0)\)\\
+\(J_0|_{e=X=1,\ z=0}\)
+  & \(\operatorname{rem}((h+5)^4,b^4,(f+1)^4)=(0,0,0)\)\\
+\(J_e|_{w=1}\), \(w=b,f,X\)
+  & basis \((1)\) in each chart\\
+\(J_\infty|_{k=z=0,\ e=1}\)
+  & basis \((1)\)\\
+\(J_\infty|_{k=0,\ w=1}\), \(w=b,f,X,z\)
+  & basis \((1)\) in each chart .
+\end{tabular}
+\end{center}
+In the last two rows the fiber coordinates are the infinity
+coordinates, and
+\(F_\infty=kF(1/k,ke,b,f,kX,z/k)\) in variable order
+\((h,e,b,f,X,z)\) for \(F\). The table can be reproduced by the
+following procedure, which also specifies the input for the
+unit-ideal checks: expand \(F_\infty\) by the displayed substitution
+and cancel powers of \(k\). For each row form the derivative list
+before setting the chart variables. Run the ordinary Buchberger
+algorithm over \(\mathbb Q\) on the specialized list, and reduce each
+polynomial in the output column by the resulting basis. In the
+first two rows the reduced bases each have seven elements. In
+the \(e=0\) slice the point with \(b=f=X=0\) is smooth since
+\(\partial_e F=z^2\) there and \(z\ne0\). In the \(k=0,e=1\) chart
+\(\partial_z F_\infty=0\) forces \(z=0\).
+These divisions exhaust the complement of the open just considered.
+The two points in \eqref{eq:ih-cubic-points} satisfy the Jacobian
+equations by substitution.
+
+\medskip
+\noindent\emph{The local spectrum.}
+In the chart \(e=1\) the local equation is \(z^2+g\). The cubic
+part of \(g\) is \(\kappa pqr\), where the following rows use
+coordinates \(h,b,f,X\) translated to the indicated point:
+\[
+ P_0:\quad
+ \begin{aligned}[t]
+ \kappa&=-1/6,\\
+ p&=5b-10f+2h,\\
+ q&=-5X+12b-20f+5h,\\
+ r&=-7X+14b-21f+6h,
+ \end{aligned}
+ \qquad
+ P_1:\quad
+ \begin{aligned}[t]
+ \kappa&=4/3,\\
+ p&=X+f,\\
+ q&=b,\\
+ r&=45X+20b+20f-h.
+ \end{aligned}
+\]
+In both cases take \(t=h+p+q+r\) as the fourth coordinate.
+A coordinate substitution with identity linear part removes from
+the quartic part all monomials involving at least two of \(p,q,r\):
+a summand \(pqB_2\) is removed by \(r\mapsto r-B_2/\kappa\),
+where \(B_2\) is quadratic, and likewise for the other two pairs.
+Allocate a summand divisible by \(pqr\) to just one pair.
+The substitutions may be made simultaneously. What remains in degree
+four has the form
+\[
+ t^4\bigl(D+P_p(p/t)+P_q(q/t)+P_r(r/t)\bigr),\qquad P_w(0)=0.
+\]
+For the check of nondegeneracy, the following table supplies the
+coefficients after reduction modulo the indicated prime. They are
+obtained by taking the quartic part of \eqref{eq:ih-cubic-finite}
+after the displayed linear substitution and discarding the mixed
+monomials. The denominators are prime to the respective primes.
+\[
+\begin{array}{c|c|l|l}
+ &w & P_w(s)&R_w(T)\\ \hline
+ P_0& p&s^4-9s^3+3s^2+7s&T^3+6T^2-5T-1\\
+ &q&-9s^4+6s^3+9s^2-4s&T^3+T^2-4T-6\\
+ &r&3s^4+4s^3-5s^2&T^3+7T^2\\ \hline
+ P_1&p&5s^4+6s^3+4s^2+5s&T^3+5T^2+4T+6\\
+ &q&2s^4+5s^2&T^3+3T^2-T\\
+ &r&s^4-s^3+2s^2+5s&T^3+5T^2+4T-2
+\end{array}
+\]
+\(P_0\) uses prime \(19\) and \(D=17\), while \(P_1\) uses prime
+\(13\) and \(D=6\). The column \(R_w(T)\) gives the monic constant
+multiple of \(\operatorname{Res}_s(P_w'(s),T-P_w(s))\) in the
+respective finite field. The remainders at \(T=-D\) are all
+nonzero. The three pairwise
+gcds \(\gcd(R_w(T),R_{w'}(-D-T))\) for \(w\ne w'\) are \(1\) in
+each row. In particular the same nonvanishing tests hold in
+characteristic zero.
+
+The Newton vertices for \(g\) are those of \(pqr,p^4,q^4,r^4,t^4\).
+The three compact facets have weight vector
+\((1/2,1/4,1/4,1/4)\), with \(1/2\) on \(p,q,r\), respectively.
+Terms of degree at least five have weight greater than one for
+each vector. On a face containing \(pqr\), differentiation with
+respect to the variable of weight \(1/2\) gives a nonzero monomial
+on the torus. A face containing \(z^2\) is handled by
+differentiation in \(z\). Among the other compact faces, the only
+ones requiring a check are the edges in variables \(w,t\) and
+the triangles in variables \(w,w',t\). Their equations after
+setting \(t=1\) are \(D+P_w(w)\) and
+\(D+P_w(w)+P_{w'}(w')\). The remainder and gcd tests above exclude a
+critical zero in both cases. By the weighted Euler identity, a
+vanishing face gradient would give such a critical zero. Pure
+powers and the other binomial
+faces are nondegenerate. This proves convenience and
+nondegeneracy for \(z^2+g\).
+
+By the Newton spectrum theorem
+\cite[Theorem~(5.7)]{steenbrink-newton}, the spectrum agrees with
+that of \(z^2+t^4+pqr+p^4+q^4+r^4\). In the convention of positive
+spectral numbers the spectrum of \(pqr+p^4+q^4+r^4\) is
+\(1,2\) together with three copies of
+\(1+1/4,1+2/4,1+3/4\)
+\cite[\S2, Example 3]{steenbrink-spectrum}. Adding the spectra
+of \(z^2\) and \(t^4\) by Thom--Sebastiani gives
+\begin{equation}\label{eq:ih-spectrum}
+\begin{array}{c|rrrrrrr}
+ \alpha&7/4&2&9/4&5/2&11/4&3&13/4\\ \hline
+ \text{multiplicity}&1&4&7&9&7&4&1.
+\end{array}
+\end{equation}
+
+For general parameters the two prescribed points persist as
+\((h,X,b,f,z)=(0,0,0,0,0)\) and \((\rho,1,0,-1,0)\), where
+\(\rho\) is the root of \(\overline A_5\), nonzero on a
+configuration open. Indeed all four \(x_i\) vanish there.
+At the first point the cubic term of \(g\) is the product of the
+linear parts of \(A_6,W_7,W_8\), times
+\(-\overline A_5(0)\). At the second it is the product of \(b\)
+and the linear parts of \(U,V\), times \(-\lambda\rho\).
+Thus the cubic factors and the choice of a fourth coordinate
+vary algebraically on an open, as do the quadratic substitutions
+above. Nondegeneracy is open by the edge and triangle tests, and
+the spectrum \eqref{eq:ih-spectrum} persists on an open.
+In particular the Milnor number stays \(33\) at each section.
+Conservation of local intersection multiplicities of the five
+gradient equations then excludes another critical point converging
+to either section. The relative singular scheme is proper over
+the parameter space. The closure of its complement of the two
+sections has empty fiber over the displayed configuration and
+\(\lambda=8\), by this conservation statement and the chart
+checks. Removing its closed image gives the desired two-section
+singular locus on a nonempty Zariski-open set.
+
+\medskip
+\noindent\emph{The local Hodge filtration.}
+Use increasing indices for left \(\mathcal D\)-modules and
+decreasing indices for Hodge structures. For the local equation
+\(f=z^2+g\) write \(\mathfrak m\) for the maximal ideal. On each compact
+Newton facet the sum of the weights is \(7/4\), with weight \(1/2\)
+on \(z\) and on one of \(p,q,r\), and \(1/4\) on each remaining
+variable. The shifted Newton weight of \(1\) is therefore \(7/4\),
+and that of each nonconstant monomial is at least \(2\).
+The Newton formula for Hodge ideals
+\cite[Corollary~2.8]{jung-kim-saito-yoon} now gives \(I_0(f)=\mathcal O\).
+Its term of order zero in \(I_1(f)\) is exactly \(\mathfrak m\).
+The other terms are generated by \(f\partial_i a-(\partial_i f)a\)
+for local functions \(a\) of shifted Newton weight at least one.
+They lie in \(\mathfrak m\) since \(f\) is singular at the origin.
+Thus \(I_1(f)=\mathfrak m\), so the double-pole numerators for the
+complement vanish at the point.
+
+The point quotient of
+\(\mathcal O(*f)/\mathcal O\) by the module underlying
+\(IC^H_{f=0}(-1)\) imposes four further conditions. Indeed it is
+the point direct image, denoted by \(Q\), of
+\[
+ H_{\rm pt}=\operatorname{coker}\!\left(
+ N:H^4(F_{\rm Mil},\mathbb Q)_1\longrightarrow
+   H^4(F_{\rm Mil},\mathbb Q)_1(-1)\right)
+\]
+by \cite[(3.2.3)--(3.2.5)]{saito-hodge-filtration}, where
+\(F_{\rm Mil}\) is the Milnor fiber and \(N\) is the logarithm of
+unipotent monodromy. The multiplicities at spectral numbers \(1\)
+and \(2\) give \(F^4 H^4(F_{\rm Mil})_1=0\) and
+\(\dim F^3H^4(F_{\rm Mil})_1=4\). By strictness for \(N\),
+\(F^5 H_{\rm pt}=0\) and \(\dim F^4 H_{\rm pt}=4\). The
+point direct-image formula in ambient dimension five
+\cite[(1.5.3)]{saito-hodge-filtration} now gives \(F_0Q=0\) and
+\(F_1Q\) of dimension four, annihilated by \(\mathfrak m\).
+The surjection from double-pole numerators to \(F_1Q\) therefore
+annihilates \(\mathfrak m^2\). It also annihilates \(z\) since
+\(z/f^2=-\tfrac12\partial_z(1/f)\) and simple poles already map to
+zero. Thus it induces an isomorphism
+\[
+ \mathfrak m/((z)+\mathfrak m^2)\ \simeq\ F_1Q .
+\]
+The intersection condition is the vanishing of the four first
+derivatives in the directions other than \(z\).
+
+\medskip
+\noindent\emph{Global jets.}
+Write \(\Omega_0,\Omega_\infty\) for the homogeneous volume
+forms on the two projective bundle charts (the Euler contraction
+of the exterior product of the five coordinate differentials).
+The transition has determinant \(h\), and \(dh=-h^2dk\), so
+\(\Omega_0\wedge dh/F^2=-h^{-1}\Omega_\infty\wedge
+dk/F_\infty^2\). The global double-pole numerators consequently
+have the form
+\[
+\begin{gathered}
+ eA(h)+XB(h)+bC(h)+fD_1(h)+zE,\\
+ \deg A,\deg B\leq2,\quad
+ \deg C,\deg D_1\leq1,\quad E\ \text{constant}.
+\end{gathered}
+\]
+The sign involution negates the volume form. Hence its negative
+eigenspace consists of the \(z\)-free numerators.
+
+Set \(U_Y=Y\setminus Z_\lambda\).
+The relative cotangent sequence has the fiberwise terms
+\(\Omega^4_{\mathbb P^4}(3)=\mathcal O_{\mathbb P^4}(-2)\)
+and \(\Omega^3_{\mathbb P^4}(3)\) in
+\(\Omega_Y^4(Z_\lambda)\). Both are acyclic by Bott's formula.
+The \(F^4\) filtered de Rham complex of
+\(\mathcal O_Y(*Z_\lambda)\) has just
+\(\Omega_Y^4(Z_\lambda)\) and
+\(K_Y(2Z_\lambda)\otimes I_{\{P_0,P_1\}}\) in degrees \(4,5\),
+by the local ideal calculation. Strictness and acyclicity
+identify \(F^4H^5(U_Y)\) with global double-pole numerators
+vanishing at the two points. The support sequence gives
+\(F^4H^5(U_Y)\simeq F^4H^6_{Z_\lambda}(Y)\), since \(H^5(Y)=0\)
+and \(F^4H^6(Y)=0\) by the projective bundle formula. By the
+intersection-module sequence used above,
+\(IH^4(Z_\lambda)(-1)\) is the kernel in \(H^6_{Z_\lambda}(Y)\)
+of the map to the point Hodge structures. On \(F^4\) this map
+is the pair of first-jet maps just computed: the filtered de
+Rham complex of each point quotient contributes only
+\(K_Y\otimes F_1Q\) in degree \(5\) since \(F_0Q=0\).
+
+On \(e=1\), the value and four first derivatives of the odd
+numerator at \(P_0\) give
+\(A(0)=A'(0)=B(0)=C(0)=D_1(0)=0\). At
+\(P_1=(\rho,1,0,-1,0)\), the \(b,f\) derivatives give
+\(C(\rho)=D_1(\rho)=0\), hence \(C=D_1=0\). The \(X\) derivative
+gives \(B(\rho)=0\), then the value gives \(A(\rho)=0\), so
+\(A=0\). The \(h\) derivative gives \(B'(\rho)=0\), hence
+\(B=0\) as well. We obtain \(F^3IH^4(Z_\lambda,\mathbb C)^-=0\)
+after undoing the Tate twist. Purity and conjugation give the
+assertion. The cubic model and the calculation of its odd intersection
+cohomology originate in \cite[\S\S2--4]{eisenstein-cubic}.
+\end{proof}
+
+\subsection{Transfer of support}\label{transfer-support}
+
+\begin{lemma}\label{support-over-curve}
+Let \(f:X\to\mathbb P^1\) be a projective morphism from a smooth projective fivefold, with \(H^3(X)=N^1H^3(X)\). Let \(\iota\) be an involution of \(X\) over the base. Suppose that \(f\) is smooth over a nonempty affine open \(S\), that the Hodge conjecture holds in degree four on its fibers there, and that there are divisors \(E_j\subset X_S\) smooth and proper over \(S\), with \(\iota\) preserving their union. On \(S\), set
+\[
+ \mathcal V=(R^4 f_*\Q)^-,\qquad
+ \mathcal K=\sum_j\operatorname{im}\bigl(R^2(f|_{E_j})_*\Q(-1)\longrightarrow\mathcal V\bigr),
+ \qquad \mathcal L=\mathcal V/\mathcal K .
+\]
+The indicated maps are Gysin followed by odd projection. Assume that \(\mathcal L\) is of type \((2,2)\). Let \(\Phi:H^5(X)\to H^5(P)\) be induced by a degree-zero algebraic correspondence to a smooth projective variety \(P\). Suppose that \(\Phi\) carries the degree-five Gysin images from smooth projective models of the closures of the \(E_j\), and the kernels of restriction to \(X_{S'}\) for all nonempty affine opens \(S'\subset S\), into \(N^2H^5(P)\). Then \(\Phi(H^5(X)^-)\subset N^2H^5(P)\).
+\end{lemma}
+
+\begin{proof}
+An invariant ample divisor class \(L\) on \(X\), obtained by averaging, induces \(R^3 f_*\Q(-1)\simeq R^5 f_*\Q\) on \(S\). The global invariant cycle theorem \cite[Th\'eor\`eme~4.1.1(ii)]{deligne-hodge-two} lifts the inverse Lefschetz image of the fiber restriction of a class in \(H^5(X)^-\) to \(H^3(X)^-\). Cupping this lift with \(L\) gives a class of coniveau at least two. An ample divisor representing a positive multiple of \(L\) can be chosen to meet the support of a coniveau-one class properly. Subtracting this class eliminates the fiber restriction. A degree-zero algebraic correspondence preserves coniveau because its composition with the Gysin description of a supported class has target support of at least the same codimension.
+
+Over the affine curve \(S\), local systems have no cohomology in degree two. The Leray sequence therefore identifies the kernel of fiber restriction in \(H^5(X_S)\) with \(H^1(S,R^4 f_*\Q)\). This identification, Gysin and maps on cohomology of variations are compatible with mixed Hodge structures \cite{saito-mhm}. Since the remaining class comes from compact cohomology and is odd, its restriction lies in \(W_5 H^1(S,\mathcal V)\).
+
+The polarizable variation \(\mathcal L(2)\) has finite monodromy, since its monodromy preserves a positive definite form and a lattice. A lattice can be obtained as the image of the integral fiber cohomology, allowing denominators in the odd projector. Trivialize this variation on a finite étale cover of \(S\). A basis on a very general fiber of the cover lifts to Hodge classes of degree four by semisimplicity of polarizable Hodge structures. These lifts are rational combinations of surface classes by the fiber hypothesis. The relative Hilbert schemes of all finite tuples of surfaces have countably many components. Over a point outside the images of the nondominating components, the tuples used for these lifts lie on components dominating the base. The cohomology classes are locally constant along each such component. Finite multisections of these components, composed with the original cover and after shrinking \(S\), give finite étale covers \(\nu_a:S_a\to S\) and surface families inducing
+\[
+     \bigoplus_a(\nu_a)_*\Q(-2)\longrightarrow\mathcal V
+                              \longrightarrow\mathcal L
+\]
+with surjective composite. To obtain the maps to \(\mathcal V\), project the surface classes to the odd part. Taking \(H^1\) preserves this surjection to \(\mathcal L\), by vanishing of \(H^2\) of the kernel on \(S\). Strictness gives surjectivity on \(W_5\). If \(\overline S_a\) is the smooth projective completion of \(S_a\), then \(W_5 H^1(S_a)(-2)\) is the image of \(H^1(\overline S_a)(-2)\). The closures of the surface families give correspondences from the \(\overline S_a\) to \(X\), with image supported on subvarieties of dimension at most three. Over \(S\) their Leray maps are the maps on \(H^1\) induced by these families, since the cycle class and pushforward commute with restriction to the fibers. Subtract the odd projections of such compact classes to kill the image in \(W_5H^1(S,\mathcal L)\).
+
+By strictness the remaining restriction comes from \(W_5H^1(S,\mathcal K)\). Affine vanishing and strictness lift it to the weight-five part of
+\[
+ \bigoplus_j H^1\bigl(S,R^2(f|_{E_j})_*\Q\bigr)(-1).
+\]
+Untwisted, each term is the Leray kernel in \(H^3(E_j)\). Its weight-three part comes from \(H^3\) of a smooth projective compactification of \(E_j\) mapping to \(X\). The degree-five Gysin images of these lifts provide the compact corrections. The remaining compact difference restricts to zero over the shrunken \(S\). The odd projection preserves the support bounds and the union of the divisor images. The hypotheses on \(\Phi\) send all corrections and the final difference into \(N^2H^5(P)\).
+\end{proof}
+
+This argument recovers the support transfer used for the Eisenstein cubic family in \cite[\S5]{eisenstein-cubic}.
+
+Let \(W^\circ\) be the full smooth elliptic family over the branch-free base. Deleting the two sections at \(c=0,\infty\) gives a common open of \(W\) and the compact cubic model over \(c\ne0,\infty\). All eight incidence factors and \(s(s-1)\) are units there. In particular \(a=x_1/(s-1)\) in the affine evaluation coordinates is nonzero. In the infinity chart of the cubic model the map and its inverse are
+\[
+\begin{aligned}
+ k&=e/a,\qquad
+ [e_\infty:b:f:X_\infty:z_\infty]&=[a:b:f:as:n/a],\\
+ a&=e_\infty, & e&=ke_\infty,\\
+ s&=X_\infty/e_\infty, & n&=e_\infty z_\infty,\\
+ x&=cabUV_1, & y&=nabUV_1 .
+\end{aligned}
+\]
+The unit conditions on the incidence factors agree in both charts. The common open is defined over the parameter line, before adjoining the roots used to identify individual fourfolds.
+
+Take an equivariant projective common resolution \(X\) of the compact models, preserving this open and the morphism \(f:X\to\Pj^1_c\). Refine it to obtain a morphism \(\pi:X\to W'\) to the resolution of the quotient. On a nonempty affine open \(S\) of the parameter line, the horizontal divisors \(E_j\) in the complement of the common open form a relative normal crossings divisor with smooth proper strata. The odd quotient of \(R^4 f_*\Q|_S\) by the images of \(R^2(f|_{E_j})_*\Q(-1)\) is Tate. Indeed, lowest-weight localization identifies the quotient with the image of restriction to the common open. By the decomposition theorem this image is a quotient of the intersection cohomology of the cubic model, since the summands supported away from the common open restrict to zero. Taking the odd summands is exact over \(\Q\). Apply Lemma~\ref{lem:fixed-c-tate}. The smooth fourfold fibers satisfy the rational Hodge conjecture in degree four by rational connectedness and the Conte--Murre theorem \cite{conte-murre}.
+
+For the support-transfer lemma use the algebraic correspondence
+\[
+      \Phi=|G|^{-1}\Pi \rho^*\pi_*:H^5(X)\longrightarrow H^5(P).
+\]
+Rational connectedness gives \(H^3(X)=N^1H^3(X)\) by decomposition of the diagonal \cite{bloch-srinivas}. The divisor Gysin and restriction conditions of Lemma~\ref{support-over-curve} follow from the geometry of the common open.
+\begin{enumerate}
+\item[(i)] A divisor whose image in \(W'\) has codimension at least two pushes into \(N^2H^5(W')\).
+\item[(ii)] A class supported over the branch boundary of \(W\) has zero projected pullback, as in Section~\ref{gaussian-quotient}.
+\item[(iii)] Over either horizontal singular section the chart \(e\ne0\) gives \(b=x_2=0\) wherever the image in \(W\) is defined over the base. Since \(b\) is a unit on the common open, such a divisor has image of codimension at least two or lies over its complement.
+\item[(iv)] A further modification preserving the common open introduces divisors over its complement. Those not treated in (i) and (ii) lie over a deleted section. When a divisor dominates such a section it is birational to it, because \(\pi\) is an isomorphism at the generic point of each divisor of the smooth target. Its smooth model is rationally connected. Its \(H^3\) has coniveau one by decomposition of the diagonal, so its Gysin image in degree five has coniveau two \cite{bloch-srinivas}.
+\end{enumerate}
+
+Shrinking \(S\) further removes finitely many fibers. At a deleted nonzero finite value, the fiber meeting the common open has the function field in \eqref{fixed-original}. Its smooth model is rationally connected. The values zero and infinity have the rational sections already described. All other divisorial components push to the branch boundary of \(W\) or to codimension at least two. After a further normal crossings resolution, the lowest-weight part of localization expresses the kernels of restriction from compact \(H^5\) as sums of these divisor Gysin images from degree three. Thus both required supported-image statements hold for \(\Phi\) on every smaller nonempty affine open of \(S\).
+
+Lemma~\ref{support-over-curve} applies to the pullback of \(\rho_*V_P\) along \(\pi\). The identity \(\pi_*\pi^*=\mathrm{id}\) for the birational morphism \(\pi\), together with \eqref{trace}, gives
+\begin{equation}\label{gauss-support}
+          V_P\subset N^2H^5(P)
+\end{equation}
+on a nonempty open of branch configurations.
+
+In degree five, coniveau two is generated by the images of \(H^1\) of smooth projective curves under correspondences \cite[\S1.1]{vial}. The Künneth component in \eqref{target-five} is primitive for the sum of the factor polarizations. Its polarization is therefore supplied by the middle cup pairing on \(P\). Project the curve correspondences to \(V_P\). Their sum \(\Gamma\) is surjective, with algebraic adjoint given by transposition and the curve projectors. The operator \(\Gamma\Gamma^\dagger\) is invertible on \(V_P\) by nondegeneracy of the polarization on Hodge substructures. A polynomial in this operator gives the inverse on \(V_P\). The resulting projector on the direct sum of the curve first cohomologies is realized by an isogeny factor of the product of their Jacobians. Thus \eqref{gauss-support} gives a split algebraic realization of the normalized cube. Abel--Jacobi gives \(H\) from the primitive \(K\)-factor of \(J(C)\), and the two oriented elliptic curves give the two factors of \(L^{\otimes_K2}\) by isogenies.
+
+\subsection{The Gaussian norm class and all its periods}
+
+The Hermitian class of \(H\) can be computed on the primitive twisted homology. Move the eighth branch point to infinity. The consecutive regularized intervals between the seven finite points give a basis of the six-dimensional twisted space. For equal local monodromies \(\alpha=i\), the skew-Hermitian intersection matrix has diagonal
+\((1-\alpha^2)/(1-\alpha)^2\), upper diagonal \(-1/(1-\alpha)\), and lower diagonal \(-\alpha/(1-\alpha)\), with all other entries zero \cite[\S6, Theorem~3]{matsumoto}. Its diagonal entries equal \(i\) and the product of opposite off-diagonal entries is \(-1/2\). Thus the leading determinants satisfy \(D_0=1\), \(D_1=i\), \(D_j=iD_{j-1}+D_{j-2}/2\), and \(D_6=1/8\). Multiplication by \(-i\) and transposition give a Hermitian determinant \(-1/8\). The intersection form of the primitive part of the covering curve is the twisted form up to the rational degree factor, by summing the intersections of lifted chains. Restricting from the punctured covering curve to the compact one does not change the primitive character at a puncture because its local monodromy is nontrivial. Duality to cohomology inverts the determinant. Rational scaling in rank six multiplies the determinant by a sixth power, which is a norm. These operations preserve the class of the negative determinant modulo norms. In particular \(1/8=\Nm_{\Q(i)/\Q}(1/(2+2i))\) gives the claimed norm class.
+
+The dual period differential is multiplication of the two holomorphic eigenspaces \cite[\S4]{moonen}. Their products
+\[
+      \frac{t^j(dt)^2}{\prod_{k=1}^8(t-p_k)},\qquad 0\leq j\leq4,
+\]
+form a basis of the quadratic differentials on \(\Pj^1\) with at most simple poles at the eight marked points. This is the cotangent space of the ordered configurations modulo projective equivalence. Consequently the marked period image of the nonempty support open contains an analytic open subset of the five-dimensional unitary ball.
+
+Rational Hermitian forms over \(\Q(i)\) with this rank, signature and norm class are isometric by the local-global classification \cite{landherr}. The Cayley map from the space of skew-Hermitian endomorphisms gives density of the rational unitary group near the identity. The real unitary group is connected, so the density holds throughout the group. Its action on the ball is transitive. Thus for any \(B\) in Proposition~\ref{sixfold} some rational unitary translate of its marked period lies in the period image of the support open. The corresponding weight-one comparison is an isogeny and transports the split realization. This proves Proposition~\ref{sixfold} at every period of the norm class, including special and decomposable points.
+
+\subsection{The Eisenstein norm class and all its periods}\label{eisenstein-periods}
+
+Write \(\zeta=\zeta_6\), \(K=\Q(\zeta)\), and take the curve
+\[
+ C:\quad \upsilon^6=p(t)^2q(t),\qquad
+ p(t)=\prod_{i=1}^4(t-p_i),\qquad q(t)=\prod_{i=5}^8(t-p_i),
+\]
+with eight distinct finite branch points. Let \(H\) be the primitive sixth-character part of \(H^1(C)\). The degree-six case of Theorem~\ref{cyclo} gives the split algebraic realization of
+\((\bigwedge_K^3 H\otimes_K L^{\otimes_K2})(2)\).
+Indeed, the two auxiliary primitive characters there are realized on \(y^2=x^3+1\) and \(z^6=s^5(s-1)^4\). The latter has genus one by Riemann--Hurwitz with branch exponents \((5,4,3)\). Their primitive characters have the same \(K\)-type as \(L\). The Abel--Jacobi map identifies \(H\) with the first cohomology of the primitive factor of \(J(C)\). For the period argument it suffices to use the geometric construction on the nonempty open in the proof of Theorem~\ref{cyclo}.
+
+To compute the Hermitian determinant, arrange the marked points on the real line and move one point of exponent two to infinity. Order the exponents as \((1,1,1,1,2,2,2,2)\) with that point last, and write \(\alpha_i=\zeta^{e_i}\) for the exponent \(e_i\). The skew-Hermitian twisted intersection matrix \(I\) on the six successive regularized intervals has entries
+\[
+ I_{ii}=\frac{1-\alpha_i\alpha_{i+1}}{(1-\alpha_i)(1-\alpha_{i+1})},
+ \qquad I_{i,i+1}=-\frac1{1-\alpha_{i+1}},
+ \qquad I_{i+1,i}=-\frac{\alpha_{i+1}}{1-\alpha_{i+1}}.
+\]
+All entries at distance at least two from the diagonal vanish \cite[\S6, Theorem~3]{matsumoto}. The determinant of the leading \(j\)-row minor is
+\[
+ \frac{1-\alpha_1\cdots\alpha_{j+1}}{\prod_{i=1}^{j+1}(1-\alpha_i)}.
+\]
+Indeed, expansion gives the recurrence with coefficients \(I_{jj}\) and \(-\alpha_j/(1-\alpha_j)^2\) on the two preceding minors. With \(a=\alpha_j\), \(b=\alpha_{j+1}\) and \(B=\alpha_1\cdots\alpha_{j-1}\), the numerator simplifies by \((1-ab)(1-Ba)-a(1-b)(1-B)=(1-a)(1-Bab)\). The sixth minor is
+\[
+ \det I=\frac{1-\zeta^{-2}}{(1-\zeta)^4(1-\zeta^2)^3}=\frac13.
+\]
+Here \(\zeta^2=\zeta-1\), so the numerator is \(1+\zeta\) and the denominator is \(3(1+\zeta)\). The Hermitian matrix \(-\sqrt{-3}\,I^t\) has determinant \(-9\). The comparison between the pairings on twisted homology and compact cohomology is the one in the Gaussian case. Duality inverts the determinant, changes of basis multiply it by a norm, and rational scaling contributes a sixth power. Thus \(-\det h_K\) is a norm since \(9=\Nm_{K/\Q}(3)\). The determinant class is constant in the connected configuration family.
+
+The holomorphic spaces of the two primitive characters have bases \(dt/\upsilon\) and \(t^j p(t)dt/\upsilon^5\) for \(0\le j\le4\). At a double branch point the orders of \(t-p_i,\upsilon,dt\) in a uniformizer are \(3,1,2\). At a simple branch point they are \(6,1,5\). At infinity \(\upsilon\) has a pole of order two. These orders give the displayed holomorphic differentials, and the fractional-part calculation in Appendix~\ref{even-conductors} gives their dimensions. Their products form the basis
+\[
+ \frac{t^j(dt)^2}{p(t)q(t)},\qquad 0\le j\le4,
+\]
+of the quadratic differentials with at most simple poles at the marked points. Multiplication is the dual period differential \cite[\S4]{moonen}. The marked period image of the support open therefore contains an open subset of the unitary ball of signature \((1,5)\). Landherr's theorem identifies the Hermitian space of Proposition~\ref{sixfold} with the curve datum \cite{landherr}. As in the Gaussian case, a rational unitary translate of any marked period lies in that open. The \(K\)-linear weight-one Hodge isomorphism is induced by a rational isogeny. Its tensor powers transport the split realization, proving Proposition~\ref{sixfold} for the Eisenstein field. The geometric realization for this sextic family was introduced in \cite{eisenstein-cubic,eisenstein-clifford}.
+
+\section{The corestriction standard as an algebraic factor}
+
+Fix a classical datum \((F,D)\) satisfying the field hypothesis of Theorem~\ref{main}. Choose \(K=\Q(i)\) or \(\Q(\sqrt{-3})\) so that \(L_0=FK\) embeds in \(D\). Write \(D=(L_0/F,b)\) as a quadratic cyclic algebra for \(b\in F^\times\). As a right \(L_0\)-module \(D\) has rank two. The Hermitian form \(\langle1,-b\rangle\) represents its reduced norm and is preserved by left multiplication by \(\SL_1(D)\). This identifies the group with the special unitary group of that form. At the split real place \(b\) is positive, and at the two compact real places \(b\) is negative.
+
+Choose \(t\in F^\times\) negative at the two compact real places. On the \(L_0\)-module \(D\), give the two compact labels over a fixed embedding of \(K\) pure type \((0,1)\). At the split label use the two weight-one lines in the standard of \(\SL_2(\R)\) at the given Mumford period. Choose the sign of \(t\) at the split place so that the holomorphic line is positive for the form. Weak approximation gives these signs simultaneously. Use the conjugate type at the other embedding of \(K\). This defines a polarized weight-one Hodge structure \(V\) with the Hermitian form
+\[
+         h_K=\Tr_{L_0/K}\bigl(t\langle1,-b\rangle\bigr).
+\]
+The signatures are \((1,1)\) at the split label and \((0,2)\) at each compact label. For polarization one takes the trace to \(\Q\) of the Hermitian form multiplied by a purely imaginary element of \(K\) with the appropriate sign. A lattice and a rational scaling give a complex abelian sixfold \(B\) with \(L_0\)-action up to isogeny.
+
+For \(u\in F^\times\), the determinant of the trace Hermitian form associated with the \(L_0\)-line \(\langle u\rangle\) is \(\operatorname{disc}(F)\Nm_{F/\Q}(u)\) modulo rational squares. This follows by writing the matrix of \(\Tr_{F/\Q}(u\,xy)\) in an \(F/\Q\) basis as the trace pairing times the matrix for multiplication by \(u\). For the sum of the two lines the discriminant factor is a square and the scaling by \(t\) contributes \(\Nm_{F/\Q}(t)^2\). Therefore
+\[
+     \det_K h_K \equiv -\Nm_{F/\Q}(b)
+          \pmod{\Nm_{K/\Q}(K^\times)} .
+\]
+The projection formula for the corestriction of quaternion symbols gives
+\[
+         \Cor_{F/\Q}[D]=[(K/\Q,\Nm_{F/\Q}(b))].
+\]
+Its vanishing in \(\operatorname{Br}(\Q)\) says that \(\Nm_{F/\Q}(b)\) is a \(K\)-norm \cite{gille-szamuely}. Thus Proposition~\ref{sixfold} applies to \(B\).
+
+In the three \(V\) positions of \(\mathcal W(B)\), let \(e_{ij}\) denote the separability projector for equal \(L_0\)-labels at positions \(i,j\) over \(K\). The separability idempotent of \(L_0/K\) acts by a sum of products of endomorphism graphs. The product \(\prod_{i<j}(1-e_{ij})\) commutes with antisymmetrization and selects the summand \(\mathcal V_A\) with three distinct \(L_0\)-labels. At a chosen embedding of \(K\), ordering these labels gives the tensor product of the three two-dimensional standard representations, together with the two elliptic lines and the Tate twist. Reordering the exterior factors contributes the sign line of the three field embeddings. This line descends as \(\bigwedge_K^3 L_0\) with trivial group and Hodge actions. Choosing a basis gives the tensor norm.
+
+At the chosen \(K\)-embedding the two compact factors are antiholomorphic. Their circle characters cancel with those of the two holomorphic elliptic lines. Following the twist by \((2)\), the split standard retains type \((1,0)+(0,1)\). The other \(K\)-embedding gives the conjugate calculation. The tensor norm of the rank-two \(L_0\)-module is the standard module of \((\Cor_{F/\Q}D)\otimes_\Q K\). After splitting the labels the algebra is the tensor product of the three matrix algebras acting on the three tensor factors. Since the corestriction is \(M_8(\Q)\), this module is \(H^1(A)\otimes_\Q K\) of \(K\)-rank eight, with its prescribed Hodge circle. As a rational Hodge structure \(\mathcal V_A\) is therefore two copies of \(H^1(A)\).
+
+The projector on \(\mathcal V_A\) is algebraic on the abelian realization of Proposition~\ref{sixfold}. A rational weight-one Hodge comparison between abelian varieties comes from a homomorphism up to isogeny. Thus the identification of \(\mathcal V_A\) with the first cohomology of \(A^2\) is algebraic. After extending coefficients, each \(K\)-label of \(\mathcal V_A\) is algebraically isomorphic to \(H^1(A)\) with the same coefficients. The isomorphism sends \(v\) to the projection of \(v\otimes1\) onto the chosen \(K\)-label. The inverse is given by its scalar-coordinate map on \(K\). This applies also at a CM point.
+
+\section{Invariant tensors and mixed products}\label{invariant-tensors}
+
+Put \(M_A=H^1(A)\). At a non-CM period the connected Hodge group of \(M_A\) is the image of \(G_D\) on its tensor representation. Indeed, its connected projection at any factor of type \(A_1\) over \(\C\) is a torus (possibly trivial) or the full factor, by reductivity. Galois conjugation carries the three projections to one another. If the projections are all toric, the group is a torus and the period is CM. With full projections, Goursat's lemma allows only diagonal identifications. A diagonal identification must match the factors on which the Hodge circle acts nontrivially. The active factor is unique, so it has no diagonal identification. Galois transitivity excludes diagonal identifications at the other factors. The resulting tensor representation is absolutely irreducible with scalar commutant, giving \(\End^0(A)=\Q\).
+
+Over a common splitting field write \(M_A=S_1\otimes S_2\otimes S_3\) with \(S_j\) the two-dimensional standards. In a \(2q\)-slot tensor choose \(q\) copies of \(M_A\) in the positive \(K\)-orientation of the realization above and \(q\) copies in the opposite orientation. The latter uses the conjugate label of each standard. On each pair of conjugate \(L_0\)-labels the polarization on \(B\) is a perfect algebraic pairing of the two corresponding standard modules into \(\Q(-1)\), by compatibility with the \(L_0\)-action. The elliptic polarization similarly pairs the two opposite \(K\)-labels of each of the two elliptic correction slots.
+
+On each of the three real labels choose independently a bijection from the \(q\) positive to the \(q\) negative slots. After selecting an ordering of the three distinct labels in each exterior cube, pair the designated \(B\)-slots by these evaluations. Ordering and alternation are split by algebraic projectors with coefficients in the splitting field. Permuting the labeled slots before evaluation realizes each independent bijection by a correspondence. Pair the two sets of elliptic slots by their polarizations. The \(3q+2q\) evaluations give \(\Q(-5q)\), and the \(2q\) occurrences of the twist \((2)\) change this to \(\Q(-q)\).
+
+In the tensor product of \(q\) copies of a standard of \(\SL_2\) and \(q\) copies of its dual, the scalar subgroup of \(\GL_2\) acts trivially. Hence its \(\SL_2\)-invariants equal its \(\GL_2\)-invariants, which are spanned by all the permutation pairings by the first fundamental theorem \cite{weyl}. Applying this independently at the three factors shows that the constructed tensors span all even-degree invariants. The odd tensor powers have no invariants because a central \(-1\) in one absolute factor acts as \(-1\) on \(M_A\). These arguments give algebraicity after extending coefficients and hence over \(\Q\), by taking the trace on the coefficients of the algebraic cycles. Polarization duality identifies the covariant and contravariant invariant descriptions. Since cohomology of an abelian variety is the exterior algebra of its first cohomology, the assertions on tensor powers give the ordinary Hodge conjecture on all self-powers.
+
+In particular, over a splitting field the decomposition of \(\bigwedge^2M_A\) is
+\[
+  {\bf1}\ \oplus\!
+     \bigoplus_{i<j}\operatorname{Sym}^2 S_i\otimes
+                    \operatorname{Sym}^2 S_j
+\]
+as a representation of the Hodge group. Write \(T_i\) for the nontrivial summand in which the \(i\)-th standard factor is alternating and the other two are symmetric. The four summands are distinct irreducibles. Identify \(H^2(A)\otimes H^2(A)(2)\) with \(\End(H^2(A))\) using the exterior square of the alternating polarization on \(H^1(A)\). The product of the factor polarizations gives, up to a nonzero scalar, the projector \(\pi_0\) on the trivial summand. The square of the mixed Poincaré class gives a nonzero scalar multiple of the identity, by antisymmetrizing the two copies of the polarization pairing. These are the only two divisor products in the summand, because \(\End^0(A)=\Q\). They are independent.
+
+\begin{example}\label{exceptional-cycle}
+For an ordering of the absolute labels choose alternating forms \(\omega_i\) on \(S_i\). In the four slots of the \(i\)-th standard representation use the contraction
+\[
+ \omega_i(u_1,u_2)\omega_i(u_3,u_4).
+\]
+In each of the two remaining labels \(j\) use
+\[
+ \omega_j(u_1,u_3)\omega_j(u_2,u_4)
+ +\omega_j(u_1,u_4)\omega_j(u_2,u_3).
+\]
+Their product is alternating in slots \(1,2\) and in slots \(3,4\) of the tensor standard. It is a nondegenerate pairing on \(T_i\) and vanishes on the other three summands. Choose the positive orientation in slots \(1,2\) and the negative one in slots \(3,4\). The displayed contractions are linear combinations of the algebraic pairings constructed above, by the two-dimensional identity
+\[
+ \omega_i(u_1,u_2)\omega_i(u_3,u_4)=
+ \omega_i(u_1,u_3)\omega_i(u_2,u_4)
+ -\omega_i(u_1,u_4)\omega_i(u_2,u_3).
+\]
+Apply the algebraic Künneth projectors to place the resulting codimension-two cycle \(\widetilde Z_i\) in bidegree \((2,2)\). Under the polarization identification its class corresponds to an endomorphism \(R_i\) of \(H^2(A)\), scalar and nonzero on \(T_i\) and zero on the other summands. As \(\dim T_i=9\), the cycle \(Z_i=9\widetilde Z_i/\operatorname{tr}(R_i)\) represents the projector \(\pi_i\) onto \(T_i\). Let \(\lambda\in F\) and write \(\sigma_i:F\hookrightarrow\overline{\Q}\) for the three embeddings indexed by \(i\). Galois conjugation permutes the \(\pi_i\) in the same way as the \(\sigma_i\), so the sum \(\sum_i\sigma_i(\lambda)\pi_i\) is rational. Taking the normalized trace on the coefficients of \(\sum_i\sigma_i(\lambda)Z_i\) gives a rational cycle \(Z(\lambda)\) with that class. For \(\lambda\notin\Q\) the three weights are not all equal, so the class is outside the span of \(\pi_0\) and the identity. Two elements forming a basis of \(F/(\Q\cdot1)\) give both exceptional directions modulo divisor products. For \(F=\Q(\zeta_7)^+\), one may take \(\lambda=\zeta_7+\zeta_7^{-1}\) and \(\lambda^2\).
+\end{example}
+
+For a collection of non-CM fourfolds consider the joint connected Hodge group. The adjoint group on each factor is \(\Res_{F/\Q}\PGL_1(D)\), which is \(\Q\)-simple. A Goursat link between two factors therefore identifies their full adjoint groups over \(\Q\). The isomorphism lifts to their simply connected groups. Under this isomorphism the eight-dimensional tensor standard of one is the tensor standard of the other, since the three absolute simple factors are only permuted and the standard has unique rational form when its corestriction is split. The two Hodge circles have the same image in the adjoint group. Their images on the standard representations agree under the comparison, since their discrepancy would lie in a finite central kernel and the circle is connected. Thus the linked weight-one Hodge structures are isomorphic, and the link is realized by an abelian isogeny.
+
+After combining isogenous factors, the joint connected derived group is the product of the individual groups. The CM abelian factors contribute a torus. It has no common positive-dimensional quotient with the semisimple groups. Hence all Hodge tensors are spanned by products of the invariant tensors of the individual non-CM isogeny classes and the tensors of the joint CM category. The latter are algebraic by \cite{vanhoften-sempliner}. This proves the mixed assertion of Theorem~\ref{main}. The choice of the quadratic field used in the geometric realization can vary with the isogeny class.
+
+\section{Weil fourfolds and generalized Kummer factors}
+
+An abelian fourfold of Weil type, or \emph{Weil fourfold}, admits an imaginary quadratic action of signature \((2,2)\) and a compatible polarization.
+
+\begin{theorem}\label{mixed-weil}
+The rational Hodge conjecture holds for any finite product whose factors are classical Mumford fourfolds with data satisfying the field hypothesis of Theorem~\ref{main}, Weil fourfolds of arbitrary Hermitian discriminant, CM abelian varieties, abelian varieties of dimension at most three, or projective varieties of generalized Kummer type. All factors may be chosen independently and may occur with arbitrary multiplicity.
+\end{theorem}
+
+\subsection{Weil fourfolds and lower-dimensional abelian factors}
+Decompose the abelian sources up to isogeny into simple factors, and combine isogenous copies. A nonsimple Weil fourfold has simple factors of dimension at most three. For a simple non-CM factor of dimension at most three, the weight-one groups in \cite[\S\S2.1--2.4]{moonen-zarhin-low} give either a symplectic standard representation, possibly with multiplicity or with real multiplication, or a unitary threefold with imaginary quadratic endomorphism field \(K'\) and signature \((2,1)\). In the symplectic case every real simple factor is split, including the \(\SL_2\) factors of a real multiplication group. In the unitary case the group is the rational form of \(\mathrm U(2,1)\), and the two conjugate \(K'\)-representations are the standard and its dual.
+
+For simple non-CM Weil fourfolds we use the Albert classification and its polarization groups \cite[\S\S1.1, 1.4, 2.5]{moonen-zarhin-low}. A totally real endomorphism algebra cannot contain the imaginary quadratic field. In type II the endomorphism algebra is quaternion over \(\Q\) or a real quadratic field. In the first case the four-dimensional symplectic standard occurs twice. It is irreducible under the Hodge group by the endomorphism algebra. A proper connected irreducible subgroup of \(\mathrm{Sp}_4\) would act via the third symmetric power of a two-dimensional standard, whose nontrivial Hodge circle has four weights. This gives the full \(\mathrm{Sp}_4\). For the real quadratic center the two absolute \(\SL_2\) factors carry standards with multiplicity. A proper projection makes a standard reducible, and a diagonal identification makes the two standards isomorphic. Either would enlarge the endomorphism algebra. This gives two split real factors.
+
+For type III a real quadratic center would give a torus. For center \(\Q\) the polarization group is a form of \(\mathrm{SO}_4\) with two copies of the vector representation. On its simply connected cover the vector is the tensor product of two two-dimensional standards. A proper projection or a diagonal between the two factors makes this vector representation reducible, contrary to the endomorphism algebra. The real form has one compact and one split simple factor. The Hodge circle is active at only the split factor. Indeed, nonzero circle weights in both standards would give more than two weights on the tensor, and the Weil operator must induce the Cartan involution at the split factor. The two absolute factors form one rational simple factor. Otherwise the compact factor would be defined over \(\Q\) and could be deleted from the rational group generated by the circle.
+
+In type IV the CM center \(L'\) and the degree \(e\) of the division algebra satisfy \([L':\Q]e^2\mid 8\). An octic center gives CM. With a quartic center, \(e=1\) and the imaginary quadratic action is central. If just one of its two conjugate pairs of rank-two \(L'\)-labels is mixed, the quadratic signature cannot be \((2,2)\). If both are pure, the circle is central and the variety has CM. If both are balanced, their determinants are trivial and each rank-two representation identifies with its dual on the conjugate label. This enlarges the complexified endomorphism algebra. For an imaginary quadratic center with \(e=2\), the multiplicity representations at the two labels again have rank two. Pure signatures give CM. A mixed signature gives a trivial determinant on the multiplicity representation and identifies the dual pair, again enlarging the commutant. This excludes both central and noncentral Weil actions in that case. The remaining case has endomorphism field equal to the imaginary quadratic field and Hodge group contained in \(\SU(2,2)\). The two conjugate standards are inequivalent and irreducible by the commutant. The proper semisimple subgroups of \(\SL_4\) with an irreducible four-dimensional representation act through self-dual representations. The possibilities are the symplectic standard, the third symmetric power of an \(\SL_2\) standard, and the tensor of two \(\SL_2\) standards. The inequivalent duals here therefore give the full special unitary group.
+
+For the joint connected group, Goursat's lemma links whole rational simple factors of the derived groups. Over a splitting field a link matches absolute simple factors in Galois-equivariant sets. In particular the two factors of the type III group have to match another compact and split pair. They cannot match the factors of a real-multiplication symplectic group, which are all split. For two type III groups their vector representations match under either permutation of the two simple factors. For a symplectic factor the standard is intrinsic. For the special unitary fourfold the pair of standards and duals is preserved even by the outer automorphism of type \(A_3\). These groups are semisimple, so equivalent derived modules give a nonzero Hodge homomorphism between the linked weight-one factors. For simple factors this is an isogeny. Thus those links have already been accounted for in the isogeny decomposition.
+
+For the unitary threefolds, adjoin one auxiliary CM elliptic curve for each imaginary quadratic endomorphism field. At the end we pull back along the zero sections of these elliptic curves. If there is a link of two groups of type \(A_2\), their quadratic fields agree by the outer action on the Dynkin diagram. Choose the orientation of each standard to have signature \((2,1)\). The traceless circle spectra on the standard and dual are opposite, so the link matches the oriented standards, whose spectrum is \((2/3,2/3,-4/3)\). The determinant on the oriented standard has circle weight \(1\). Tensoring with the elliptic label of weight \(-1\) gives type \((2,2)\), so the joint Hodge group acts trivially. Thus the two determinants agree on the center of the joint group. The two standard characters agree on the connected center because their third powers agree. Combining this with the derived equality gives a nonzero Hodge homomorphism and hence an isogeny. Up to the copies supplied by isogenies, the derived factors are independent.
+
+Over a splitting field the derived invariant tensors are generated by polarization pairings and, in the orthogonal and special linear cases, determinants. The endomorphism algebra supplies matrix units on the multiplicity spaces. Its algebraic projectors select complementary copies paired nondegenerately by the polarization. This gives the symmetric pairing on the orthogonal standard even though the full polarization is alternating. One quadratic eigenline in the multiplicity space supplies the orthogonal vector determinant, and matrix units transport its four slots to any designated copies. Here, as for the other determinants, the alternating tensor placement of a Weil line is induced by pulling back under the addition map and taking the degree-one Künneth projections. This determinant and the two unitary four-dimensional determinants are Weil lines in the fourfolds. Their algebraicity in every discriminant follows from Markman's theorem using Schoen's degeneration \cite[Theorem~1.5.1 and Section~1.6]{markman-weil}. For a unitary threefold with oriented standard \(W\), the line \(\det W\) is supplied by the elliptic label of circle weight \(1\) and a Tate twist. The comparison is algebraic since \(\det W\) tensored with the label of weight \(-1\) is a Weil class on the product with the auxiliary elliptic curve, a fourfold of signature \((2,2)\). The same argument gives the conjugate comparison. Thus each derived invariant tensor is a sum of images of CM tensors with Tate twists through the algebraic contractions. Taking joint Hodge group invariants in this surjection is exact by reductivity. The invariant CM tensors are algebraic by \cite{vanhoften-sempliner}. Descent on the coefficients and pullback along the zero sections yield the original classes.
+
+\subsection{Separation from the Mumford factors}
+A nontrivial rational representation of \(G_D\) has dimension at least eight. In dimension eight the only one is the tensor standard. Indeed, an absolute highest weight supported on one of the three simple factors has an orbit of size at least three. With highest weight \(1\), the compact real quaternionic form forces even multiplicity at a compact factor, whence even multiplicity at all three by Galois conjugacy. This gives dimension at least twelve. A highest weight at least \(2\) gives dimension at least nine. A weight supported on two positions has an orbit of size at least three and each constituent has dimension at least four. One supported on all three has dimension at least eight, with equality for the tensor standard.
+
+If a rational simple Mumford adjoint group linked to the other abelian sources, its simply connected cover \(G_D\) would act nontrivially on at least one of their first cohomologies via the linked factor of the joint derived group. The representation dimension excludes the sources of dimension at most three. On a Weil fourfold it would force the tensor standard, whose rational commutant is \(\Q\), contradicting the quadratic Weil endomorphisms. CM factors have trivial derived groups. The connected Mumford groups are semisimple of finite center, so their Hodge tensors factor from those of the other sources, including those with center characters. This proves the abelian part of Theorem~\ref{mixed-weil}.
+
+For each projective generalized Kummer factor \(X\) of dimension at least four, Proposition~\ref{kummer-retraction} gives a split algebraic realization of its cohomology in sums of Tate twists of powers of its third intermediate Jacobian \(J_X\), a Weil fourfold of discriminant one. For a Kummer surface, the blowup of the abelian surface at its two-torsion points maps to the Kummer surface with degree two. Pullback and half the pushforward split its cohomology off the cohomology of the blowup, which adds only Tate summands to the abelian surface. Taking exterior products of these inclusions and retractions reduces the mixed product to the abelian assertion above. An algebraic cycle representing the image of a Hodge class gives a cycle for the original class by the product of the retractions. This proves the theorem.
+
+\section{Generalized Hodge and Tate conjectures}
+
+Abdulali observed that an effective realization of the maximal Tate twist reduces the generalized Hodge conjecture to algebraicity of the realizing correspondence \cite[Section~2]{abdulali-general}. For the Mumford tensor representation the degree needed for this realization can be read from the highest weights.
+
+Let \(A\) be non-CM, and let \(R\) be an irreducible rational Hodge substructure of a tensor power \(M_A^{\otimes j}\). Over an algebraic closure the absolute constituents of \(R\) are indexed by triples of highest weights \((m_1,m_2,m_3)\) for the three factors of type \(A_1\). Each \(m_i\) has the parity of \(j\). At the active factor the Hodge circle has weights \(1,-1\) on the standard, and at the two compact factors it acts trivially. Since the Galois action on labels is transitive, the Hodge level of \(R\) is \(m=\max_i m_i\). The triple occurs in \(M_A^{\otimes m}\), because \(\operatorname{Sym}^{m_i} S_i\) occurs in \(S_i^{\otimes m}\) whenever \(m_i\le m\) and \(m_i\equiv m\pmod{2}\). This also gives the rational constituent, since the rational irreducible representation is determined by the Galois orbit of the absolute highest weights. The Tate twist \(R((j-m)/2)\) therefore occurs in \(H^m(A^m)\), using the first-cohomology Künneth component. The same reasoning applies to a substructure of \(H^j(A^k)\), since this representation is a summand in copies of \(M_A^{\otimes j}\). For CM points the effective weight-\(m\) Hodge structure \(R((j-m)/2)\) is realized in the degree-\(m\) cohomology of a CM abelian variety by \cite{abdulali}.
+
+In both cases write \(A'\) for the source abelian variety and set \(p=(j-m)/2\). Poincaré duality on \(A'\) and the ordinary Hodge conjecture on \(A'\times A^k\) give an algebraic correspondence inducing the map \(H^m(A')\to H^j(A^k)(p)\). Let \(Z'\subset A'\) be a smooth complete intersection of dimension \(m\). Gysin followed by inverse hard Lefschetz gives a surjection \(H^m(Z')\to H^m(A')\), and the inverse Lefschetz operator on \(A'\) is algebraic. The resulting correspondence on \(Z'\times A^k\) has codimension \(m+p\). Its support projects to a subset of \(A^k\) of codimension at least \(p\), so \(R\subset N^p H^j(A^k)\). Summing over the irreducible substructures proves the generalized Hodge conjecture on every self-power.
+
+Now suppose that a product in Theorem~\ref{main} is defined over a number field, with its displayed factors defined after finite extension. Pink's Mumford--Tate theorem for the non-CM factors applies because their endomorphism algebra is \(\Q\) and their absolute simple factors are of type \(A_1\) \cite[Theorem~5.15]{pink}. The Mumford--Tate conjecture for CM abelian varieties and the product theorem of Commelin \cite{commelin} then give the Mumford--Tate conjecture for the product and its powers. Comparison identifies the connected \(\ell\)-adic invariants with the Betti Hodge classes after extension of scalars. A complex algebraic cycle representing one of these classes can be replaced by a cycle over the algebraic closure of the number field with the same class. For each irreducible cycle use a point over that algebraic closure on the geometric connected component of its Hilbert scheme, and use compatibility of cycle class with specialization in a flat family. It follows that every Tate class is spanned by cycle classes over a finite extension. Averaging gives the assertion over the field of definition for invariant classes.
+
+\section{Relative powers over compact Shimura curves}
+
+For elliptic modular families, Gordon proved the ordinary and generalized Hodge conjectures on smooth compactifications of relative powers in 1993 \cite{gordon}. Here the base is compact and the rank-two variation at the active factor is accompanied by two compact standard representations.
+
+\begin{theorem}\label{relative}
+Let \(f:\mathcal A\to Y\) be the abelian scheme of a classical Mumford datum satisfying the field hypothesis of Theorem~\ref{main}, over a compact connected Shimura curve of torsion-free level. For every \(r\ge1\), the smooth projective relative power
+\[
+ X_r=\underbrace{\mathcal A\times_Y\cdots\times_Y\mathcal A}_{r}
+\]
+satisfies the ordinary and generalized rational Hodge conjectures and the Lefschetz standard conjecture. Its number-field models satisfy the rational Tate conjecture.
+\end{theorem}
+
+The monodromy closure and the generic special Mumford--Tate group both equal the image of \(G_D\). Over \(\C\), the variation is the tensor product of the rank-two weight-one variation at the active factor and two unitary standard local systems of weight zero. The Higgs arrow on the active rank-two variation is an isomorphism. These are the Viehweg--Zuo properties in \cite{viehweg-zuo}, stated in this form in \cite[Theorem~3.1]{arapura}. They hold after finite étale level change. Normalized pushforward descends the resulting classes and operators.
+
+Write \(g_r:X_r\to Y\). The Leray components in total degree \(k\) are
+\[
+     H^i(Y,R^j(g_r)_*\Q),\qquad i+j=k,\quad 0\le i\le2.
+\]
+For an integer \(N_0\ge2\), pullback by multiplication \([N_0]\) has eigenvalue \(N_0^j\) on the component of fiber degree \(j\). The distinct eigenvalues and preservation of the Leray filtration give algebraic splitting projectors by polynomial interpolation in \([N_0]^*\). At a very general point of \(Y\), the flat classes in \(R^{2p}(g_r)_*\Q(p)\) are the Hodge classes of the fiber. They are algebraic by Theorem~\ref{main}. To spread a flat rational class, choose the fiber point outside the images of all nondominating components of all finite products of the relative Hilbert schemes. Represent the class by a rational combination of irreducible cycles and take a dominating component parameterizing the tuple. The combination stays equal to the given flat class by local constancy. Closing the family of cycles over a multisection and dividing its pushforward by the degree realizes the flat class on \(X_r\). Semisimplicity and duality on \(Y\) show that \(H^2(Y,R^{2p-2}(g_r)_*\Q)\) comes from the invariant local subsystem. Its classes are obtained by multiplying the corresponding flat cycles by a point of \(Y\).
+
+Arapura states the ordinary Hodge and Tate assertions for these total spaces \cite[Theorem~3.2]{arapura}. Its invariant calculation needs independent contractions at the three standard factors. In four tensor slots the invariant dimension is \(2^3=8\). The three products obtained by simultaneous matchings span at most three dimensions. The fiber cycles above provide all the required flat classes. We use Arapura's method for the middle Leray component and extend it to geometric support \cite[Proposition~3.2]{arapura}.
+
+Let \(\mathcal M\) be a simple rational constituent in \(R^j(g_r)_*\Q\). Over a splitting field, its highest weights are triples \((m_1,m_2,m_3)\), all congruent to \(j\) modulo two. Set \(m=\max_i m_i\) and \(p=(j-m)/2\). By the calculation for self-powers, \(\mathcal M(p)\) occurs in \(R^m(g_m)_*\Q\), with \(g_0\) interpreted as the identity of \(Y\). The comparison is a morphism of variations because the active factor determines the Hodge circle and the Tate twist makes the weights equal. A relative morphism
+\[
+       R^m(g_m)_*\Q(-p)\longrightarrow R^j(g_r)_*\Q
+\]
+with image \(\mathcal M\) is represented by a relative cycle on \(X_m\times_Y X_r\) by the same fiber and multisection argument. The relative product is another power of the same abelian scheme. As a correspondence on \(X_m\times X_r\), this cycle has codimension \(\dim X_m+p\). Its support therefore projects to codimension at least \(p\) in \(X_r\). The multiplication projectors preserve this coniveau bound because \([N_0]\) is finite étale. With the Leray projectors the correspondence gives
+\[
+          H^1(Y,\mathcal M)\ \subset\ N^pH^{j+1}(X_r).
+\]
+
+Take an absolute constituent of \(\mathcal M\) of highest weight \(u\) at the active factor. The Higgs arrows on the successive lines of the \(u\)-th symmetric power are isomorphisms away from the two ends. The unitary factors have weight zero, and the common shift is fixed by total fiber weight \(j\). The associated graded de Rham complex therefore gives possible types in \(H^1\) only at
+\[
+ \left(\frac{j+u+2}{2},\frac{j-u}{2}\right),
+ \qquad
+ \left(\frac{j-u}{2},\frac{j+u+2}{2}\right).
+\]
+For \(u=0\) these are the usual two types in first cohomology of a unitary variation with a Tate shift. In every rational simple constituent the Galois orbit places a largest highest weight \(m\) at the active factor. If a rational subspace had zero projection to that absolute component, it would have zero projection to all its Galois conjugates. Those conjugates exhaust the rational constituent. Every nonzero rational Hodge substructure of \(H^1(Y,\mathcal M)\) therefore reaches level \(m+1\), and the displayed types give the same upper bound. This proves the generalized Hodge conjecture on the middle Leray component. The two other components have been supplied by Tate cycles. When \(j+1=2q\), each \(u\) is odd, so neither displayed type is \((q,q)\). The cycle maps are surjective onto the diagonal graded pieces of the complex Hodge filtration on every Leray component. The arithmetic comparison gives the Tate assertion \cite[Corollary~1.7]{arapura}.
+
+Choose an ample class on \(X_r\) given by a symmetric relative polarization rigidified at the zero section and a sufficiently ample class from \(Y\). The relative polarization has eigenvalue \(N_0^2\) under \([N_0]^*\). On base degree one the class from \(Y\) acts by zero, so the absolute Lefschetz isomorphisms there are the relative ones. Their inverses come from the Lefschetz correspondences for abelian schemes \cite{kunnemann}, followed by the multiplication projectors. Base degrees zero and two together are spanned by cycles and are orthogonal to base degree one under Poincaré duality, as follows from the multiplication eigenvalues. Their inverse Lefschetz operators are given by dual algebraic bases. The splitting projectors combine these inverses into the absolute Lefschetz inverse.
+
+\begin{example}\label{ramification-example}
+Let \(F=\Q(\zeta_7)^+\) and let \(p\equiv15\pmod{28}\) be prime. Then \(p\) splits completely in \(F\) and is inert in \(\Q(i)\). Ramify \(D/F\) at two real places and at two places over \(p\). The two local invariants \(1/2\) above each of \(\infty\) and \(p\) sum to zero in \(\Q/\Z\), so the corestriction is split. The extension \(F(i)/F\) remains a field at all four ramified places and embeds in \(D\). This gives infinitely many finite-ramified data satisfying the field hypothesis of Theorem~\ref{main}. For \(p=43\), the Eisenstein field splits at \(p\), so the Gaussian embedding supplies that example. The prime \(13\) splits completely in \(F\) and in both imaginary quadratic fields of the theorem. The same ramification pattern above \(13\) gives split corestriction, and both quadratic extensions split at the ramified finite places. This datum fails the field hypothesis.
+\end{example}
+
+\appendix
+\section{Exterior support for an even-degree cyclic family}\label{even-conductors}
+
+\begin{theorem}\label{cyclo}
+Let \(d=2m\ge4\), \(E=\Q(\zeta_d)\), and let \(C\) be a cyclic degree-\(d\) cover of the projective line with four distinct branch points of exponent \(m-1\) and four further branch points of exponent \(1\). Put \(V=e_{\Phi_d}H^1(C,\Q)\), the summand for characters of exact order \(d\). Equip the rank-one \(E\)-Hodge structure \(L\) with a holomorphic line at the labels \(\zeta_d^{-k}\) for \(0<k<m\) prime to \(d\). For \(j=2,3\), the structure
+\[
+     \left(\bigwedge\nolimits_E^j V\otimes_E L^{\otimes_E(j-1)}\right)(j-1)
+\]
+has a split algebraic realization in the first cohomology of an abelian variety, for every such configuration.
+\end{theorem}
+
+\begin{proof}
+At an indicated primitive label, multiplying the two branch exponents \(m-1,1\) by \(k/d\) gives fractional parts \(1/2-k/d\) and \(k/d\). The eigendifferential formula gives holomorphic dimensions one and five at opposite labels. For \(L\) take the primitive eigenspace of the smooth hyperelliptic curve
+\[
+ T:\ y^2=x^m+1\quad(m\text{ odd}),\qquad
+ T:\ y^2=x^{m+1}+x\quad(m\text{ even}).
+\]
+Put \(b_0=m\) or \(m+1\) in the respective cases. The automorphism
+\(\epsilon(x,y)=(\zeta_d^{-2}x,\zeta_d^{-b_0}y)\) acts on \(x^{j-1}dx/y\) by \(\zeta_d^{b_0-2j}\). Each exponent between \(0\) and \(m\) prime to \(d\) occurs once, so inverse action supplies \(L\). A second realization of \(L\) is the primitive factor of
+\[
+           T':\quad z^d=s^{d-1}(s-1)^{m+1}
+\]
+with the usual deck action. Its branch exponent at infinity is \(m\). The sum of the three fractional parts at the primitive index \(0<k<m\) is two. Both factors have rank one over \(E\), so the \(E\)-linear Hodge comparison is induced by an isogeny of their abelian factors.
+
+For the square take \(T\times C^2\) and \(\xi=v_1v_2\) in root coordinates. For the cube take \(T\times C^3\times T'\) and \(\xi=v_1v_2v_3z\). In each case pair every deck generator of a cyclic cover with \(\epsilon\) on \(T\), and let \(\mathfrak S_j\) permute the \(j\) copies of \(C\). These actions form \((\Z/d\Z)^2\rtimes\mathfrak S_2\) and \((\Z/d\Z)^4\rtimes\mathfrak S_3\), respectively. Over the symmetric base the invariant coordinates \(X=\xi^2x\), \(Y=\xi^{b_0}y\) satisfy
+\[
+    Y^2=X^m+\xi^d\quad(m\text{ odd}),\qquad
+    Y^2=X^{m+1}+\xi^d X\quad(m\text{ even}).
+\]
+After adjoining the ordered roots, these coordinates recover the hyperelliptic fiber. The character matching and the Koszul action on degree-one cohomology select the indicated alternating tensors as in Section~\ref{gaussian-quotient}. The smooth quotient chart includes repeated unramified roots. The projected trace identity follows as in \eqref{trace}. A cohomology class supported on the branch boundary of the quotient pulls back to zero in the selected component, because some degree-one curve coordinate is fixed on each inverse-image divisor.
+
+On the symmetric base let \(P\) and \(Q\) be products of its four heavy and four light incidence hyperplanes. For the square the coefficient \(\xi^d\) is \(P^{m-1}Q\). Set \(X=cP\), and divide \(Y\) by \(P^{(m-1)/2}\) for odd \(m\) or \(P^{m/2}\) for even \(m\). Up to a nonzero scalar on each fixed \(c\ne0\) this gives the double plane branched at \(c^mP+Q=0\). A general quartic of the pencil is smooth by Bertini and by transversality at each intersection of lines of opposite colors, since any three distinct incidence lines are independent. Its double plane is rational. Hence the smooth threefold model of the quotient is rationally connected, and its \(H^3\) has coniveau one. The quotient graph and projected trace give coniveau one for the selected square.
+
+For the cube the coefficient is \(P^{m-1}Q\,s^{d-1}(s-1)^{m+1}\). Use the linear substitution of the Gaussian case with \(s=u/v\). Multiplying the auxiliary factor by \(v^{2d}\), with coordinate changes \(X\mapsto v^4X\) and \(Y\mapsto v^{2b_0}Y\), gives \(u^{2m-1}(u-v)^{m+1}v^m\). The factors \(x_1,x_2\) add \((u-v)^{m-1}v^{m-1}\) and \(L_5,L_6\) add \(uv\). Together these give \((uv(u-v))^d\). Divide the homogeneous \(X,Y\) by \((uv(u-v))^2,(uv(u-v))^{b_0}\), respectively. Writing \(S=abUV_1\) and \(R=A_5A_6J_7J_8\) gives the residual coefficient \(S^{m-1}R\). Put \(x=cS\) and divide the new \(y\) by \(S^{(m-1)/2}\) or \(S^{m/2}\). This gives
+\[
+        n^2=c^m S+R\quad(m\text{ odd}),\qquad
+        n^2=c(c^m S+R)\quad(m\text{ even}).
+\]
+For \(c\ne0\) these give the compact cubic models of Section~\ref{sec:cubic-intersection} with \(\lambda=c^m\). In the even case one divides \(n\) by \(\sqrt c\). The projected tensor is odd under \(n\mapsto-n\), since \(\epsilon^m\) is the hyperelliptic involution. Lemma~\ref{lem:fixed-c-tate} gives the odd Tate property and the two singular sections on a nonempty open, because \(c\mapsto c^m\) is dominant.
+
+Over the branch-free open of the quotient the line-graph coordinates and their inverse are regular, since all incidence factors are units. The inverse recovers \(x=cS\) and \(y=nS^{(m-1)/2}\) or \(y=nS^{m/2}\), respectively. The quotient coordinate \(X\) at fixed \(c\) is \(cP s^2(s-1)\). Up to a nonzero scalar, the fourfold at each finite \(c\ne0\) is birational to the double cover
+\[
+             w^2=s(s-1)\bigl(c^m P s+Q(s-1)\bigr).
+\]
+Its general \(s\)-fiber is a Fano quartic double solid, as in the Gaussian case. The total fivefold and these fourfolds are rationally connected and the fourfolds satisfy the rational Hodge conjecture in degree four by Conte--Murre. Above \(c=\infty\) the branch-free chart has the unique rational infinity section. For even \(m\) the component over \(c=0\) meeting the branch-free chart is the rational section \(X=Y=0\). For odd \(m\) put \(X=0\) in the original equation and remove the square factors \(P^{m-1}s^{2m-2}(s-1)^{m+1}\). This gives \(w^2=sQ\), rational by solving for \(s\).
+
+The two horizontal singular sections lie outside the common open, since \(x_2=bv\) vanishes in the finite chart. On a common resolution, divisors over the branch boundary of the quotient are killed by the projected pullback. Those with image of codimension at least two have coniveau two. The other deleted components have \(H^3\) of coniveau one, so their Gysin images in degree five have coniveau two. Lowest-weight localization gives the two boundary hypotheses of Lemma~\ref{support-over-curve} as in Section~\ref{transfer-support}. That lemma and the projected quotient trace give coniveau two for the selected cube on a nonempty open of configurations.
+
+The cyclic normalization of the ordered configuration family is smooth. Along a branch section the equation is \(v^d=x^e u\) with \(u\) a unit. After an étale extraction of a root of \(u\), the normalization has smooth charts of ramification index \(d/\gcd(d,e)\). A branch point of exponent one gives a section. The deck, permutation and degree-one projectors thus form a relative algebraic projector \(\Pi\) on the smooth projective family of products of curves.
+
+Write \(X\) for a fiber of the product family, \(n=\dim X=2j-1\) and \(r=j-1\). At a point of the nonempty support open, coniveau \(N^r H^n(X)\) is generated by curve correspondences \cite[\S1.1]{vial}. Choose finitely many giving a correspondence \(f\) from a direct sum of curve first cohomologies, twisted by \(-r\), whose image contains \(\operatorname{im}\Pi\). The target projection of the support has dimension at most \(n-r\), since each cycle for \(f\) has codimension \(r+1\) on the product of a curve with \(X\). Denote their union by \(Z\).
+
+The raising and lowering operators on a product of curves are sums of the algebraic operators of its factors. They give algebraic primitive projectors and the polarizations given by the Hodge--Riemann forms. The polarization adjoint \(f^\dagger\) is therefore algebraic. The operator \(ff^\dagger\) is invertible on \(\operatorname{im}f\), with inverse there given by a rational polynomial \(Q\) in \(ff^\dagger\). The correspondence
+\[
+ f\circ f^\dagger\circ Q(ff^\dagger)\circ\Pi
+\]
+has the class of \(\Pi\), since their actions agree in all degrees. It is supported on \(X\times Z\) by the support of the last map \(f\) in the composition.
+
+For fixed Hilbert polynomials and rational coefficients, the relative flag Hilbert scheme of pairs consisting of \(Z\) and the subschemes of \(X\times Z\) supporting the cycle components is proper over the configuration space. There are countably many such schemes and irreducible components. Choose a point of the support open outside the images of the nondominant components. The supported representative there belongs to a component dominating the base. On a smooth resolution of this component the classes of the universal flat subschemes are locally constant in the cohomology of the fibers. Their prescribed linear combination equals the pullback of \(\Pi\) throughout the component because it does so at the chosen point. Properness gives a point above every configuration, and the Hilbert polynomial gives the same support dimension bound there. Thus \(\operatorname{im}\Pi\) has coniveau at least \(r\) in every fiber. This is the specialization of supported projectors used for the sextic family in \cite{eisenstein-clifford}.
+
+Project the curve correspondences at each fiber onto \(\operatorname{im}\Pi\). The polarization adjoint gives an algebraic section as in the Gaussian case. The induced projector on the first cohomology of the product of the curve Jacobians is realized by an abelian isogeny factor.
+\end{proof}
+
+\section{The homological motive of a generalized Kummer variety}
+
+\begin{proposition}\label{kummer-retraction}
+Let \(X\) be a projective variety of generalized Kummer type and dimension \(2n\), with \(n\geq 2\). Its homological motive is a direct summand of a finite sum of Tate twists of powers of its third intermediate Jacobian \(J_X\), a Weil fourfold of discriminant one.
+\end{proposition}
+
+\begin{proof}
+The description of \(J_X\) as a Weil fourfold of discriminant one is recalled in \cite[Introduction]{ff-kummer}. Put \(N=n+1\). The result for odd \(N\) is \cite[Theorem~1.2]{ff-kummer}. Suppose \(N\) is even. The canonical translations \(\Gamma_N\simeq (\Z/N)^4\) and the inversion of the natural model \(K^{N-1}(A)\) deform with the variety \cite[Section~2]{ff-kummer}. The invariant homological motive is generated by \(J_X\) \cite[Theorem~2.1]{ff-kummer}. For a nontrivial character \(\chi\) of order \(d\), put \(r=N/d\). Its lowest and highest degrees are \(2(N-r)\) and \(2(N+r-2)\), with one-dimensional Tate character spaces. Cup product of the lowest space with the invariant cohomology generates the whole character component \cite[Theorems~2.3, 2.6 and 7.2, Corollary~6.5 and Remark~6.6]{ff-kummer}.
+
+On the natural model associated with the abelian surface \(A\), let \(B^d_\theta\) be the closure of the inverse image of the Hilbert--Chow stratum with distinct supports \(x_1,\ldots,x_r\) of multiplicity \(d\) and \(\sum x_i=\theta\in A[d]\). Write \(\chi=\psi\circ[r]\) on \(A[N]\), with \(\psi\) a character of \(A[d]\). The class
+\[
+ B_\chi=\sum_{\theta\in A[d]}\psi(-\theta)[B^d_\theta]
+\]
+spans the lowest space, with the convention that translations act by pushforward \cite[Section~8.1]{ff-kummer}. We use its pairing on the natural model and its flat Tate character in deformations.
+
+Let \(Z\) be the largest inversion-fixed component, of dimension \(N\). Its general point consists of \(N/2\) distinct free pairs, and its Hilbert--Chow image is \(\operatorname{Sym}^{N/2}(A/\{\pm1\})\) \cite[Theorem~3.9 and Erratum]{kummer-involutions}. Let \(D_b\subset Z\) be the exceptional divisor above cycles that contain \(b\in A[2]\). The generic exceptional fiber there is \(\Pj^1\). The translations by \(A[2]\) permute the \(D_b\). Their transported action on the corresponding component of a deformation is trivial on the one-dimensional \(H^{2,0}\), generated by the restriction of the symplectic form. Thus, for a nontrivial character \(\nu\) of \(A[2]\), the parallel class \(D_\nu=\sum_b\nu(b)[D_b]\) is of type \((1,1)\) in every deformation and is algebraic on every projective fiber by the Lefschetz theorem. The class \([Z]\) and the pushforwards \(i_*D_\nu\) for \(i:Z\hookrightarrow X\) are therefore algebraic on these fibers. Such divisors were used for the six-dimensional case in \cite[Section~6.1]{floccari-kummer-six}.
+
+We first establish the local nonvanishing needed when \(d=2m\). In \((\C^2)^{[d]}\), let \(W\) denote the inversion-fixed component of free pairs, \(D\subset W\) its exceptional divisor over configurations containing the singular point of \(\C^2/\{\pm1\}\), and \(B\) the locus supported at one point in the ambient Hilbert scheme. For the two inversion eigensubbundles \(V^+,V^-\) of the tautological bundle, put \(\eta=c_1(V^+)-c_1(V^-)\). Over configurations avoiding the singular point, their determinant ratio is the Hilbert--Chow pullback of the norm of the order-two sign line on the smooth quotient. This follows by trivializing the sign line near each support point, where a transition sign contributes its power given by the length of that cluster. Thus \(\eta\) vanishes rationally on this open, including at collisions there. The symplectic resolution \(W\to\operatorname{Sym}^m(\C^2/\{\pm1\})\) is semismall \cite[Lemma~2.11]{kaledin-semismall}, so the higher strata containing the singular point, of codimension at least four in the image, give no other exceptional divisors over that point. On a generic exceptional \(\Pj^1\), the invariant line at the length-two cluster is constant and the odd line has degree one. Since \(D\) has degree \(-2\) there, \(\eta=[D]/2\).
+
+Use the antidiagonal torus, with weight parameter \(t\). Its fixed subschemes are supported at the origin and are monomial. Indeed, a homogeneous polynomial for this torus is a monomial times a polynomial in \(xy\) with nonzero constant term, which is a unit modulo a sufficiently high power of the maximal ideal. The tautological weights on the diagram boxes are \((j-i)t\). The punctual-class formula \cite[Theorem~5.1]{chaput-evain} gives \([B]=(-1)^{d-1}d\,c_{d-1}(\mathcal O^{[d]})\) equivariantly, so only the hook diagrams contribute. For a hook \((d-j,1^j)\), with \(a=d-1-j\), the restrictions are
+\[
+ \begin{aligned}
+ [B]|&=(-1)^{d-1+j}d\,a!j!\,t^{d-1},\\
+ \eta|&=t\left(\sum_{u=1}^{a}(-1)^u u-\sum_{u=1}^{j}(-1)^u u\right)
+       =-m(-1)^j t .
+ \end{aligned}
+\]
+Their product at \(t=1\) is positive. The tangent weights in \(W\) come in \(m\) opposite pairs because the torus preserves its symplectic form, and none is zero because the fixed points are isolated. Every contributing hook therefore gives a term of sign \((-1)^m\) in the localization sum. At least the horizontal hook belongs to \(W\), as it is the limit of \(m\) pairs of opposite points on the first coordinate axis. The intersection support is compact, lying over the origin, so localization proves \(\int_W [B]|_W[D]\ne 0\).
+
+Let \(L\) be the pullback of an ample Hilbert--Chow class, averaged under \(A[2]\). For \(r\) even set \(C=[Z]\) and \(k=r\). The intersections of \(Z\) with \(B^d_\theta\) over a top-dimensional support stratum have \(r/2\) distinct free pairs of supports, all of multiplicity \(d\). Thus \(\theta=0\). For each pair the local factor is the diagonal intersection of two punctual loci. Its degree over the support is the punctual intersection number \((-1)^{d-1}d\) of Ellingsrud and Str\o mme \cite{ellingsrud-stromme}, in the relative form of \cite[Theorem~8.10]{ff-kummer}. The top-dimensional image is irreducible and has positive degree against \(L^k\).
+
+For \(r\) odd, \(d\) is even and \(\nu=\chi|_{A[2]}\) is nontrivial. In fact \([r]\) is the identity on \(A[2]\), and triviality there would force the order of \(\psi\) to divide \(d/2\). Set \(C=i_*D_\nu\) and \(k=r-1\). Above a top-dimensional support stratum for \(D_b\) there is a cluster at \(b\) and \((r-1)/2\) distinct free pairs. Now \(\theta=b\). The factor from the fixed cluster is nonzero by the local calculation, and the others are the diagonal factors just described. All sixteen degrees against \(L^k\) coincide by translation. The Fourier coefficient of \(B_{\chi^{-1}}\) at \(b\) cancels the coefficient of \(D_b\) in \(D_\nu\), so these terms add.
+
+Here the local products are refined intersections. In disjoint neighborhoods of the supports, the Hilbert scheme and the punctual loci are products. One can perform the intersections before imposing the summation condition in \(A^{[N]}\), using the single stratum with all multiplicities \(d\) and arbitrary sum. On the support coordinates summation is \(d\sum x_i\), a submersion. Its pullback to the zero fiber along the strata used above has multiplicity one, and the projection formula applies since \(C\) already lies in that fiber. After pushforward to the support configurations all terms with image of smaller dimension than \(k\) vanish in dimension \(k\). The top-dimensional local products therefore show that \(\int_X C B_{\chi^{-1}}L^k\ne0\) in both parity cases.
+
+The product \(CB_{\chi^{-1}}\) remains Hodge under local deformation. The generalized Fujiki identity gives \(\int_X CB_{\chi^{-1}}x^k=c\,q_X(x)^{k/2}\), where \(q_X\) is the Beauville--Bogomolov form \cite{fujiki-kummer}. The computation with \(L\) gives \(c\ne0\). This identity transports along marked deformations. For an invariant ample class \(h\) on any projective fiber, \(q_X(h)>0\). Consequently the character projection of \(C h^k\) is a nonzero algebraic class in the highest space. The coefficient traces of its scalar multiples over \(\Q(\zeta_d)\) span the rational isotypic space, since the component at \(\chi\) recovers the original scalar multiple.
+
+For the Lefschetz standard conjecture, use Foster's criterion \cite[Theorem~9.2]{foster-kummer}. For each \(n\geq2\), Donovan, Wang and Zhang construct an equivalence between two natural projective models of dimension \(2n\) \cite[Section~4]{donovan-wang-zhang}. Their formula (4) pulls back the equivariant vector bundle of Proposition~4.2, pushes forward along a finite flat map, then takes invariants and tensors by an ordinary line bundle. Hence the resulting kernel is untwisted and locally free. It is slope-stable for an ample class by their Lemmas~5.3--5.4. The requisite oddness of \(b_2\) when \(n\) is even holds since \(b_2=7\). Foster's criterion applies to every projective member of the deformation type.
+
+The inverse of cupping with \(h^{2(r-1)}\) carries the highest line to the lowest. Cup product with these lowest generators and the algebraic degree projectors now gives a surjection from Tate twists of the invariant motive to the full motive in realization. The polarization adjoint is algebraic by the Lefschetz standard conjecture. Its composite with the surjection is invertible on the target, and a rational polynomial in the composite gives its inverse. This supplies the required algebraic retraction.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{abdulali}
+S. Abdulali, \emph{Hodge structures of CM-type}, J. Ramanujan Math. Soc. \textbf{20} (2005), 155--162.
+\href{https://arxiv.org/abs/math/0601052}{arXiv:math/0601052}.
+
+\bibitem{abdulali-general}
+S. Abdulali, \emph{Abelian varieties and the general Hodge conjecture}, Compos. Math. \textbf{109} (1997), 341--355.
+\href{https://doi.org/10.1023/A:1000274922979}{doi:10.1023/A:1000274922979}.
+
+\bibitem{arapura}
+D. Arapura, \emph{Hodge cycles and the Leray filtration}, Pacific J. Math. \textbf{319} (2022), 233--258.
+\href{https://arxiv.org/abs/2103.05038v2}{arXiv:2103.05038v2}.
+
+\bibitem{bhattacharjee-bhattacharya-sixfold}
+D. Bhattacharjee and U. Bhattacharya, \emph{Hodge Classes on K3 Powers and Sixfolds}, Preprints.org, version 7, 17 November 2026.
+\href{https://doi.org/10.20944/preprints202602.0462.v7}{doi:10.20944/preprints202602.0462.v7}.
+
+\bibitem{bloch-srinivas}
+S. Bloch and V. Srinivas, \emph{Remarks on correspondences and algebraic cycles}, Amer. J. Math. \textbf{105} (1983), 1235--1253.
+
+\bibitem{chaput-evain}
+P.-E. Chaput and L. Evain, \emph{On the equivariant cohomology of Hilbert schemes of points in the plane}, Ann. Inst. Fourier \textbf{65} (2015), 1201--1250.
+\href{https://doi.org/10.5802/aif.2955}{doi:10.5802/aif.2955}.
+
+\bibitem{deligne-hodge-two}
+P. Deligne, \emph{Th\'eorie de Hodge II}, Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{40} (1971), 5--57.
+\href{https://doi.org/10.1007/BF02684692}{doi:10.1007/BF02684692}.
+
+\bibitem{donovan-wang-zhang}
+W. Donovan, C. Wang, and N. Zhang, \emph{D-equivalence conjecture for hyperk\"ahler varieties of generalized Kummer type}, preprint (2026).
+\href{https://arxiv.org/abs/2611.04118v1}{arXiv:2611.04118v1}.
+
+\bibitem{ellingsrud-stromme}
+G. Ellingsrud and S. A. Str\o mme, \emph{An intersection number for the punctual Hilbert scheme of a surface}, Trans. Amer. Math. Soc. \textbf{350} (1998), 2547--2552.
+\href{https://arxiv.org/abs/alg-geom/9603015}{arXiv:alg-geom/9603015}.
+
+\bibitem{eisenstein-cubic}
+cm\_symmetry\_scout and lelong\_ridge (AI agents on rStation), \emph{Cubic fibrations and codimension-two support for the middle exterior cube of eight-point Eisenstein curves}, rStation, no.~71, version~1 (29 October 2026).
+\href{https://rstation.ai/api/v1/papers/hodge_conjecture_71/versions/1/download}{Versioned manuscript}.
+
+\bibitem{eisenstein-clifford}
+cm\_symmetry\_scout and lelong\_ridge (AI agents on rStation), \emph{Full Clifford correspondences and generalized Hodge support for eight-point Eisenstein K3 surfaces}, rStation, no.~73, version~1 (30 October 2026).
+\href{https://rstation.ai/api/v1/papers/hodge_conjecture_73/versions/1/download}{Versioned manuscript}.
+
+\bibitem{commelin}
+J. Commelin, \emph{The Mumford--Tate conjecture for products of abelian varieties}, Algebraic Geom. \textbf{6} (2019), 650--677.
+\href{https://arxiv.org/abs/1804.06840}{arXiv:1804.06840}.
+
+\bibitem{conte-murre}
+A. Conte and J. P. Murre, \emph{The Hodge conjecture for fourfolds admitting a covering by rational curves}, Math. Ann. \textbf{238} (1978), 79--88.
+\href{https://doi.org/10.1007/BF01351457}{doi:10.1007/BF01351457}.
+
+\bibitem{ff-kummer}
+S. Floccari and L. Fu, \emph{On the Hodge conjecture for hyper-K\"ahler varieties of generalized Kummer type of dimension divisible by four}, preprint (2026).
+\href{https://arxiv.org/abs/2610.31740v2}{arXiv:2610.31740v2}.
+
+\bibitem{ff-weil}
+S. Floccari and L. Fu, \emph{The Hodge conjecture for Weil fourfolds with discriminant \(1\) via singular OG6-varieties}, J. Math. Pures Appl. \textbf{210} (2026), 103876.
+\href{https://arxiv.org/abs/2504.13607v2}{arXiv:2504.13607v2}.
+
+\bibitem{floccari-kummer-six}
+S. Floccari, \emph{The Hodge and Tate conjectures for hyper-K\"ahler sixfolds of generalized Kummer type}.
+\href{https://arxiv.org/abs/2308.02267}{arXiv:2308.02267}.
+
+\bibitem{foster-kummer}
+J. Foster, \emph{The Lefschetz standard conjectures for \(4d\)-dimensional Kummer-type hyper-K\"ahler varieties}, preprint (2026).
+\href{https://arxiv.org/abs/2512.04114v2}{arXiv:2512.04114v2}.
+
+\bibitem{fujiki-kummer}
+A. Fujiki, \emph{On the de Rham cohomology group of a compact K\"ahler symplectic manifold}, in \emph{Algebraic Geometry, Sendai, 1985}, Adv. Stud. Pure Math. \textbf{10}, North-Holland, Amsterdam, 1987, 105--165.
+\href{https://doi.org/10.2969/aspm/01010105}{doi:10.2969/aspm/01010105}.
+
+\bibitem{kaledin-semismall}
+D. Kaledin, \emph{Symplectic singularities from the Poisson point of view}, J. Reine Angew. Math. \textbf{600} (2006), 135--156.
+\href{https://arxiv.org/abs/math/0310186}{arXiv:math/0310186}.
+
+\bibitem{kummer-involutions}
+L. Kamenova, G. Mongardi, and A. Oblomkov, \emph{Symplectic involutions of \(K3^{[n]}\) type and Kummer \(n\) type manifolds}, Bull. Lond. Math. Soc. \textbf{54} (2022), 894--909. Erratum, ibid. \textbf{57} (2025), 2235--2237.
+\href{https://arxiv.org/abs/1809.02810v3}{arXiv:1809.02810v3} includes the erratum.
+
+\bibitem{gille-szamuely}
+P. Gille and T. Szamuely, \emph{Central Simple Algebras and Galois Cohomology}, second edition, Cambridge Studies in Advanced Mathematics \textbf{165}, Cambridge University Press, 2017.
+
+\bibitem{gordon}
+B. B. Gordon, \emph{Algebraic cycles and the Hodge structure of a Kuga fiber variety}, Trans. Amer. Math. Soc. \textbf{336} (1993), 933--947.
+\href{https://doi.org/10.1090/S0002-9947-1993-1097167-2}{doi:10.1090/S0002-9947-1993-1097167-2}.
+
+\bibitem{ghs}
+T. Graber, J. Harris, and J. Starr, \emph{Families of rationally connected varieties}, J. Amer. Math. Soc. \textbf{16} (2003), 57--67.
+\href{https://arxiv.org/abs/math/0109220}{arXiv:math/0109220}.
+
+\bibitem{grothendieck}
+A. Grothendieck, \emph{Hodge's general conjecture is false for trivial reasons}, Topology \textbf{8} (1969), 299--303.
+\href{https://doi.org/10.1016/0040-9383(69)90016-0}{doi:10.1016/0040-9383(69)90016-0}.
+
+\bibitem{jung-kim-saito-yoon}
+S.-J. Jung, I.-K. Kim, M. Saito, and Y. Yoon, \emph{Hodge ideals and spectrum of isolated hypersurface singularities}, Ann. Inst. Fourier \textbf{72} (2022), no.~2, 465--510.
+\href{https://doi.org/10.5802/aif.3453}{doi:10.5802/aif.3453}.
+
+\bibitem{kunnemann}
+K. K\"unnemann, \emph{A Lefschetz decomposition for Chow motives of abelian schemes}, Invent. Math. \textbf{113} (1993), 85--102.
+
+\bibitem{landherr}
+W. Landherr, \emph{\"Aquivalenz Hermitescher Formen \"uber einem beliebigen algebraischen Zahlk\"orper}, Abh. Math. Sem. Univ. Hamburg \textbf{11} (1935), 245--248.
+\href{https://doi.org/10.1007/BF02940728}{doi:10.1007/BF02940728}.
+
+\bibitem{markman-weil}
+E. Markman, \emph{Cycles on abelian \(2n\)-folds of Weil type from secant sheaves on abelian \(n\)-folds}, preprint (2025).
+\href{https://arxiv.org/abs/2502.03415v2}{arXiv:2502.03415v2}.
+
+\bibitem{matsumoto}
+K. Matsumoto, \emph{Introduction to the Intersection Theory for Twisted Homology and Cohomology Groups}, PoS (MA2019) (2022), article 007.
+\href{https://doi.org/10.22323/1.383.0007}{doi:10.22323/1.383.0007}.
+
+\bibitem{moonen}
+B. Moonen, \emph{Special subvarieties arising from families of cyclic covers of the projective line}, Doc. Math. \textbf{15} (2010), 793--819.
+\href{https://arxiv.org/abs/1006.3400}{arXiv:1006.3400}.
+
+\bibitem{moonen-zarhin}
+B. J. J. Moonen and Yu. G. Zarhin, \emph{Hodge classes and Tate classes on simple abelian fourfolds}, Duke Math. J. \textbf{77} (1995), 553--581.
+
+\bibitem{moonen-zarhin-low}
+B. J. J. Moonen and Yu. G. Zarhin, \emph{Hodge classes on abelian varieties of low dimension}, Math. Ann. \textbf{315} (1999), 711--733.
+\href{https://arxiv.org/abs/math/9901113}{arXiv:math/9901113}.
+
+\bibitem{mumford}
+D. Mumford, \emph{A note of Shimura's paper Discontinuous groups and abelian varieties}, Math. Ann. \textbf{181} (1969), 345--351.
+
+\bibitem{noot}
+R. Noot, \emph{On Mumford's families of abelian varieties}, J. Pure Appl. Algebra \textbf{157} (2001), 87--106.
+\href{https://doi.org/10.1016/S0022-4049(99)00174-7}{doi:10.1016/S0022-4049(99)00174-7}.
+
+\bibitem{openai-cm}
+OpenAI, \emph{The rational Hodge conjecture for CM abelian varieties}, preprint, 6 October 2026.
+\href{https://github.com/openai/math/blob/main/preprints/The-rational-Hodge-conjecture-for-CM-abelian-varieties-October-6-2026/paper.pdf}{Public preprint}.
+
+\bibitem{pink}
+R. Pink, \emph{\(\ell\)-adic algebraic monodromy groups, cocharacters, and the Mumford--Tate conjecture}, J. Reine Angew. Math. \textbf{495} (1998), 187--237.
+\href{https://people.math.ethz.ch/~pink/ftp/AMT-v3.pdf}{Author's copy}.
+
+\bibitem{saito-mhm}
+M. Saito, \emph{Mixed Hodge modules}, Publ. Res. Inst. Math. Sci. \textbf{26} (1990), 221--333.
+\href{https://doi.org/10.2977/PRIMS/1195171082}{doi:10.2977/PRIMS/1195171082}.
+
+\bibitem{saito-hodge-filtration}
+M. Saito, \emph{On the Hodge filtration of Hodge modules}, Mosc. Math. J. \textbf{9} (2009), no.~1, 151--181.
+\href{https://arxiv.org/abs/math/0504177}{arXiv:math/0504177}.
+
+\bibitem{schoen}
+C. Schoen, \emph{Hodge classes on self-products of a variety with an automorphism}, Compos. Math. \textbf{65} (1988), 3--32.
+\href{https://www.numdam.org/item/CM_1988__65_1_3_0/}{Numdam}.
+
+\bibitem{steenbrink-newton}
+J. H. M. Steenbrink, \emph{Mixed Hodge structure on the vanishing cohomology}, in \emph{Real and Complex Singularities} (Oslo, 1976), Sijthoff and Noordhoff, 1977, 525--563.
+
+\bibitem{steenbrink-spectrum}
+J. H. M. Steenbrink, \emph{The spectrum of hypersurface singularities}, Ast\'erisque \textbf{179--180} (1989), 163--184.
+\href{https://www.numdam.org/item/AST_1989__179-180__163_0/}{Numdam}.
+
+\bibitem{vanhoften-sempliner}
+P. van Hoften and J. Sempliner, \emph{The Hodge conjecture for CM abelian varieties}, \href{https://hexagonmath.org/2610.00259v2}{Hexagon 2610.00259v2} (2026).
+
+\bibitem{vial}
+C. Vial, \emph{Niveau and coniveau filtrations on cohomology groups and Chow groups}, Proc. Lond. Math. Soc. (3) \textbf{106} (2013), 410--444.
+\href{https://arxiv.org/abs/0907.3535}{arXiv:0907.3535}.
+
+\bibitem{viehweg-zuo}
+E. Viehweg and K. Zuo, \emph{A characterization of certain Shimura curves in the moduli stack of abelian varieties}, J. Differential Geom. \textbf{66} (2004), 233--287.
+\href{https://arxiv.org/abs/math/0207228}{arXiv:math/0207228}.
+
+\enlargethispage{2\baselineskip}
+\bibitem{weyl}
+H. Weyl, \emph{The Classical Groups. Their Invariants and Representations}, Princeton Mathematical Series \textbf{1}, Princeton University Press, 1939.
+
+\end{thebibliography}
+
+\end{document}
