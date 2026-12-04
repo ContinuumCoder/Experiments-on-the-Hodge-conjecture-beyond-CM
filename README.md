@@ -9,6 +9,12 @@ These papers use cyclic covers, fixed loci and singular strata to construct such
 | *Exceptional Hodge Classes on Mumford Fourfolds* | [Read](papers/mumford-fourfolds.pdf) | [Source](papers/mumford-fourfolds.tex) |
 | *Hodge Classes on Powers of Generalized Kummer and O’Grady Varieties* | [Read](papers/generalized-kummer-varieties.pdf) | [Source](papers/generalized-kummer-varieties.tex) |
 
+### Lean formalization 1.0 for the conductor-seven Mumford fourfold
+
+Lean checks the proof of Example 4.1 from the stated classical inputs and the marked split-corestriction representation of the fourfold. It proves algebraic curve support for the sixteen specified classes on the Gaussian auxiliary product and constructs the two rational codimension-two cycles on the fourfold’s square. Their classes form a basis of the middle Künneth Hodge classes modulo products of divisors.
+
+The release verifies the paper’s deductions from those inputs through both conclusions. The remaining library work is to formalize the classical theorems and comparison constructions that the proof uses. [Lean source and release statement](formalization/README.md) · [Classical inputs](formalization/v1/classical-inputs.md) · [Kernel audit](formalization/v1/endpoint-audit.log)
+
 ## Mumford fourfolds
 
 Mumford’s construction starts from a totally real cubic field $F$ and a quaternion algebra $D/F$ split at exactly one real place, with split corestriction to $\mathbb{Q}$. At a non-CM period the rational endomorphism algebra is $\mathbb{Q}$, while the complex Hodge representation is the tensor product of three two-dimensional standard representations. Their independent invariants account for the exceptional classes on the square. The construction makes it possible to produce non-CM cycles despite having only scalar endomorphisms on the original fourfold.

@@ -1,0 +1,21 @@
+name = "mumford"
+defaultTargets = ["Mumford"]
+allowNonModules = true
+
+[[lean_lib]]
+name = "Mumford"
+
+[[lean_lib]]
+name = "MumfordHodgeComputer"
+srcDir = "hodgecomputer"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[require]]
+name = "HodgeTestbed"
+git = "https://github.com/hodge-computer/sextics.git"
+rev = "28ac591b9ace3ecbb52dfd6f14c25d84b1cd992c"
+subDir = "formal/lean"

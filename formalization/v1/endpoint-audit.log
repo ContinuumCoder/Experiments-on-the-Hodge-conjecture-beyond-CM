@@ -1,0 +1,10 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+OpenAI Math 3344da59991ed94f9ba711217b29c1d760badfa6
+Compiler result: exit 0
+'Mumford.MumfordSquare.exists_classicalGaussianSupports_of_classical_theory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mumford.MumfordSquare.exists_mumford_1969_exceptional_basis_of_classical_theory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
