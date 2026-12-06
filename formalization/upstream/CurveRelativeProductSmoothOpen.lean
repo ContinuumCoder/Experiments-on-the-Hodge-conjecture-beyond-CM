@@ -1,5 +1,5 @@
 import MumfordUpstream.CurveRelativeProductBaseChange
-import Mathlib.AlgebraicGeometry.Geometrically.Integral
+import MumfordUpstream.CurveRationalFibreIntegrality
 import Mathlib.AlgebraicGeometry.Morphisms.Etale
 
 /-! The smooth, finite covering locus of the relative product. -/
@@ -9,6 +9,7 @@ namespace MumfordUpstream.CurveSmoothRelativeProductModel
 open AlgebraicGeometry CategoryTheory Limits TopologicalSpace
 open Mumford.Betti
 open MumfordUpstream.CurveRelativeProductBaseChange
+open MumfordUpstream.CurveRationalFibreIntegrality
 open OAI.AlgebraicGeometry.Cycles.Functoriality.AnalyticRestriction.Construction
 open OAI.AlgebraicGeometry.Foundations.Scheme
 
@@ -67,10 +68,52 @@ def restrictedRelativeProductIso : pullback (α a U) (β b U) ≅
   rw [Category.assoc h.isoPullback.hom, IsOpenImmersion.isoOfRangeEq_hom_fac,
     Category.assoc, mapToRelative_snd, h.isoPullback_hom_snd]
 
+/-- The relative product over a smooth curve is smooth even where that
+curve is ramified over the original parameter. -/
+theorem relativeProductOpen_finiteSmooth_geometry [IsFinite (α a U)]
+    [Smooth (β b U)] [IntegralRationalFibres (β b U) (U.ι ≫ S.hom)]
+    [Nonempty (a.left ⁻¹ᵁ U)] :
+    IsFinite (relativeProductOpenSecond a b (V b U)).left ∧
+      Smooth (relativeProductOpen a b (V b U)).hom ∧ IsIntegral (relativeProductOpen a b (V b U)).left := by
+  let e := restrictedRelativeProductIso a b U
+  let f := (relativeProductOpenSecond a b (V b U)).left
+  have he : e.inv ≫ pullback.snd (α a U) (β b U) = f := by
+    rw [← restrictedRelativeProductIso_snd a b U]
+    exact e.inv_hom_id_assoc f
+  let : IsFinite f := he ▸ inferInstanceAs (IsFinite (e.inv ≫ pullback.snd (α a U) (β b U)))
+  let : IsIntegral E.toOver.left := E.property
+  let : IsIntegral (a.left ⁻¹ᵁ U).toScheme := isIntegral_of_isOpenImmersion (a.left ⁻¹ᵁ U).ι
+  let : Smooth E.toOver.hom := E.presentation.smooth
+  have hα : α a U ≫ U.ι ≫ S.hom = (a.left ⁻¹ᵁ U).ι ≫ E.toOver.hom := by
+    rw [← Category.assoc, morphismRestrict_ι, Category.assoc, a.w]
+  let : Smooth (α a U ≫ U.ι ≫ S.hom) :=
+    hα.symm ▸ inferInstanceAs (Smooth ((a.left ⁻¹ᵁ U).ι ≫ E.toOver.hom))
+  let : LocallyOfFiniteType (α a U ≫ U.ι ≫ S.hom) := inferInstance
+  let : IsIntegral (pullback (β b U) (α a U)) :=
+    smooth_pullback_isIntegral (β b U) (U.ι ≫ S.hom) (α a U)
+  let eSwap := pullbackSymmetry (α a U) (β b U)
+  let : Nonempty (pullback (α a U) (β b U) : Scheme.{0}) :=
+    ⟨eSwap.inv (Classical.choice inferInstance)⟩
+  let : IsIntegral (pullback (α a U) (β b U)) := isIntegral_of_isOpenImmersion eSwap.hom
+  let : Nonempty (relativeProductOpen a b (V b U)).left := ⟨e.hom (Nonempty.some inferInstance)⟩
+  have hS : Smooth (relativeProductOpen a b (V b U)).hom := by
+    have hβ : β b U ≫ U.ι ≫ S.hom = (openSchemeOver X.toOver (V b U)).hom := by
+      rw [← Category.assoc, morphismRestrict_ι, Category.assoc, b.w]
+      rfl
+    have hComp : e.inv ≫ pullback.fst (α a U) (β b U) ≫ α a U ≫ U.ι ≫ S.hom =
+        (relativeProductOpen a b (V b U)).hom := by
+      rw [← Category.assoc (pullback.fst (α a U) (β b U)), pullback.condition,
+        Category.assoc (pullback.snd (α a U) (β b U)), hβ, ← Category.assoc, he]
+      exact (relativeProductOpenSecond a b (V b U)).w
+    exact hComp ▸ inferInstanceAs
+      (Smooth (e.inv ≫ pullback.fst (α a U) (β b U) ≫ (α a U ≫ U.ι ≫ S.hom)))
+  exact ⟨‹_›, hS, isIntegral_of_isOpenImmersion e.inv⟩
+
 /-- The actual restriction above the chosen open is finite étale over
-W_S, and is smooth and integral if W_S is geometrically integral over S. -/
+the restricted family. Its integrality uses the actual complex fibres. -/
 theorem relativeProductOpen_geometry [IsFinite (α a U)] [Etale (α a U)]
-    [Smooth (β b U)] [GeometricallyIntegral (β b U)] [Nonempty (a.left ⁻¹ᵁ U)] :
+    [Smooth (β b U)] [IntegralRationalFibres (β b U) (U.ι ≫ S.hom)]
+    [Nonempty (a.left ⁻¹ᵁ U)] :
     IsFinite (relativeProductOpenSecond a b (V b U)).left ∧
     Etale (relativeProductOpenSecond a b (V b U)).left ∧
     Smooth (relativeProductOpen a b (V b U)).hom ∧ IsIntegral (relativeProductOpen a b (V b U)).left := by
@@ -89,14 +132,23 @@ theorem relativeProductOpen_geometry [IsFinite (α a U)] [Etale (α a U)]
     rw [← (relativeProductOpenSecond a b (V b U)).w]
     change Smooth (f ≫ (openSchemeOver X.toOver (V b U)).hom)
     infer_instance
+  let : IsIntegral E.toOver.left := E.property
   let : IsIntegral (a.left ⁻¹ᵁ U).toScheme := isIntegral_of_isOpenImmersion (a.left ⁻¹ᵁ U).ι
-  let : IsLocallyNoetherian E.toOver.left := E.presentation.projective.isNoetherian.toIsLocallyNoetherian
-  let : IsLocallyNoetherian (a.left ⁻¹ᵁ U).toScheme := inferInstance
-  let : IsIntegral (pullback (α a U) (β b U)) := inferInstance
+  let : Smooth E.toOver.hom := E.presentation.smooth
+  let : LocallyOfFiniteType (α a U ≫ U.ι ≫ S.hom) := by
+    rw [← Category.assoc, morphismRestrict_ι, Category.assoc, a.w]
+    infer_instance
+  let : IsIntegral (pullback (β b U) (α a U)) :=
+    smooth_pullback_isIntegral (β b U) (U.ι ≫ S.hom) (α a U)
+  let eSwap := pullbackSymmetry (α a U) (β b U)
+  let : Nonempty (pullback (α a U) (β b U) : Scheme.{0}) :=
+    ⟨eSwap.inv (Classical.choice inferInstance)⟩
+  let : IsIntegral (pullback (α a U) (β b U)) := isIntegral_of_isOpenImmersion eSwap.hom
   let : Nonempty (relativeProductOpen a b (V b U)).left := ⟨e.hom (Nonempty.some inferInstance)⟩
   exact ⟨‹_›,‹_›,hS,isIntegral_of_isOpenImmersion e.inv⟩
 
 #print axioms relativeProductOpen_geometry
+#print axioms relativeProductOpen_finiteSmooth_geometry
 
 end
 end MumfordUpstream.CurveSmoothRelativeProductModel

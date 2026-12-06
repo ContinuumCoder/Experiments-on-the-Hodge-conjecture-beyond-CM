@@ -180,16 +180,20 @@ private theorem ellipticReciprocalOrigin_ideal (p : PrimeSpectrum (AuxiliaryReci
   rw [show e.toRingHom (finiteParameterCoordinate .E₀) = reciprocalCoordinate .E₀ from ellipticReciprocalAffineEquiv_parameter,
     show e.toRingHom (finiteRootCoordinate .E₀) = ellipticInfinityRoot from ellipticReciprocalAffineEquiv_root]
 
+set_option backward.defeqAttrib.useBackward false in
+set_option backward.isDefEq.respectTransparency true in
 /-- At the reciprocal origin of (E_0), the actual root (y_0/x_0^2)
 generates the local maximal ideal and (1/x_0) is its square times a unit. -/
 theorem ellipticInfinityLocal_uniformizer (p : PrimeSpectrum (AuxiliaryReciprocalRing .E₀))
     (hp : reciprocalCoordinate .E₀ ∈ p.asIdeal) :
     let A := Localization.AtPrime p.asIdeal
-    let q := algebraMap (AuxiliaryReciprocalRing .E₀) A
+    let q : AuxiliaryReciprocalRing .E₀ →+* A :=
+      @algebraMap (AuxiliaryReciprocalRing .E₀) A _ _ OreLocalization.instAlgebra
     IsLocalRing.maximalIdeal A = Ideal.span {q ellipticInfinityRoot} ∧
       ∃ u : Aˣ, q (reciprocalCoordinate .E₀) = (q ellipticInfinityRoot) ^ 2 * (u : A) := by
   let A := Localization.AtPrime p.asIdeal
-  let q := algebraMap (AuxiliaryReciprocalRing .E₀) A
+  let q : AuxiliaryReciprocalRing .E₀ →+* A :=
+      @algebraMap (AuxiliaryReciprocalRing .E₀) A _ _ OreLocalization.instAlgebra
   let v := q (reciprocalCoordinate .E₀)
   let y := q ellipticInfinityRoot
   have hu : reciprocalCoordinate .E₀ ^ 2 + 1 ∉ p.asIdeal := by
@@ -201,11 +205,16 @@ theorem ellipticInfinityLocal_uniformizer (p : PrimeSpectrum (AuxiliaryReciproca
   have hunit : IsUnit (v ^ 2 + 1) := by
     have h := IsLocalization.map_units A q₁
     change IsUnit (q (reciprocalCoordinate .E₀ ^ 2 + 1)) at h
-    simpa only [map_add, map_pow, map_one] using h
+    rw [q.map_add, q.map_pow, q.map_one] at h
+    exact h
   let u := hunit.unit
   have hvalue : (u : A) = v ^ 2 + 1 := hunit.unit_spec
   have hrel : y ^ 2 = v * (v ^ 2 + 1) := by
-    simpa only [map_pow, map_mul, map_add, map_one] using congrArg q ellipticInfinityRoot_sq
+    have h := congrArg (fun x : AuxiliaryReciprocalRing .E₀ => q x) ellipticInfinityRoot_sq
+    change q (ellipticInfinityRoot ^ 2) =
+      q (reciprocalCoordinate .E₀ * (reciprocalCoordinate .E₀ ^ 2 + 1)) at h
+    rw [q.map_pow, q.map_mul, q.map_add, q.map_pow, q.map_one] at h
+    exact h
   have hv : v = y ^ 2 * (↑u⁻¹ : A) := by rw [hrel, ← hvalue, mul_assoc, Units.mul_inv, mul_one]
   change IsLocalRing.maximalIdeal A = Ideal.span {y} ∧ _
   refine ⟨?_, ⟨u⁻¹, hv⟩⟩

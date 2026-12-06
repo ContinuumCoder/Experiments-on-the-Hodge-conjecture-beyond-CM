@@ -135,6 +135,10 @@ private abbrev rz := gaussianPrincipalMarkedInclusionOfDvd_range Y h
 private abbrev e := higherDirectImageCartesianIso (IX Y d) (IX Y g) (a Y h) (hb h) (cf Y h) (ha Y h) (ra Y h) 4
 private abbrev u := higherDirectImageCartesianIso (IU Y d) (IU Y g) (z Y h) (hb h) (ck Y h) (hz Y h) (rz Y h) 4
 
+/-- The compact fourth direct image restricts along the actual inclusion
+of principal parameter opens. -/
+abbrev gaussianCompactFourOpenRestrictionIso := e Y h
+
 private abbrev SignNormalization (c : ℂ[X]) :=
   (H (B c) 4).map (sign Y c) ≫ (directImageBettiSheafIso (f Y c) (IX Y c) 4).hom =
     (directImageBettiSheafIso (f Y c) (IX Y c) 4).hom ≫

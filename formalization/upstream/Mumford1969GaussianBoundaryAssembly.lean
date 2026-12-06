@@ -39,8 +39,7 @@ theorem classicalGaussianSupports_of_projectiveMarkedCorrections
     (kunneth : OrthogonalDegreeOneCurveProjection) (vial : ClassicalDegreeFiveCurveGeneration)
     (resolve : EquivariantProjectiveLogResolutionForInvolution)
     (fibreResolutions : ClassicalProjectiveCurveFibreResolutions)
-    (fano : SmoothQuarticDoubleSolidModel) (ghs : RationalConnectivityFromAffineGeneralFibres)
-    (BS : RationalConnectivityConiveauThree) (moving : GeometricConiveauPullback)
+    (BS : RationalConnectivityConiveauThree) (moving : GeometricConiveauPullbackInDegreeFive)
     (localization : ProjectiveBoundaryLocalizationDegreeFive)
     (hCorr : GaussianBranchCorrections restriction) :
     ClassicalGaussianSupports m τ restriction := by
@@ -51,7 +50,7 @@ theorem classicalGaussianSupports_of_projectiveMarkedCorrections
   have hW : Y.W.complexDimension = 5 := by have h := G.quotientDimension; omega
   obtain ⟨g,hg,hC⟩ := hCorr t hp ht Y hW D
   exact ⟨Y,G,fun proj hAdj hRange => gaussianTrace_odd_le_of_projectiveBoundary Y hp G D
-    fibreResolutions fano ghs BS moving localization g hg hC proj hAdj hRange⟩
+    fibreResolutions BS moving localization g hg hC proj hAdj hRange⟩
 
 #print axioms classicalGaussianSupports_of_projectiveMarkedCorrections
 

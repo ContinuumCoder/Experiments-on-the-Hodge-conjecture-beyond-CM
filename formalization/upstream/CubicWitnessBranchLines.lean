@@ -106,7 +106,33 @@ theorem branchLine_has_certified_connectedOpen
   rw [Multiset.mem_toFinset, Polynomial.mem_roots hf]
   exact (eval_branchLinePolynomial q s d).trans hz
 
+/-- The scalar open on the line can be taken to be principal, with
+both marked parameters retained. -/
+theorem branchLine_has_certified_principalOpen
+    (d : MvPolynomial CubicBranchParameterIndex ℂ)
+    (hD : ∀ t : CubicBranchParameter, eval t d ≠ 0 → Function.Injective t.points ∧
+      t.toPlaneParameter ∈ certifiedCubicPlaneParameters ∧
+      cubicProjectiveJacobianLocus (coefficients t.rows t.gamma) = range (movingSectionAmbientPoint t.rows t.gamma))
+    (q : CubicBranchParameter) (hq : eval q d ≠ 0) :
+    ∃ f : Polynomial ℂ, f.eval 0 ≠ 0 ∧ f.eval 1 ≠ 0 ∧ IsPathConnected {t | f.eval t ≠ 0} ∧
+      ∀ s, f.eval s ≠ 0 → let t := branchLineFromWitness q s
+        Function.Injective t.points ∧ t.toPlaneParameter ∈ certifiedCubicPlaneParameters ∧
+          cubicProjectiveJacobianLocus (coefficients t.rows t.gamma) = range (movingSectionAmbientPoint t.rows t.gamma) := by
+  classical
+  obtain ⟨bad,hBad,h₀,h₁,hPath,h⟩ := branchLine_has_certified_connectedOpen d hD q hq
+  let f := ∏ s ∈ hBad.toFinset, (Polynomial.X - Polynomial.C s)
+  have hf (s : ℂ) : f.eval s ≠ 0 ↔ s ∉ bad := by
+    have hFactor (t : ℂ) : (Polynomial.evalRingHom s) (Polynomial.X - Polynomial.C t) ≠ 0 ↔ s ≠ t := by
+      change (Polynomial.X - Polynomial.C t).eval s ≠ 0 ↔ s ≠ t
+      simp only [Polynomial.eval_sub,Polynomial.eval_X,Polynomial.eval_C,sub_ne_zero]
+    change Polynomial.evalRingHom s f ≠ 0 ↔ _
+    simp only [f,map_prod,Finset.prod_ne_zero_iff,hFactor,Set.Finite.mem_toFinset]
+    exact ⟨fun hh hs => hh s hs rfl,fun hh t ht e => hh (e.symm ▸ ht)⟩
+  have hSet : {t | f.eval t ≠ 0} = badᶜ := Set.ext hf
+  exact ⟨f,(hf 0).mpr h₀,(hf 1).mpr h₁,hSet ▸ hPath,fun s hs => h s ((hf s).mp hs)⟩
+
 #print axioms branchLine_has_certified_connectedOpen
+#print axioms branchLine_has_certified_principalOpen
 
 end
 end MumfordUpstream.CubicAmbientTopology

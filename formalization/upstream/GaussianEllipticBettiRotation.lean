@@ -1,7 +1,7 @@
 import MumfordUpstream.GaussianEllipticGlobalRotation
 import OAI.AlgebraicGeometry.ComplexMultiplication.HodgeComparison.BilinearRational
 import Mathlib.LinearAlgebra.Eigenspace.Charpoly
-import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
+import MumfordUpstream.ComplexSpanningInvariance
 
 /-! The square of the actual Gaussian rotation on rational elliptic cohomology. -/
 
@@ -77,11 +77,14 @@ private theorem rationalSquareOfRotation {U : Type} [AddCommGroup U] [Module ℚ
     rw [smul_smul,mul_assoc,hci,← smul_smul,neg_one_smul]
   apply LinearMap.ext
   intro x
-  apply Module.FaithfullyFlat.tensorProduct_mk_injective (A := ℚ) (B := ℂ) U
+  change T (T x) = -x
+  apply sub_eq_zero.mp
+  apply (MumfordUpstream.ComplexSpanningInvariance.one_tmul_eq_zero_iff _).mp
+  rw [TensorProduct.tmul_sub]
+  apply sub_eq_zero.mpr
   have h := hSq ((1 : ℂ) ⊗ₜ[ℚ] x)
-  change (1 : ℂ) ⊗ₜ[ℚ] T (T x) = (1 : ℂ) ⊗ₜ[ℚ] (-x)
   rw [TensorProduct.tmul_neg]
-  simpa only [M,LinearMap.baseChange_tmul] using h
+  simpa only [M, LinearMap.baseChange_tmul] using h
 
 /-- The rotation of the compact Gaussian elliptic curve induces the
 actual rational quadratic action and its inverse complex character. -/

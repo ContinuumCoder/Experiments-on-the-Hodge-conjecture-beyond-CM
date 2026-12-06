@@ -1,7 +1,9 @@
 import MumfordUpstream.GaussianCompactHilbertAction
 import MumfordUpstream.GaussianCompactSurfaceCoefficientComparison
 import MumfordUpstream.GaussianHilbertRelativeFibreClass
+import MumfordUpstream.GaussianHilbertVerifiedFibreClass
 import MumfordUpstream.GaussianHilbertDimensionBounds
+import MumfordUpstream.CurveProjectiveHilbertDimensionProof
 import MumfordUpstream.GaussianHilbertSheetFibreMap
 import MumfordUpstream.FlatHilbertSurfaceTransport
 
@@ -16,7 +18,6 @@ open Mumford.FiberBettiStalk Mumford.FiniteDirectImage
 open Mumford.GeometricCorrespondences (nativeProduct nativeProductFst nativeProductSnd)
 open MumfordUpstream.CyclicPeriodCompactCurve MumfordUpstream.CurveProjectiveHilbertFamilies
 open MumfordUpstream.CurveSmoothRelativeProductModel MumfordUpstream.CurveFiniteSurfaceLeray
-open MumfordUpstream.FlatSurfaceCycleSpecialization
 open MumfordUpstream.ProjectiveSchemeCycleComparison MumfordUpstream.RelativeSupportPullback
 open OAI.AlgebraicGeometry OAI.AlgebraicGeometry.Foundations.Scheme
 open OAI.AlgebraicGeometry.ComplexPoints.Analytic.SchemePointHomeomorphs
@@ -117,8 +118,7 @@ private abbrev B₄ (c : ℂ) (hc) (F : GaussianSmoothFibre Y c) :=
 private theorem actualRelativeHilbertSheetClass
     [hI : IsIntegral (Rp Y D).left] [hSm : Smooth (Rp Y D).hom]
     [hN : IsNoetherian (Rp Y D).left] [hMet : MetrizableSpace (schemeComplexPoints (Rp Y D))]
-    (degree : ClassicalProjectiveHilbertDimension) (total : ClassicalFlatFamilySupportDimension)
-    (specialize : ClassicalFlatSurfaceCycleFibre) (hSmooth : Smooth (Y.parameter.left ∣_ S g))
+    (hSmooth : Smooth (Y.parameter.left ∣_ S g))
     (c : ℂ) (hc : schemeComplexPoints.underlying (finiteParameterPoint c) ∈ S g)
     (M : GaussianSmoothFibre Y c) (t : schemeComplexPoints (T Y D))
     (h : schemeComplexPoints.map D.completion.parameter (schemeComplexPoints.map D.completion.immersion t) =
@@ -141,20 +141,17 @@ private theorem actualRelativeHilbertSheetClass
     (schemeComplexPoints.map D.completion.immersion t) h
   have hIdeal := gaussianHilbertRelativeSheet_ideal Y D.hilbertFamily D.component D.multisection
     g D.completion c hc M t h a rfl
-  exact @gaussianHilbertRelativeFibreClass p Y _ D.hilbertFamily D.component D.multisection
-    g D.completion hI hSm hN hMet c hc M t h specialize hSmooth hn
-    (gaussianHilbertRelative_componentDimensionLE Y D degree total t)
-    (gaussianHilbertRelativeSheet_componentDimensionLE Y D c M a degree j hIdeal) a rfl
+  exact @gaussianHilbertVerifiedFibreClass p Y _ D.hilbertFamily D.component D.multisection
+    g D.completion hI hSm hN hMet c hc M t h hSmooth hn
+    (gaussianHilbertRelativeSheet_componentDimensionLE Y D c M a classicalProjectiveHilbertDimension j hIdeal) a rfl
 
 /-- The cohomological coefficient on a selected sheet is the Betti
 class of the original Hilbert fibre, with multiplicity one on the
 covering sheet. -/
 theorem gaussianActualSurfaceSheetReadout
-    (degree : ClassicalProjectiveHilbertDimension) (total : ClassicalFlatFamilySupportDimension)
-    (specialize : ClassicalFlatSurfaceCycleFibre)
     (connected : IntegralComplexAnalyticOpenPathConnected)
     (hSmooth : Smooth (Y.parameter.left ∣_ S g))
-    (hIntegral : GeometricallyIntegral (Y.parameter.left ∣_ S g))
+    (hIntegral : GaussianIntegralPrincipalFibres Y g)
     (hW : Y.W.complexDimension = 5)
     {R : Variety} (F : R.toOver ⟶ (nativeProduct D.completion.E Y.W).toOver)
     (j : Rp Y D ⟶ R.toOver)
@@ -237,7 +234,7 @@ theorem gaussianActualSurfaceSheetReadout
   have hCoefficient := coefficientForSheet (@hRes hNoethRp)
   rcases hCoefficient with ⟨x,hx⟩
   have hSheet := @actualRelativeHilbertSheetClass p Y g _ _ _ D hIntRp hSmoothRp hNoethRp hMetRp
-    degree total specialize hSmooth c hc M t h e.val.val (congrArg Subtype.val e.property) ht.symm
+    hSmooth c hc M t h e.val.val (congrArg Subtype.val e.property) ht.symm
     (GradedOpenClass.BundleCycles.openOverGraded_codimension j 3 2
       (hR.symm.trans R.complexDimension_eq_transcendenceDimension))
   let u := @gaussianCompactSurfaceDerivedAction p Y g hg

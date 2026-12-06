@@ -46,7 +46,7 @@ theorem coefficientOrderedSlotCup_permutation (A : AbelianVariety) {J : HodgeOne
         (π.sign • orderedDegreeOneCup A.variety n u) = _
     simp only [Units.smul_def, map_zsmul]
     rfl
-  exact congrArg (fun (f : MultilinearMap K (fun _ : Fin n => H K A.variety 1) (H K A.variety n)) => f v) h
+  exact congrArg (fun (f : MultilinearMap (by first | exact RingHom.id K | exact K) (fun _ : Fin n => H K A.variety 1) (H K A.variety n)) => f v) h
 
 /-- The two groups of pulled-back degree-one classes have the genuine
 external cup after extension to the splitting field. -/
@@ -68,11 +68,11 @@ theorem coefficientNativeExternalCup_orderedSlotCup (X Y : Variety) (m n : ℕ)
     (fun _ => ((pullback (nativeProductFst X Y) 1).baseChange K).comp p)
     (fun _ => ((pullback (nativeProductSnd X Y) 1).baseChange K).comp q)
   let L := ((coefficientOrderedSlotCup K Z (m + n)).domDomCongr finSumFinEquiv.symm).compLinearMap i
-  let M : H K X m →ₗ[K] MultilinearMap K (fun _ : Fin n => D) (H K Z (m + n)) :=
+  let M : H K X m →ₗ[K] MultilinearMap (by first | exact RingHom.id K | exact K) (fun _ : Fin n => D) (H K Z (m + n)) :=
     { toFun := fun x => (F x).compMultilinearMap (E₁.compLinearMap (fun _ => q))
       map_add' := by intro x y; ext w; simp
       map_smul' := by intro c x; ext w; simp }
-  let R : MultilinearMap K (fun _ : Fin m ⊕ Fin n => D) (H K Z (m + n)) :=
+  let R : MultilinearMap (by first | exact RingHom.id K | exact K) (fun _ : Fin m ⊕ Fin n => D) (H K Z (m + n)) :=
     (M.compMultilinearMap (E₀.compLinearMap (fun _ => p))).uncurrySum
   have hL (w : Fin m ⊕ Fin n → D) : L w = coefficientOrderedSlotCup K Z (m + n)
       (Fin.append (fun j => (pullback (nativeProductFst X Y) 1).baseChange K ((w (.inl j)).1))
@@ -123,7 +123,7 @@ theorem coefficientNativeExternalCup_orderedSlotCup (X Y : Variety) (m n : ℕ)
     exact congrArg (fun z => (1 : K) ⊗ₜ[ℚ] z) (nativeExternalCup_orderedDegreeOneCup X Y m n a d)
   let w : Fin m ⊕ Fin n → D := Sum.elim (fun j => (u j, 0)) (fun j => (0, v j))
   exact (hL w).symm.trans
-    ((congrArg (fun (f : MultilinearMap K (fun _ : Fin m ⊕ Fin n => D) (H K Z (m+n))) => f w) h).trans (hR w))
+    ((congrArg (fun (f : MultilinearMap (by first | exact RingHom.id K | exact K) (fun _ : Fin m ⊕ Fin n => D) (H K Z (m+n))) => f w) h).trans (hR w))
 
 private theorem baseChangedPullback_comp {X Y Z : Variety} (f : X.toOver ⟶ Y.toOver) (g : Y.toOver ⟶ Z.toOver)
     (n : ℕ) : (pullback (f ≫ g) n).baseChange K = ((pullback f n).baseChange K).comp ((pullback g n).baseChange K) := by

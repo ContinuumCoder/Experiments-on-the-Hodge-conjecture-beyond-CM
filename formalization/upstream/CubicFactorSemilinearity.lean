@@ -213,12 +213,20 @@ theorem word_comparison_after_standard_gauge
     simpa [S, D] using hWord w
   have h := scalarConjugate_tensorStandard D σ π P c hF q (b w)
   change S (f q (b w)) = f α (S (b w)) at h
-  rw [h, hWord, map_smul, hD, standard_mapped_basis]
-  congr 1
-  change (f α * f P) (b (w ∘ π.symm)) = (f q * f R) (b (w ∘ π.symm))
-  rw [← map_mul, ← map_mul]
-  congr 2
-  simp [R, mul_assoc]
+  let x := b (w ∘ π.symm)
+  have hw : S (b w) = c • f P x := hWord w
+  have hproduct : α * P = q * R := by simp [R, mul_assoc]
+  have hmaps : f α * f P = f q * f R :=
+    (f.map_mul α P).symm.trans ((congrArg f hproduct).trans (f.map_mul q R))
+  have hb := standard_mapped_basis D (f q) R x
+  rw [← hD] at hb
+  calc
+    _ = f α (S (b w)) := h
+    _ = f α (c • f P x) := congrArg (f α) hw
+    _ = c • (f α * f P) x := LinearEquiv.map_smul (f α) c (f P x)
+    _ = c • (f q * f R) x :=
+      congrArg (fun k : Complexification U ≃ₗ[ℂ] Complexification U => c • k x) hmaps
+    _ = _ := (congrArg (fun u => c • u) hb).symm
 
 #print axioms word_comparison_after_standard_gauge
 

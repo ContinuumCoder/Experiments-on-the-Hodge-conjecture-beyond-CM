@@ -1,3 +1,4 @@
+import MumfordUpstream.AuxiliaryCurveFactors
 import MumfordUpstream.AuxiliaryCurveProductPullback
 import MumfordUpstream.NormalizedCurvePairingCertificate
 import MumfordUpstream.QuaternionCurveEigenpairing
@@ -346,11 +347,6 @@ theorem exists_pulledNormalizedCube_of_dual_pairing
 section CompareFactors
 
 open AlgebraicGeometry
-
-/-- The three copies of the covering curve and the two auxiliary
-elliptic curves, in the order of the manuscript. -/
-def auxiliaryCurveFactors (X : Variety) (Y : Fin 2 → Variety) : Fin 5 → Variety :=
-  ![X,X,X,Y 0,Y 1]
 
 /-- The factor maps from the actual cyclic cover and the two elliptic
 models to the designated auxiliary abelian varieties. -/

@@ -42,8 +42,9 @@ include hp in
 differential on the finite Eisenstein chart. -/
 theorem eisensteinFiniteDifferential_toField_injective :
     Function.Injective (kaehlerChartPullback (φ p)) := by
-  let : Algebra (A p) (E p) := (φ p).toRingHom.toAlgebra
-  let : IsScalarTower ℂ (A p) (E p) := IsScalarTower.of_algebraMap_eq' (φ p).comp_algebraMap.symm
+  let f := φ p
+  letI : Algebra (A p) (E p) := f.toRingHom.toAlgebra
+  letI := IsScalarTower.of_algHom f
   let : FiniteDimensional K (E p) := Module.Finite.of_basis (characterBasis .eisenstein p)
   let : IsFractionRing (integralClosure R (E p)) (E p) :=
     integralClosure.isFractionRing_of_finite_extension K (E p)

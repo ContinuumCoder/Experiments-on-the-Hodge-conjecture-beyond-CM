@@ -1,7 +1,8 @@
 import MumfordUpstream.GaussianRelativeProductFibreSheet
 import MumfordUpstream.GaussianCompactSurfaceProjection
 import MumfordUpstream.CurveSurfaceFibreSelectedSheet
-import MumfordUpstream.GaussianMarkedGraphSupport
+import MumfordUpstream.ComplexPointPullback
+import MumfordUpstream.GaussianRestrictedSchemePoints
 
 /-! The selected parameter sheet of the compact surface correspondence
 is the literal map from the original smooth Gaussian fibre. -/

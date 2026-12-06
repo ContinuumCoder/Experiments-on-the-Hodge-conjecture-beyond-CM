@@ -1,6 +1,6 @@
 import MumfordUpstream.NativeMarkedCubeProjector
 import MumfordUpstream.NativeCubePermutationAverage
-import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
+import MumfordUpstream.ComplexSpanningInvariance
 
 /-! # Every surviving word is an oriented marked word after averaging -/
 
@@ -231,7 +231,8 @@ theorem exists_native_normalized_cube_detected_by_words
     simp only [map_smul]
   have hc0 : c = 0 := (linearIndependent_iff_injective_fintypeLinearCombination.mp hT) hcT
   have hy0 : y = 0 := by rw [← hc, hc0, map_zero]
-  exact Subtype.ext ((Module.FaithfullyFlat.one_tmul_eq_zero_iff ℚ _ (V.subtype x)).mp hy0)
+  exact Subtype.ext ((MumfordUpstream.ComplexSpanningInvariance.one_tmul_eq_zero_iff
+    (V.subtype x)).mp hy0)
 
 #print axioms exists_native_normalized_cube_detected_by_words
 

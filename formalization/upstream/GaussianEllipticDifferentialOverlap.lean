@@ -91,15 +91,24 @@ theorem ellipticAffineDifferential_toField :
 
 /-- The sign change from (x) to (1/x) determines the regular form at infinity. -/
 def ellipticReciprocalDifferential : Ω[B⁄ℂ] :=
-  (-1 : B) • kaehlerChartPullback ellipticReciprocalChartEquiv.toAlgHom ellipticAffineDifferential
+  -(kaehlerChartPullback ellipticReciprocalChartEquiv.toAlgHom ellipticAffineDifferential)
+
+private theorem chartPullback_neg {S T : Type} [CommRing S] [CommRing T]
+    [Algebra ℂ S] [Algebra ℂ T] (f : S →ₐ[ℂ] T) (z : Ω[S⁄ℂ]) :
+    kaehlerChartPullback f (-z) = -kaehlerChartPullback f z := by
+  let : Algebra S T := f.toRingHom.toAlgebra
+  let : IsScalarTower ℂ S T := IsScalarTower.of_algebraMap_eq' f.comp_algebraMap.symm
+  change KaehlerDifferential.map ℂ ℂ S T (-z) = -KaehlerDifferential.map ℂ ℂ S T z
+  exact map_neg _ _
 
 theorem ellipticReciprocalDifferential_toField :
     kaehlerChartPullback ellipticReciprocalToField ellipticReciprocalDifferential =
       kaehlerChartPullback a ellipticAffineDifferential := by
-  rw [ellipticReciprocalDifferential,kaehlerChartPullback_smul,map_neg,map_one,
+  rw [ellipticReciprocalDifferential,chartPullback_neg,
     ← kaehlerChartPullback_comp,ellipticReciprocalToField_chart,kaehlerChartPullback_comp,
     ellipticAffineDifferential_toField,kaehlerChartPullback_smul,kaehlerChartPullback_D,
     map_inv₀,map_mul,map_ofNat]
+  rw [← neg_one_smul F]
   change (-1 : F) • ((2 : F) * ellipticReciprocalFieldEquiv y)⁻¹ •
     D (ellipticReciprocalFieldEquiv x) = ((2 : F)*y)⁻¹ • D x
   rw [ellipticReciprocalFieldEquiv_root,

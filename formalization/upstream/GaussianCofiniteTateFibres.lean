@@ -64,7 +64,7 @@ theorem gaussianSmoothFibreOddRestriction_map_hodgeClasses
     (hCub : IsIntegral (cubicDivisorScheme (C r (p := p))))
     (H : AbsoluteIntersectionHodgeReadout) (D : DeligneSmoothWeightFour)
     (saito : SaitoProjectiveIntersectionRestriction H D)
-    (resolve : ProjectiveCommonMarkedResolution) (decomp : IsolatedFourfoldDecompositionImage)
+    (decomp : IsolatedFourfoldDecompositionImage)
     (hType : ∀ x, cubicFamilyIH4Sign (q r (p := p)) x = -x →
       x ∈ (cubicFamilyHodgeOfSaito H (q r (p := p))).hodgeClasses 2)
     (M : GaussianSmoothFibre Y c) :
@@ -98,7 +98,7 @@ theorem gaussianSmoothFibreOddRestriction_map_hodgeClasses
     change IsAffine (originalGaussianFibre p r)
     unfold originalGaussianFibre
     infer_instance
-  exact gaussianFixedOddQuotient_hodgeLifts p hp r hJ resolve decomp hCub hI hA W M.dimension j d
+  exact gaussianFixedOddQuotient_hodgeLifts p hp r hJ decomp hCub hI hA W M.dimension j d
     (gaussianSmoothFibreSign_sq Y c M) (gaussianOriginalFibreToSmooth_sign Y c r hr M)
     (gaussianFixedIHRestriction_deck p hp r hJ) Hc hType
     (D.model _ a).hodgeClasses hPreserve (D.compactLift W a j)
@@ -146,7 +146,7 @@ theorem gaussianActualFibreOddRestriction_map_hodgeClasses_of_cubic
     (hCub : IsIntegral (cubicDivisorScheme (cubicCoefficientsAt p (c ^ 2))))
     (H : AbsoluteIntersectionHodgeReadout) (D : DeligneSmoothWeightFour)
     (saito : SaitoProjectiveIntersectionRestriction H D)
-    (resolve : ProjectiveCommonMarkedResolution) (decomp : IsolatedFourfoldDecompositionImage)
+    (decomp : IsolatedFourfoldDecompositionImage)
     (hType : ∀ x, cubicFamilyIH4Sign (gaussianCubicParameter p c) x = -x →
       x ∈ (cubicFamilyHodgeOfSaito H (gaussianCubicParameter p c)).hodgeClasses 2)
     (M : GaussianSmoothFibre Y c) :
@@ -169,7 +169,7 @@ theorem gaussianActualFibreOddRestriction_map_hodgeClasses_of_cubic
     exact hType
   apply gaussianActualFibreOddRestriction_map_hodgeClasses Y c r hr M
   exact gaussianSmoothFibreOddRestriction_map_hodgeClasses Y c r hr hp hc hJ' hCub' H D
-    saito resolve decomp hType' M
+    saito decomp hType' M
 
 #print axioms gaussianSmoothFibreOddRestriction_map_hodgeClasses
 #print axioms gaussianActualFibreOddRestriction_map_hodgeClasses

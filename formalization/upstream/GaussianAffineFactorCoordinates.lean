@@ -107,9 +107,9 @@ theorem orderedAffineCharacter_elliptic_matchingRotation
     (hChart : (ellipticChartInclusion false).left ≫ t.hom =
       AlgebraicGeometry.Spec.map (CommRingCat.ofHom ellipticAffineRotation.toRingHom) ≫
         (ellipticChartInclusion false).left) :
-    let d : End (compactOver .E₀) := Over.homMk t.hom ht
+    let d : End (compactOver .E₀) := End.of (Over.homMk t.hom ht)
     affineSchemePointEquiv _ (χ.comp (ellipticAffineInclusion p)) ≫
-      auxiliaryUnmarkedChartOver .E₀ ≫ d^(3 * ∑ i, (g.2 i).val) =
+      auxiliaryUnmarkedChartOver .E₀ ≫ (d^(3 * ∑ i, (g.2 i).val)).asHom =
     affineSchemePointEquiv _ (χ'.comp (ellipticAffineInclusion p)) ≫ auxiliaryUnmarkedChartOver .E₀ := by
   intro d
   obtain ⟨a,ha,ha'⟩ := orderedAffineCharacter_compactOrdinaryEllipticPoint p χ
@@ -131,9 +131,9 @@ theorem orderedAffineCharacter_quartic_matchingRotation
     (hGeneric : compactAuxiliaryGenericPoint .E_g ≫ t.hom =
       AlgebraicGeometry.Spec.map (CommRingCat.ofHom gaussianAuxiliaryQuarticDeck.toRingHom) ≫
         compactAuxiliaryGenericPoint .E_g) :
-    let d : End (compactOver .E_g) := Over.homMk t.hom ht
+    let d : End (compactOver .E_g) := End.of (Over.homMk t.hom ht)
     affineSchemePointEquiv _ (χ.comp (gaussianAffineInclusion p)) ≫
-      auxiliaryUnmarkedChartOver .E_g ≫ d^(g.2 3).val =
+      auxiliaryUnmarkedChartOver .E_g ≫ (d^(g.2 3).val).asHom =
     affineSchemePointEquiv _ (χ'.comp (gaussianAffineInclusion p)) ≫ auxiliaryUnmarkedChartOver .E_g := by
   intro d
   obtain ⟨a,ha,ha'⟩ := orderedAffineCharacter_compactQuarticPoint p χ

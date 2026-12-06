@@ -1,5 +1,6 @@
 import Mumford.CyclicEisensteinEquationPresentation
 import MumfordUpstream.CyclicReciprocalRegularDifferential
+import Mathlib.Algebra.Polynomial.FieldDivision
 import Mathlib.Tactic.Module
 
 /-! The first Eisenstein eigenform is regular on the full finite chart. -/
@@ -44,8 +45,11 @@ private theorem weightedDerivative_eval_ne_zero (hp : Function.Injective p) (t :
   · rw [hQ, mul_zero, zero_add] at hd ⊢
     exact hd
 
+set_option backward.isDefEq.respectTransparency true in
 private theorem weightedDerivative_coprime (hp : Function.Injective p) :
     IsCoprime (coverBranchPolynomial .eisenstein p) (weightedDerivative p) := by
+  let : EuclideanDomain R := Polynomial.instEuclideanDomain
+  let : IsPrincipalIdealRing R := EuclideanDomain.instIsPrincipalIdealRing
   apply IsRelPrime.isCoprime
   intro f hf hg
   by_contra hunit
@@ -187,13 +191,14 @@ theorem eisensteinFiniteOppositeForm_mul_rootPower (hp : Function.Injective p) (
     eisensteinFiniteOppositeBaseForm_mul_rootPower, smul_smul]
   simp [oppositeNumerator, CoverType.firstExponent, chartT]
 
+set_option backward.isDefEq.respectTransparency true in
 /-- The regular finite representatives are the paper's actual opposite
 meromorphic eigendifferentials. -/
 theorem eisensteinFiniteOppositeForm_toField (hp : Function.Injective p) (j : Fin 5)
     [Fact (Irreducible (coverPolynomial .eisenstein p))] :
     kaehlerChartPullback ((eisensteinAffineToField p).restrictScalars ℂ)
       (eisensteinFiniteOppositeForm p hp j) = oppositeDifferential .eisenstein p j := by
-  let ϕ := (eisensteinAffineToField p).restrictScalars ℂ
+  let ϕ : A p →ₐ[ℂ] CurveField .eisenstein p := (eisensteinAffineToField p).restrictScalars ℂ
   let y := coveringCoordinate .eisenstein p
   have hy : y ≠ 0 := coveringCoordinate_ne_zero .eisenstein p
   have hr : ϕ (chartY p) = y := eisensteinAffineToField_y p
@@ -204,8 +209,10 @@ theorem eisensteinFiniteOppositeForm_toField (hp : Function.Injective p) (j : Fi
     rw [hBase, IsScalarTower.algebraMap_apply R (RatFunc ℂ) (CurveField .eisenstein p)]
     rfl
   apply (pow_ne_zero 5 hy).isUnit.smul_left_cancel.mp
+  have hRootPower : ϕ ((chartY p) ^ 5) = y ^ 5 :=
+    (map_pow ϕ (chartY p) 5).trans (congrArg (fun z : CurveField .eisenstein p => z ^ 5) hr)
   have h := congrArg (kaehlerChartPullback ϕ) (eisensteinFiniteOppositeForm_mul_rootPower p hp j)
-  rw [kaehlerChartPullback_smul, kaehlerChartPullback_smul, map_pow, hr, hBase,
+  rw [kaehlerChartPullback_smul, kaehlerChartPullback_smul, hRootPower, hBase,
     kaehlerChartPullback_D, ht] at h
   change y^5 • kaehlerChartPullback ϕ _ = _
   rw [h, oppositeDifferential, smul_smul]

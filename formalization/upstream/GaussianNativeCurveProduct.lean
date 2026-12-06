@@ -1,7 +1,7 @@
 import MumfordUpstream.GaussianOrderedAffineScheme
+import MumfordUpstream.CyclicPeriodVariety
 import MumfordUpstream.GaussianCompactGraph
-import MumfordUpstream.GaussianEllipticCompanionMaps
-import MumfordUpstream.NormalizedCurveWordEvaluation
+import MumfordUpstream.AuxiliaryCurveFactors
 import MumfordUpstream.CurveProductLift
 
 /-! Identifying the categorical product in the Gaussian quotient

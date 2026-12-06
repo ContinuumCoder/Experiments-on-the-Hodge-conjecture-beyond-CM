@@ -62,6 +62,13 @@ private theorem matrixOfEquiv_injective (b : Basis ι ℚ U) : Function.Injectiv
   intro f g h
   exact LinearEquiv.toLinearMap_injective ((LinearMap.toMatrixAlgEquiv (b.baseChange ℂ)).injective h)
 
+private theorem commute_map_inv {G M : Type*} [Group G] [Monoid M] (m : G →* M)
+    (g : G) {z : M} (h : Commute z (m g)) : Commute z (m g⁻¹) := by
+  let u : Mˣ := ⟨m g, m g⁻¹,
+    (m.map_mul g g⁻¹).symm.trans ((congrArg m (mul_inv_cancel g)).trans m.map_one),
+    (m.map_mul g⁻¹ g).symm.trans ((congrArg m (inv_mul_cancel g)).trans m.map_one)⟩
+  exact Commute.units_inv_right (show Commute z (↑u : M) from h)
+
 private def matrixCentralizerGroup (b : Basis ι ℚ U) (S : Set (Mat (ι := ι))) :
     Subgroup (Complexification U ≃ₗ[ℂ] Complexification U) where
   carrier := {g | matrixOfEquiv b g ∈ Subalgebra.centralizer ℂ S}
@@ -73,14 +80,10 @@ private def matrixCentralizerGroup (b : Basis ι ℚ U) (S : Set (Mat (ι := ι)
     exact (Subalgebra.centralizer ℂ S).mul_mem hf hg
   inv_mem' := by
     intro f hf
-    change matrixOfEquiv b f⁻¹ ∈ Subalgebra.centralizer ℂ S
-    apply (Subalgebra.mem_centralizer_iff ℂ).mpr
+    show matrixOfEquiv b f⁻¹ ∈ Subalgebra.centralizer ℂ S
+    refine (Subalgebra.mem_centralizer_iff ℂ).mpr ?_
     intro Z hZ
-    let m := matrixOfEquiv b
-    let u : (Mat (ι := ι))ˣ := ⟨m f, m f⁻¹,
-      by rw [← map_mul, mul_inv_cancel, map_one], by rw [← map_mul, inv_mul_cancel, map_one]⟩
-    have h : Commute Z (↑u : Mat (ι := ι)) := (Subalgebra.mem_centralizer_iff ℂ).mp hf Z hZ
-    exact Commute.units_inv_right h
+    exact commute_map_inv (matrixOfEquiv b) f ((Subalgebra.mem_centralizer_iff ℂ).mp hf Z hZ)
 
 private theorem matrixCentralizerGroup_isRationalAlgebraic (b : Basis ι ℚ U) (S : Set (Mat (ι := ι)))
     (hS : ∀ (σ : ℂ ≃ₐ[ℚ] ℂ) {X}, X ∈ S → σ.toRingHom.mapMatrix X ∈ S) :

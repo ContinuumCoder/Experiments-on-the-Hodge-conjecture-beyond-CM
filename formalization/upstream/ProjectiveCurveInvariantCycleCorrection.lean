@@ -34,20 +34,21 @@ def ProjectiveInvariantPolarization : Prop :=
         ∃ Lf : F.rationalCohomology 3 ≃ₗ[ℚ] F.rationalCohomology 5,
           ∀ x, Lf x = cupAmple F (pullback j 2 L) x)
 
-/-- The global invariant cycle theorem and transport of cup by the
-global polarizing class. The two homology groups here are those of the
-actual closed fibre and the maps are its native Betti restrictions. -/
+/-- Invariance in degrees three and five and compatibility of the two
+monodromy actions with cup by the restriction of a global class. -/
+def InvariantCyclesAndCupOnFibre (X F : Variety) (j : F.toOver ⟶ X.toOver) : Prop :=
+  ∃ (I : Type) (M₃ : I → Module.End ℚ (F.rationalCohomology 3))
+    (M₅ : I → Module.End ℚ (F.rationalCohomology 5)),
+    (∀ g x, M₅ g (pullback j 5 x) = pullback j 5 x) ∧
+    (∀ x, (∀ g, M₃ g x = x) → x ∈ (pullback j 3).range) ∧
+    ∀ (L : X.rationalCohomology 2) g x,
+      cupAmple F (pullback j 2 L) (M₃ g x) = M₅ g (cupAmple F (pullback j 2 L) x)
+
 def ProjectiveCurveInvariantCycles : Prop :=
   ∀ (X : Variety) (f : X.toOver ⟶ B) (S : B.left.Opens) (_ : Smooth (f.left ∣_ S))
     (s : schemeComplexPoints B) (_ : schemeComplexPoints.underlying s ∈ S)
     (F : Variety) (e : F.toOver ≅ actualComplexFibre f s),
-    let j := e.hom ≫ complexFibreProjection f s
-    ∃ (I : Type) (M₃ : I → Module.End ℚ (F.rationalCohomology 3))
-      (M₅ : I → Module.End ℚ (F.rationalCohomology 5)),
-      (∀ g x, M₅ g (pullback j 5 x) = pullback j 5 x) ∧
-      (∀ x, (∀ g, M₃ g x = x) → x ∈ (pullback j 3).range) ∧
-      ∀ (L : X.rationalCohomology 2) g x,
-        cupAmple F (pullback j 2 L) (M₃ g x) = M₅ g (cupAmple F (pullback j 2 L) x)
+    InvariantCyclesAndCupOnFibre X F (e.hom ≫ complexFibreProjection f s)
 
 theorem exists_fibreEdgeCorrection_of_projectiveInvariantCycles
     (polarization : ProjectiveInvariantPolarization) (invariantCycles : ProjectiveCurveInvariantCycles)

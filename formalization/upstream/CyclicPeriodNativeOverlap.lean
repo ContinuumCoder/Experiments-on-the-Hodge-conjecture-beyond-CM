@@ -164,7 +164,7 @@ theorem overlap_differential_injective : Function.Injective (kaehlerChartPullbac
   let Y := X (b := b) (p := p) (hp := hp)
   let : Fact (Irreducible (coverPolynomial b p)) := ⟨coverPolynomial_irreducible b p hp⟩
   let : Algebra A E := F.overlapGeneric.toAlgebra
-  let : IsScalarTower ℂ A E := IsScalarTower.of_algebraMap_eq' F.overlapGeneric.comp_algebraMap.symm
+  let := IsScalarTower.of_algHom F.overlapGeneric
   let : IsFractionRing A Y.functionField := functionField_isFractionRing_of_isAffineOpen _ _ F.overlap_affine
   let e : Y.functionField ≃ₐ[A] E :=
     AlgEquiv.ofRingEquiv (f := compactPeriodFunctionFieldEquiv b p hp) (fun _ => rfl)

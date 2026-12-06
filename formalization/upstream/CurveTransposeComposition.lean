@@ -1,4 +1,5 @@
 import MumfordUpstream.CurveCorrespondence
+import MumfordUpstream.BettiPushforwardComposition
 import MumfordUpstream.NativeGradedProductKernels
 
 /-! # Composition of a transposed curve kernel with a divisor kernel -/
@@ -25,36 +26,10 @@ private abbrev cup (V : Variety) (p q : ℕ) :=
 private abbrev unit (V : Variety) :=
   singularCohomologyCupUnit (R := ℚ) (TopCat.of V.analyticSpace)
 
-/-- Evaluation of the contravariant composition law for native pullback. -/
-theorem pullback_comp_eval {X Y Z : Variety} (f : X.toOver ⟶ Y.toOver) (g : Y.toOver ⟶ Z.toOver)
-    (n : ℕ) (z : Z.rationalCohomology n) : pullback f n (pullback g n z) = pullback (f ≫ g) n z := by
-  let F := OAI.AlgebraicGeometry.Betti.Scheme.schemeBettiFunctor (ModuleCat.of ℚ ℚ) n
-  exact (ConcreteCategory.congr_hom (F.map_comp g.op f.op) z).symm
-
 private theorem pullback_cup {X Y : Variety} (f : X.toOver ⟶ Y.toOver) (p q : ℕ)
     (a : Y.rationalCohomology p) (b : Y.rationalCohomology q) :
     pullback f (p + q) (cup Y p q a b) = cup X p q (pullback f p a) (pullback f q b) :=
   Kunneth.CupPullbackSingular.Construction.CupPullback.singularCohomologyCup_pullback (pointsMap f) p q a b
-
-/-- Evaluation of the composition law for native proper pushforward. -/
-theorem pushforward_comp_eval {X Y Z : Variety} (f : X.toOver ⟶ Y.toOver) (g : Y.toOver ⟶ Z.toOver)
-    (p q r n : ℕ) (hp : p + n = 2 * X.complexDimension) (hq : q + n = 2 * Y.complexDimension)
-    (hr : r + n = 2 * Z.complexDimension) (a : X.rationalCohomology p) :
-    pushforward g q r n hq hr (pushforward f p q n hp hq a) = pushforward (f ≫ g) p r n hp hr a :=
-  DFunLike.congr_fun (pushforward_comp f g p q r n hp hq hr) a
-
-/-- Poincaré pushforward along the identity is the identity on classes. -/
-theorem pushforward_id (X : Variety) (p n : ℕ) (h : p + n = 2 * X.complexDimension)
-    (a : X.rationalCohomology p) : pushforward (𝟙 X.toOver) p p n h h a = a := by
-  apply (ConcreteCategory.bijective_of_isIso (X.poincareDuality p n h).hom).injective
-  rw [poincareDuality_pushforward]
-  have hh : pointsMap (𝟙 X.toOver) = 𝟙 (TopCat.of X.analyticSpace) := CategoryTheory.Functor.map_id _ _
-  rw [hh]
-  change simplicialHomologyPushforward (R := ℚ) (TopCat.toSSet.map
-    (𝟙 (TopCat.of X.analyticSpace))) n ((X.poincareDuality p n h).hom a) = _
-  simp only [CategoryTheory.Functor.map_id, simplicialHomologyPushforward, simplicialScalarChainMap,
-    SSet.chainComplexMap, HomologicalComplex.homologyMap_id]
-  rfl
 
 private theorem pushforward_eq_complement {X Y : Variety} (f : X.toOver ⟶ Y.toOver) (p q : ℕ)
     {n n' : ℕ} (h : n = n') (hX : p + n = 2 * X.complexDimension) (hY : q + n = 2 * Y.complexDimension)
@@ -90,13 +65,6 @@ private theorem cup_62_5_swap (V : Variety) (a : V.rationalCohomology 6)
   have h₃ : cup V 11 2 (cup V 6 5 a c) b = cup V 6 7 a (cup V 5 2 c b) :=
     cohomologyCup_assoc T a c b
   rw [h₁, h₂, ← h₃]
-
-/-- Maps over the complex base between these projective varieties are proper. -/
-theorem projectiveMap_isProper {X Y : Variety} (f : X.toOver ⟶ Y.toOver) : IsProper f.left := by
-  have hp : IsProper (f.left ≫ Y.structureMap) := by
-    rw [show f.left ≫ Y.structureMap = X.structureMap from f.w]
-    exact X.presentation.isProper
-  exact @IsProper.of_comp _ _ _ f.left Y.structureMap hp Y.presentation.isProper.toIsSeparated
 
 /-- A true divisor kernel on a curve times the target represents its
 degree-one correspondence action. -/

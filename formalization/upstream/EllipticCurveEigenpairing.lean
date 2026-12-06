@@ -114,6 +114,8 @@ theorem exists_markedEllipticCurvePullback_eigenpairing (hL : finrank ℚ L = 2)
   have hb (j : Fin 2) : b j = v j :=
     congrFun (coe_basisOfLinearIndependentOfCardEqFinrank hi hcd) j
   have hP' : P' ≠ 0 := by
+    let : FaithfulSMul ℚ ℂ :=
+      (faithfulSMul_iff_algebraMap_injective ℚ ℂ).mpr (algebraMap ℚ ℂ).injective
     intro hz
     have hP : P = 0 := (LinearMap.BilinForm.baseChange_eq_zero_iff P (A := ℂ)).mp hz
     have hND := (curvePairing_alternating_nondegenerate A hA).2

@@ -13,7 +13,7 @@ The mathematical inputs consist of the marked split corestriction representation
 
 The end-to-end check uses Lean 4.34.1, Mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612`, and OpenAI Math `3344da59991ed94f9ba711217b29c1d760badfa6`. Both endpoint theorems replayed with stock Lean and a populated dependency build. Their axiom audit lists only `propext`, `Classical.choice`, and `Quot.sound`. [Endpoint audit](endpoint-audit.log) · [OpenAI Math revision](https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6)
 
-From the source package on a build server with Bash, Git, Elan and Lake, pass the OpenAI checkout and a new empty build directory.
+Check out the version 1.0 source snapshot at tag `mumford-1969-lean-v1.0` for this replay. On a build server with Bash, Git, Elan and Lake, pass the OpenAI checkout and a new empty build directory. [Version 1.0 source snapshot](https://github.com/ContinuumCoder/Experiments-on-the-Hodge-conjecture-beyond-CM/tree/mumford-1969-lean-v1.0)
 
 ```sh
 bash formalization/v1/replay.sh proof-pinned /path/to/openai-math /path/to/lean-build

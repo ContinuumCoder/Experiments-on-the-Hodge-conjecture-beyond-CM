@@ -1,6 +1,7 @@
 import MumfordUpstream.SaitoProjectiveAnalyticIHVariation
 import MumfordUpstream.CubicWitnessLineHodgeVariation
 import MumfordUpstream.CubicBranchIntegralOpen
+import MumfordUpstream.CubicNewtonIsotopy
 
 /-! Apply the classical projective Hodge module variation to the
 actual certified cubic family and its geometric involution. -/
@@ -58,12 +59,12 @@ def cubicFamilyHodgeOfSaito (H : AbsoluteIntersectionHodgeReadout) (q : CubicPla
 
 theorem certifiedLineIHVariation_of_Saito
     (H : AbsoluteIntersectionHodgeReadout)
-    (e : EyralOkaIsolatedNewtonWhitneyB) (iso : ThomFirstIsotopyForMarkedHypersurfaces)
+    (e : EyralOkaIsolatedNewtonWhitneyB)
     (saito : SaitoAnalyticProjectiveIHDirectImage H) :
     CertifiedLineIHVariation (cubicFamilyHodgeOfSaito H) := by
   intro q S hS hGood
   let K := cubicWitnessLine_markedWhitneyCharts e hS q hGood
-  let P := cubicWitnessLine_stratifiedProducts_of_Thom e iso hS q hGood
+  let P := cubicWitnessLine_stratifiedProducts_from_newton e hS q hGood
   let σ := ambientSignHomeomorphism
   have hσ : Function.Involutive σ := by
     intro x
@@ -81,7 +82,7 @@ the two certified Newton singularities, is integral in both chart
 presentations, and has only middle Hodge type in its odd IH group. -/
 theorem exists_integral_branch_open_odd_type22_of_Saito
     (H : AbsoluteIntersectionHodgeReadout)
-    (e : EyralOkaIsolatedNewtonWhitneyB) (iso : ThomFirstIsotopyForMarkedHypersurfaces)
+    (e : EyralOkaIsolatedNewtonWhitneyB)
     (saito : SaitoAnalyticProjectiveIHDirectImage H)
     (hZero : pureFiltration (cubicFamilyHodgeOfSaito H cubicWitnessPlaneParameter) 3 ⊓
       cubicFamilyOddIH4 cubicWitnessPlaneParameter = ⊥) :
@@ -98,7 +99,7 @@ theorem exists_integral_branch_open_odd_type22_of_Saito
       cubicProjectiveJacobianLocus (coefficients t.rows t.gamma) = range (movingSectionAmbientPoint t.rows t.gamma) :=
     ⟨(hD t ht).1,(hD t ht).2.1,(hD t ht).2.2.1⟩
   refine ⟨d,hd,fun t ht => ⟨(hD t ht).1,(hD t ht).2.1,(hD t ht).2.2.1,(hD t ht).2.2.2,?_⟩⟩
-  exact branchAbsolute_odd_type22_of_witnessLineVariations d hGood _ (certifiedLineIHVariation_of_Saito H e iso saito)
+  exact branchAbsolute_odd_type22_of_witnessLineVariations d hGood _ (certifiedLineIHVariation_of_Saito H e saito)
     hZero t ht
 
 #print axioms certifiedLineIHVariation_of_Saito
@@ -109,7 +110,7 @@ gives the fibre statement for each positive power of the Gaussian
 parameter, with finitely many exceptions. -/
 theorem exists_periodRestriction_cofinite_odd_type22_of_Saito
     (H : AbsoluteIntersectionHodgeReadout)
-    (e : EyralOkaIsolatedNewtonWhitneyB) (iso : ThomFirstIsotopyForMarkedHypersurfaces)
+    (e : EyralOkaIsolatedNewtonWhitneyB)
     (saito : SaitoAnalyticProjectiveIHDirectImage H)
     (hZero : pureFiltration (cubicFamilyHodgeOfSaito H cubicWitnessPlaneParameter) 3 ⊓
       cubicFamilyOddIH4 cubicWitnessPlaneParameter = ⊥) :
@@ -123,7 +124,7 @@ theorem exists_periodRestriction_cofinite_odd_type22_of_Saito
   obtain ⟨d,hd,hD⟩ := exists_branchIntegralTwoSection_Newton_principalOpen
   exact exists_periodRestriction_cofinite_odd_type22_of_IHVariations d hd
     (fun t ht => ⟨(hD t ht).1,(hD t ht).2.1,(hD t ht).2.2.1⟩)
-    (cubicFamilyHodgeOfSaito H) (certifiedLineIHVariation_of_Saito H e iso saito) hZero
+    (cubicFamilyHodgeOfSaito H) (certifiedLineIHVariation_of_Saito H e saito) hZero
 
 #print axioms exists_periodRestriction_cofinite_odd_type22_of_Saito
 

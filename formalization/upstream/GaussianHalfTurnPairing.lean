@@ -1,4 +1,4 @@
-import MumfordUpstream.CyclicPeriodIntervalProjectionNormalization
+import MumfordUpstream.CyclicPeriodIntersectionDeck
 import MumfordUpstream.PeriodIntervalChainNaturality
 
 /-! For the fourth-root cover an interval minus its half-turn already
@@ -68,11 +68,15 @@ theorem gaussianIntervalDifference_halfTurn_neg
   let g := f p hp ζ hζ ≫ f p hp ζ hζ
   let D := (singularHomologyPushforward (R := ℚ) (f p hp ζ hζ) 1).hom
   let U := periodEdgeDifference (R := ℚ) a g h₀ h₁
-  let H := TopCat.toSSet ⋙ ((SSet.chainComplexFunctor (ModuleCat ℚ)).obj (ModuleCat.of ℚ ℚ)) ⋙
-    HomologicalComplex.homologyFunctor (ModuleCat ℚ) (ComplexShape.down ℕ) 1
   have hD : D^2 = (singularHomologyPushforward (R := ℚ) g 1).hom := by
     rw [pow_two]
-    exact congrArg (fun a => a.hom) (H.map_comp (f p hp ζ hζ) (f p hp ζ hζ)).symm
+    let e := f p hp ζ hζ
+    change ((singularHomologyPushforward (R := ℚ) e 1) ≫
+      singularHomologyPushforward (R := ℚ) e 1).hom =
+        (singularHomologyPushforward (R := ℚ) (e ≫ e) 1).hom
+    congr 1
+    simp only [Functor.map_comp, singularHomologyPushforward, simplicialHomologyPushforward,
+      simplicialScalarChainMap, SSet.chainComplexMap, HomologicalComplex.homologyMap_comp]
   have h₀' : g ((a ≫ g) 0) = (a ≫ g) 0 := by
     change g (g (a 0)) = g (a 0)
     exact congrArg g.hom h₀

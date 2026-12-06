@@ -42,13 +42,14 @@ theorem RelativeCubicNewtonChart.equation_zero_iff {q : CubicBranchParameter} {S
         cubicAnalyticLocus (coefficients (branchLineFromWitness q s.val).rows (branchLineFromWitness q s.val).gamma) := by
   rw [K.formula, cubicAnalyticLocus_chart, mul_eq_zero, or_iff_right (K.scalar_ne s)]
 
-theorem branchLine_has_relativeCubicNewtonChart
+theorem branchLine_has_relativeCubicNewtonChart_withCertificate
     (classical : EyralOkaIsolatedNewtonWhitneyB)
     {S : Set ℂ} (hS : IsOpen S) (q : CubicBranchParameter)
     (hGood : ∀ s ∈ S, Function.Injective (branchLineFromWitness q s).points ∧
       (branchLineFromWitness q s).toPlaneParameter ∈ certifiedCubicPlaneParameters)
     (j : Fin 2) :
-    ∃ K : RelativeCubicNewtonChart q S j, PolynomialSectionWhitneyB S K.equation := by
+    ∃ K : RelativeCubicNewtonChart q S j,
+      PolynomialSectionWhitneyB S K.equation ∧ ConvenientFixedNewtonFamily S K.equation := by
   obtain ⟨D,P,b,hWhitney,_hD3,hD,hP⟩ := branchLine_section_polynomialWhitneyB classical hS q hGood j
   obtain ⟨D',hD',ha⟩ := branchLine_correctionFive_has_analytic_extension q D
   obtain ⟨Φ,hΦa,hΦ⟩ := branchLine_affineFrame_has_analytic_extension q hGood j
@@ -64,7 +65,9 @@ theorem branchLine_has_relativeCubicNewtonChart
   have hfa (s : S) (x : Coordinates 5) : AnalyticAt ℂ f (s.val,x) :=
     AnalyticAt.comp (g := Φ) (f := fun w : ℂ × Coordinates 5 => (w.1,correctionFive (D' w.1) w.2))
       (hΦa s _) ((analyticAt_fst (p := (s.val,x))).prod (ha s x))
-  refine ⟨⟨P,f,b,hfa,fun s => (hP s).1,?_,?_,?_⟩,hWhitney⟩
+  have hConvenient := convenientFixedNewtonFamily_of_certifiedBoundary P
+    (fun s hs => (hP ⟨s,hs⟩).2.1)
+  refine ⟨⟨P,f,b,hfa,fun s => (hP s).1,?_,?_,?_⟩,hWhitney,hConvenient⟩
   · intro s
     obtain ⟨h₀,h₁,hA,hdet,hE⟩ := hΦ s
     change Φ (s.val,correctionFive (D' s.val) 0) = _
@@ -100,7 +103,18 @@ theorem branchLine_has_relativeCubicNewtonChart
       exact hΦs (correctionFive (D' s.val) y)
     exact exists_relativeAnalyticChart_of_fibre_equiv f s.val 0 (hfa s 0) L hF
 
+theorem branchLine_has_relativeCubicNewtonChart
+    (classical : EyralOkaIsolatedNewtonWhitneyB)
+    {S : Set ℂ} (hS : IsOpen S) (q : CubicBranchParameter)
+    (hGood : ∀ s ∈ S, Function.Injective (branchLineFromWitness q s).points ∧
+      (branchLineFromWitness q s).toPlaneParameter ∈ certifiedCubicPlaneParameters)
+    (j : Fin 2) :
+    ∃ K : RelativeCubicNewtonChart q S j, PolynomialSectionWhitneyB S K.equation := by
+  obtain ⟨K,h,_⟩ := branchLine_has_relativeCubicNewtonChart_withCertificate classical hS q hGood j
+  exact ⟨K,h⟩
+
 #print axioms RelativeCubicNewtonChart.equation_zero_iff
+#print axioms branchLine_has_relativeCubicNewtonChart_withCertificate
 #print axioms branchLine_has_relativeCubicNewtonChart
 
 end

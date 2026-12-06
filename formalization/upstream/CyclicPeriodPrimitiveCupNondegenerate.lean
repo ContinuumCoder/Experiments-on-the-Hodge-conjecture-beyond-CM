@@ -1,13 +1,14 @@
 import MumfordUpstream.CyclicPeriodPrimitiveHermitian
+import OAI.AlgebraicTopology.Cohomology.Singular.UniversalCoefficient
 
 /-! Nondegeneracy of the compact primitive pairing, obtained by an actual
 self-adjoint projector in the Poincaré pairing of the compact curve. -/
 
 namespace MumfordUpstream.CyclicPeriodCompactCurve
 
-open Module Polynomial Mumford.Cubic Mumford.CyclicPeriodField
-open OAI.AlgebraicGeometry.HodgeConjecture.Poincare.CM.SurfaceConstruction
-open OAI.AlgebraicGeometry.IntersectionTheory.ProjectionFormula.Cohomology.Construction
+open CategoryTheory Module Polynomial Mumford.Cubic Mumford.CyclicPeriodField
+open OAI.AlgebraicGeometry.Betti.Scheme
+open OAI.AlgebraicTopology.Cohomology.Singular
 
 noncomputable section
 
@@ -25,10 +26,14 @@ theorem compactPeriodRationalCup_right_nondegenerate (x : U b p hp)
     (hx : ∀ y : U b p hp, Q b p hp y x = 0) : x = 0 := by
   let C := V b p hp
   have hd : 1 + 1 = 2 * C.complexDimension := by rw [show C.complexDimension = 1 from compactPeriod_complexDimension b p hp]
-  apply pairing_ext_right (nativePoincareData C) hd
-  intro y
-  change Q b p hp y x = Q b p hp y 0
-  rw [hx, map_zero]
+  let e := UniversalCoefficient.singularUniversalCoefficientEquiv (F := ℚ) (schemePointSpace C.toOver) 1
+  apply e.injective
+  rw [map_zero]
+  apply LinearMap.ext
+  intro z
+  obtain ⟨y, rfl⟩ := (ConcreteCategory.bijective_of_isIso (C.poincareDuality 1 1 hd).hom).surjective z
+  change Mumford.Betti.pairing C 1 1 hd y x = 0
+  simpa only [Q, compactPeriodRationalCup_eq_pairing, Mumford.Betti.pairingLinear_apply] using hx y
 
 variable (ζ : ℂ) (hζ : ζ ^ b.coverDegree = 1)
 

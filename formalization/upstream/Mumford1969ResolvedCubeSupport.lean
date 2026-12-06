@@ -1,3 +1,5 @@
+import MumfordUpstream.ComplexSpanningInvariance
+import MumfordUpstream.CurveTransposeSupportedKernel
 import MumfordUpstream.NormalizedCurveWordEvaluation
 import MumfordUpstream.ThreefoldGysinCurveSupport
 
@@ -47,7 +49,7 @@ private theorem mem_rational_range_of_complexified {U V : Type} [AddCommGroup U]
     rw [← LinearMap.baseChange_tmul, ← hw, ← LinearMap.comp_apply, ← LinearMap.baseChange_comp,
       hQ, LinearMap.baseChange_zero, LinearMap.zero_apply]
   exact (Submodule.Quotient.mk_eq_zero (p := G.range)).mp
-    ((Module.FaithfullyFlat.one_tmul_eq_zero_iff ℚ _ (Q x)).mp hz)
+    ((MumfordUpstream.ComplexSpanningInvariance.one_tmul_eq_zero_iff (Q x)).mp hz)
 
 /-- Actual forward curve correspondences whose complexified images
 contain the sixteen projected words give the detecting transposes.
@@ -117,7 +119,7 @@ theorem exists_curve_transpose_detection_of_projectedWord_range_afterProjection
     dsimp only [F] at h
     rw [LinearMap.baseChange_tmul,LinearMap.baseChange_tmul,LinearMap.sub_apply,LinearMap.id_apply,
       LinearMap.baseChange_tmul,← TensorProduct.tmul_sub] at h
-    exact sub_eq_zero.mp ((Module.FaithfullyFlat.one_tmul_eq_zero_iff ℚ _
+    exact sub_eq_zero.mp ((MumfordUpstream.ComplexSpanningInvariance.one_tmul_eq_zero_iff
       (A (r u) - r u)).mp h)
   exact ⟨D,hD,sumTranspose_injective_on_projected_subspace Z hX r P A hAdj hFixRational hGen hND⟩
 

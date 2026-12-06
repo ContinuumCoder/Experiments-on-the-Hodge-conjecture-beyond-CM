@@ -42,6 +42,21 @@ theorem kaehlerChartTransportRankOne_apply {A B : Type} [CommRing A] [CommRing B
     [Algebra ℂ A] [Algebra ℂ B] (e : A ≃ₐ[ℂ] B) (g : A ≃ₗ[A] Ω[A⁄ℂ]) (x : B) :
     kaehlerChartTransportRankOne e g x = kaehlerChartPullback e.toAlgHom (g (e.symm x)) := rfl
 
+def kaehlerChartNegatedRankOne {A B : Type} [CommRing A] [CommRing B]
+    [Algebra ℂ A] [Algebra ℂ B] (e : A ≃ₐ[ℂ] B) (g : A ≃ₗ[A] Ω[A⁄ℂ]) :
+    B ≃ₗ[B] Ω[B⁄ℂ] :=
+  (kaehlerChartTransportRankOne e g).trans (LinearEquiv.neg B)
+
+theorem kaehlerChartNegatedRankOne_apply {A B : Type} [CommRing A] [CommRing B]
+    [Algebra ℂ A] [Algebra ℂ B] (e : A ≃ₐ[ℂ] B) (g : A ≃ₗ[A] Ω[A⁄ℂ]) (z : B) :
+    kaehlerChartNegatedRankOne e g z = -kaehlerChartPullback e.toAlgHom (g (e.symm z)) := rfl
+
+theorem kaehlerChartNegatedRankOne_one {A B : Type} [CommRing A] [CommRing B]
+    [Algebra ℂ A] [Algebra ℂ B] (e : A ≃ₐ[ℂ] B) (g : A ≃ₗ[A] Ω[A⁄ℂ])
+    (ω : Ω[A⁄ℂ]) (h : g 1 = ω) :
+    kaehlerChartNegatedRankOne e g 1 = -kaehlerChartPullback e.toAlgHom ω := by
+  rw [kaehlerChartNegatedRankOne_apply, map_one, h]
+
 end
 
 end MumfordUpstream.CyclicPeriodCompactCurve
@@ -55,15 +70,17 @@ noncomputable section
 
 set_option backward.isDefEq.respectTransparency false
 
-def ellipticChartDifferentialEquiv (i : Bool) : ellipticChartRing i ≃ₗ[ellipticChartRing i]
-    Ω[ellipticChartRing i⁄ℂ] := by
-  cases i
-  · exact ellipticAffineDifferentialBasis
-  · let B := AuxiliaryReciprocalRing .E₀
-    change B ≃ₗ[B] Ω[B⁄ℂ]
-    let d := kaehlerChartTransportRankOne ellipticReciprocalChartEquiv ellipticAffineDifferentialBasis
-    exact d.trans (LinearEquiv.neg B : Ω[B⁄ℂ] ≃ₗ[B] Ω[B⁄ℂ])
+set_option maxHeartbeats 2000000 in
+private def ellipticReciprocalDifferentialEquiv :=
+  kaehlerChartNegatedRankOne ellipticReciprocalChartEquiv ellipticAffineDifferentialBasis
 
+set_option maxHeartbeats 2000000 in
+def ellipticChartDifferentialEquiv : (i : Bool) →
+    ellipticChartRing i ≃ₗ[ellipticChartRing i] Ω[ellipticChartRing i⁄ℂ]
+  | false => ellipticAffineDifferentialBasis
+  | true => ellipticReciprocalDifferentialEquiv
+
+set_option maxHeartbeats 2000000 in
 theorem ellipticChartDifferentialEquiv_one (i : Bool) :
     ellipticChartDifferentialEquiv i 1 = ellipticChartDifferential i := by
   have h₁ : ellipticAffineDifferentialBasis 1 = ellipticAffineDifferential := by
@@ -71,13 +88,8 @@ theorem ellipticChartDifferentialEquiv_one (i : Bool) :
     exact one_smul _ _
   cases i
   · exact h₁
-  · change -(kaehlerChartTransportRankOne ellipticReciprocalChartEquiv ellipticAffineDifferentialBasis 1) =
-      (-1 : AuxiliaryReciprocalRing .E₀) • kaehlerChartPullback
-        ellipticReciprocalChartEquiv.toAlgHom ellipticAffineDifferential
-    rw [kaehlerChartTransportRankOne_apply,map_one,h₁]
-    let ω : Ω[AuxiliaryReciprocalRing .E₀⁄ℂ] :=
-      kaehlerChartPullback ellipticReciprocalChartEquiv.toAlgHom ellipticAffineDifferential
-    exact (neg_one_smul (AuxiliaryReciprocalRing .E₀) ω).symm
+  · exact kaehlerChartNegatedRankOne_one ellipticReciprocalChartEquiv
+      ellipticAffineDifferentialBasis ellipticAffineDifferential h₁
 
 /-- The actual Weierstrass form is a basis on both affine charts. -/
 def ellipticChartDifferentialBasis (i : Bool) :

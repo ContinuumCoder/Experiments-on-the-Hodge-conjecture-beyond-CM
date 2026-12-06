@@ -20,12 +20,12 @@ private abbrev O (d : ℂ[X]) := (gaussianPrincipalParameterOpen d).opensRange
 
 theorem gaussianHilbertCoverOpen_good {p : IncidenceIndex → ℂ} (Y : GaussianQuotientFamily p)
     {d g : ℂ[X]} (hdg : d ∣ g) (hg : g ≠ 0)
-    (hSmooth : Smooth (Y.parameter.left ∣_ O d)) (hIntegral : GeometricallyIntegral (Y.parameter.left ∣_ O d))
+    (hSmooth : Smooth (Y.parameter.left ∣_ O d))
     (hFibre : ∀ c : ℂ, d.eval c ≠ 0 → Nonempty (GaussianSmoothFibre Y c))
     (hCompact : ContractibleProductChartBasis (gaussianPrincipalRestrictedMap Y d))
     (hMarked : ContractibleProductChartBasis
       (gaussianPrincipalMarkedInclusion Y d ≫ gaussianPrincipalRestrictedMap Y d)) :
-    Smooth (Y.parameter.left ∣_ O g) ∧ GeometricallyIntegral (Y.parameter.left ∣_ O g) ∧
+    Smooth (Y.parameter.left ∣_ O g) ∧ GaussianIntegralPrincipalFibres Y g ∧
       ContractibleProductChartBasis (gaussianPrincipalRestrictedMap Y g) ∧
       ContractibleProductChartBasis (gaussianPrincipalMarkedInclusion Y g ≫ gaussianPrincipalRestrictedMap Y g) ∧
       (∀ c : ℂ, g.eval c ≠ 0 → Nonempty (GaussianSmoothFibre Y c)) ∧
@@ -39,7 +39,7 @@ theorem gaussianHilbertCoverOpen_good {p : IncidenceIndex → ℂ} (Y : Gaussian
   obtain ⟨c,hc⟩ := (finite_gaussianPrincipalParameterExcluded g hg).exists_notMem
   have hC₀ : g.eval c ≠ 0 := hc
   exact ⟨smooth_restrict_le Y.parameter.left hLe hSmooth,
-    geometricallyIntegral_restrict_le Y.parameter.left hLe hIntegral,
+    gaussianIntegralPrincipalFibres_of_smoothFibreModels Y g hF,
     hC,hM,hF,c,hC₀,hF c hC₀⟩
 
 #print axioms gaussianHilbertCoverOpen_good

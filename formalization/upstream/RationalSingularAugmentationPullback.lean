@@ -35,7 +35,7 @@ def rationalSingularAugmentation (X : TopCat.{0}) : C X ⟶ (S X).X 0 :=
     (presheafToSheaf (Opens.grothendieckTopology X) (ModuleCat.{0} ℚ)).map
       (LocallyConstantModuleSheaf.coefficientLocallyConstantAugmentation Q X)
 
-private theorem rationalSingularAugmentation_hom (X : TopCat.{0}) :
+theorem rationalSingularAugmentation_hom (X : TopCat.{0}) :
     (rationalSingularAugmentation X).hom =
       LocallyConstantModuleSheaf.coefficientLocallyConstantAugmentation Q X ≫
         toSheafify (Opens.grothendieckTopology X) (singularCochainDegreePresheaf Q X 0) :=

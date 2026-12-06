@@ -105,21 +105,23 @@ theorem gaussianParameter_special_fibres_avoid_quotientOpen (p : IncidenceIndex 
 #print axioms pullback_mem_gaussianGraphBoundary_of_supported_quotientBoundary
 #print axioms gaussianParameter_special_fibres_avoid_quotientOpen
 
-/-- Pullback preserves geometric coniveau for morphisms of smooth
-projective varieties, the graph case of the classical moving lemma. -/
-def GeometricConiveauPullback : Prop :=
-  ∀ {X Y : Variety} (f : X.toOver ⟶ Y.toOver) (r n : ℕ) {a : Y.rationalCohomology n},
-    a ∈ geometricConiveau Y r n → pullback f n a ∈ geometricConiveau X r n
+/-- Pullback preserves the second coniveau of degree-five cohomology
+between smooth projective fivefolds. -/
+def GeometricConiveauPullbackInDegreeFive : Prop :=
+  ∀ {X Y : Variety} (f : X.toOver ⟶ Y.toOver) (_ : X.complexDimension = 5)
+    (_ : Y.complexDimension = 5) {a : Y.rationalCohomology 5},
+    a ∈ geometricConiveau Y 2 5 → pullback f 5 a ∈ geometricConiveau X 2 5
 
 theorem gaussianTrace_preserves_geometricConiveau (p : IncidenceIndex → ℂ)
     (hp : Function.Injective p) {Y : GaussianQuotientFamily p} (G : GaussianEquivariantTraceGraph p hp Y)
-    (moving : GeometricConiveauPullback) :
+    (moving : GeometricConiveauPullbackInDegreeFive) :
     geometricConiveau Y.W 2 5 ≤ (geometricConiveau (gaussianCompactBettiProduct p hp) 2 5).comap G.trace := by
   intro a ha
   have hD := G.graphDimension
   have hP := G.productDimension
+  have hY := G.quotientDimension
   exact pushforward_preserves_geometricConiveau G.toProduct G.productProper 5 hD hP
-    (by omega) (moving G.toQuotient 2 5 ha)
+    (by omega) (moving G.toQuotient (by omega) (by omega) ha)
 
 theorem gaussianTrace_projected_kills_horizontalBoundary (p : IncidenceIndex → ℂ)
     (hp : Function.Injective p) {Y : GaussianQuotientFamily p} (G : GaussianEquivariantTraceGraph p hp Y)
@@ -144,7 +146,7 @@ theorem gaussianTrace_projected_kills_horizontalBoundary (p : IncidenceIndex →
 
 theorem gaussianTrace_boundaryGysin_mem_coniveau_sup_projKer (p : IncidenceIndex → ℂ)
     (hp : Function.Injective p) {Y : GaussianQuotientFamily p} (G : GaussianEquivariantTraceGraph p hp Y)
-    (moving : GeometricConiveauPullback)
+    (moving : GeometricConiveauPullbackInDegreeFive)
     (proj adjoint : Module.End ℚ ((gaussianCompactBettiProduct p hp).rationalCohomology 5))
     (hAdj : ∀ a c, pairing _ 5 5 G.productDimension (proj a) c =
       pairing _ 5 5 G.productDimension a (adjoint c))
@@ -193,7 +195,7 @@ theorem gaussianTrace_specialFibreGysin_mem_projKer (p : IncidenceIndex → ℂ)
 coniveau two modulo the kernel of the projection. -/
 theorem gaussianTrace_supported_le_coniveau_sup_projKer_of_gysin (p : IncidenceIndex → ℂ)
     (hp : Function.Injective p) {Y : GaussianQuotientFamily p} (G : GaussianEquivariantTraceGraph p hp Y)
-    (moving : GeometricConiveauPullback)
+    (moving : GeometricConiveauPullbackInDegreeFive)
     (proj adjoint : Module.End ℚ ((gaussianCompactBettiProduct p hp).rationalCohomology 5))
     (hAdj : ∀ a c, pairing _ 5 5 G.productDimension (proj a) c =
       pairing _ 5 5 G.productDimension a (adjoint c))
@@ -219,7 +221,7 @@ theorem gaussianTrace_supported_le_coniveau_sup_projKer_of_gysin (p : IncidenceI
 remaining marked open. The Gysin calculation then applies to every odd class. -/
 theorem gaussianTrace_odd_le_of_localizedCorrections (p : IncidenceIndex → ℂ)
     (hp : Function.Injective p) {Y : GaussianQuotientFamily p} (G : GaussianEquivariantTraceGraph p hp Y)
-    (moving : GeometricConiveauPullback) (localization : ProjectiveBoundaryLocalizationDegreeFive)
+    (moving : GeometricConiveauPullbackInDegreeFive) (localization : ProjectiveBoundaryLocalizationDegreeFive)
     (proj adjoint : Module.End ℚ ((gaussianCompactBettiProduct p hp).rationalCohomology 5))
     (hAdj : ∀ a c, pairing _ 5 5 G.productDimension (proj a) c =
       pairing _ 5 5 G.productDimension a (adjoint c))

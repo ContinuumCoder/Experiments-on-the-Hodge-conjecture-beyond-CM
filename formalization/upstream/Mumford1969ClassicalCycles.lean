@@ -73,7 +73,6 @@ def Mumford1969ExceptionalBasis
 theorem exists_mumford_1969_exceptional_basis_of_branchCorrections
     {L ι : Type*} [Field L] [CharZero L] [Algebra ℚ L] [Algebra K L] [IsScalarTower ℚ K L]
     [IsAlgClosed L] [IsGalois K L] [Fintype ι]
-    (T : Mumford1969ClassicalTheory)
     (hE : finrank K E = 3)
     (τ : Fin 3 ≃ (E →ₐ[K] L)) (realLabels : Fin 3 ≃ (F →ₐ[ℚ] L))
     (hLabels : ∀ i x, realLabels i x = τ i (algebraMap F E x))
@@ -99,7 +98,7 @@ theorem exists_mumford_1969_exceptional_basis_of_branchCorrections
   obtain ⟨R,hR⟩ := corrections
   exact exists_mumford_1969_cycles_basis_of_classical_gaussian_supports hE τ realLabels hLabels d hd hτ a₀ μ r hr
     hμ₀ hrSq hPolynomial τC realLabelsC hLabelsC c hc hσ A hA hnonCM ρ op coeff active W hRealSplit hCircle
-    hMatrix R (fun _ m _ _ _ _ => classicalGaussianSupports_of_branchCorrections T hE R hR τC m)
+    hMatrix R (fun _ m _ _ _ _ => classicalGaussianSupports_of_branchCorrections hE R hR τC m)
 
 #print axioms exists_mumford_1969_exceptional_basis_of_branchCorrections
 

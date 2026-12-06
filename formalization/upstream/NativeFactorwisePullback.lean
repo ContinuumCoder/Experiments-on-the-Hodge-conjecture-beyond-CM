@@ -35,7 +35,7 @@ theorem coefficientOrderedSlotCup_pullback {X Y : Variety} (f : X.toOver ⟶ Y.t
     simp only [P, Q, LinearMap.compMultilinearMap_apply, MultilinearMap.compLinearMap_apply,
       Basis.baseChange_apply, coefficientOrderedSlotCup_rational, LinearMap.baseChange_tmul,
       orderedDegreeOneCup_pullback]
-  exact congrArg (fun (U : MultilinearMap K _ _) => U v) he
+  exact DFunLike.congr_fun he v
 
 /-- The morphism of actual finite products induced by given morphisms
 in its individual factors. -/

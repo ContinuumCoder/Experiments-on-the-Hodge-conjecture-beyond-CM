@@ -2,7 +2,8 @@ import MumfordUpstream.Mumford1969ClassicalTheory
 import MumfordUpstream.GaussianSurfacePathCoefficient
 import MumfordUpstream.GaussianHilbertSelectedSheet
 import MumfordUpstream.GaussianSurfaceMonodromyApplication
-import MumfordUpstream.GaussianQuotientRationalConnectivity
+import MumfordUpstream.GaussianQuotientRationalConnectivityFromConic
+import MumfordUpstream.CurveHilbertCoverCompactificationProof
 
 /-! The covering coefficients from the actual compact Hilbert
 correspondences split the odd quotient of the marked Gaussian family. -/
@@ -57,18 +58,19 @@ private abbrev J (b : ℂ[X]) := injectiveResolution (constantRationalSheaf (X Y
 private abbrev I (b : ℂ[X]) := injectiveResolution (constantRationalSheaf (U Y b))
 
 theorem exists_gaussianMarkedCorrections_of_realized_surfaces
-    (classicalTheory : Mumford1969ClassicalTheory) (hp : Function.Injective p)
+    (classicalTheory : Mumford1969ClassicalTheory)
+    (decomposition : ProjectiveCurveDecompositionOrdinaryTruncation) (hp : Function.Injective p)
     (hW : Y.W.complexDimension = 5)
     (basis : GaussianPrincipalSurfaceBasis Y)
     (realize : ∀ {g : ℂ[X]} (hg : g ≠ 0)
-      (_ : Smooth (Y.parameter.left ∣_ S g)) (_ : GeometricallyIntegral (Y.parameter.left ∣_ S g))
+      (_ : Smooth (Y.parameter.left ∣_ S g)) (_ : GaussianIntegralPrincipalFibres Y g)
       {c : ℂ} {F : GaussianSmoothFibre Y c} {Z : DimensionCycleSupport F.F 2}
       (D : GaussianSurfaceMultisection Y F g Z), Nonempty (GaussianHilbertRealizedSurface Y hg D)) :
     ∃ g : ℂ[X], g ≠ 0 ∧ GaussianMarkedRestrictionCorrections Y g := by
   classical
-  obtain ⟨d,g,hd,hg,hdg,hSd,hSg,hIg,hCd,hMd,hCg,hMg,c,hc,F,c',hc',F',n,Z,hSpan,hD⟩ :=
-    exists_gaussianCompletedSurfaceBasis Y basis classicalTheory.compactifyEtaleCover
-  let M (i : Fin n) : GaussianSurfaceMultisection Y F g (Z i) := (hD i).some
+  obtain ⟨d,g,hd,hg,hdg,hSd,hSg,hIg,hId,hCd,hMd,hCg,hMg,hProducts,c,hc,F,c',hc',F',n,Z,hSpan,hD⟩ :=
+    exists_gaussianCompletedSurfaceBasis Y basis compactifyFiniteEtaleCoverOfLine
+  let M (i : Fin n) : GaussianSurfaceMultisection Y F g (Z i) := (hD i).choose
   let R (i : Fin n) : GaussianHilbertRealizedSurface Y hg (M i) := (realize hg hSg hIg (M i)).some
   let C (i : Fin n) : GaussianSurfaceCover g := (M i).completion.cover hg
   let u (i : Fin n) : GaussianSurfaceAction Y g (C i) := (R i).lift.action
@@ -83,8 +85,8 @@ theorem exists_gaussianMarkedCorrections_of_realized_surfaces
   let v (i : Fin n) := (ST a).map (gaussianCompactFourToOdd Y d) (w i)
   have hv : Submodule.span ℚ (Set.range v) = ⊤ :=
     gaussianOddStalk_span_of_surfaceBasis Y d c b₀ F t hSpan E₀ E e
-  obtain ⟨Md⟩ := gaussianClassicalLocalSystemMonodromy classicalTheory.localSystemMonodromy d hd
-  obtain ⟨Mg⟩ := gaussianClassicalLocalSystemMonodromy classicalTheory.localSystemMonodromy g hg
+  obtain ⟨Md⟩ := gaussianClassicalLocalSystemMonodromy classicalLocalSystemMonodromy d hd
+  obtain ⟨Mg⟩ := gaussianClassicalLocalSystemMonodromy classicalLocalSystemMonodromy g hg
   let hLd := gaussianOddCoefficientLocalSystem Y d hCd hMd
   let h4 := gaussianCompactR4_hasLocalGermBasis Y d hCd
   let Td := Md.transport (gaussianOddCoefficient Y d) hLd
@@ -107,17 +109,15 @@ theorem exists_gaussianMarkedCorrections_of_realized_surfaces
         _ = E₀ (w i) := (e₀ (w i)).symm
         _ = t i := E₀.apply_symm_apply (t i)
         _ = _ := by simp only [F.F.rationalCycleClass_single, one_smul, t]
-    exact exists_gaussianSurfacePathCoefficient Y hg hdg classicalTheory.analyticallyPathConnected
-      classicalTheory.flatTransport hSd hCd hMd τ (Md.continuation _ h4) Td (Md.continuation _ hLd)
-      c c' hc b₁ F F' (Z i) (M i) (R i) z hz (w i) hAnchor E₁ Ed Eg e₁ ed eg
+    exact exists_gaussianSurfacePathCoefficient Y hg hdg hW hSd hId hCd hMd hProducts
+      τ (Md.continuation _ h4) Td (Md.continuation _ hLd)
+      c c' hc b₁ F F' (Z i) (M i) (hD i).choose_spec (R i) z hz (w i) hAnchor E₁ Ed Eg e₁ ed eg
   have split := gaussianSurfaceCoefficientSplit_of_hilbert_paths Y C u hd hg hdg s
-    classicalTheory.finiteRemoval Md Mg hCd hMd hCg hMg a v hv hPath
-  have hRC := gaussianQuotientFamily_rationallyConnected Y classicalTheory.quarticFano
-    classicalTheory.affineRationalConnectedness classicalTheory.projectiveRationalConnectedness
-    classicalTheory.smooth classicalTheory.density classicalTheory.reduced hp
+    fundamentalGroupSurjectionAfterFiniteRemoval Md Mg hCd hMd hCg hMg a v hv hPath
+  have hRC := gaussianQuotientFamily_rationallyConnected_of_conic Y hp
   exact ⟨g,hg,gaussianMarkedCorrections_of_compactSurfaceActions Y g hg
-    classicalTheory.directImageDecomposition classicalTheory.invariantPolarization classicalTheory.invariantCycles
-    classicalTheory.coniveauPullback classicalTheory.coniveauThree hRC hW hSg hCg hMg c' hc' F' C u
+    decomposition degreeFiveConiveauPullback
+    coniveauThreeOfRationalConnectivity hRC hW hCg hMg c' hc' F' C u
     (fun i => (M i).completion.E) (fun i => (R i).correspondence) (fun i => (R i).proper)
     (fun i => (R i).lift.comparison) (fun i x => (R i).lift.total x) split⟩
 

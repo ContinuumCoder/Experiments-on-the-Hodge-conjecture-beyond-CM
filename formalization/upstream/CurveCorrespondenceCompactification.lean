@@ -1,4 +1,8 @@
-import MumfordUpstream.CurveTransposeComposition
+import MumfordUpstream.CurveCorrespondence
+import MumfordUpstream.BettiPushforwardComposition
+import MumfordUpstream.BettiProjectionFormula
+import OAI.AlgebraicGeometry.Cycles.Functoriality.DimensionPreserving
+import OAI.AlgebraicGeometry.CycleClass.Thom.GeometricTrace
 
 /-! # A literal compactification computes the compact curve action -/
 

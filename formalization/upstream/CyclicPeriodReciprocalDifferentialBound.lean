@@ -91,7 +91,6 @@ private theorem reciprocalField_scalar (f : K) :
 private theorem reciprocalToField_root :
     reciprocalOpenToField b p (reciprocalRootCoordinate b p) =
       reciprocalCoveringCoordinate b p := by
-  rw [reciprocalOpenToField, AlgHom.comp_apply, AlgEquiv.coe_toAlgHom]
   change reciprocalOpenFieldEquiv b p
     (toFractionAdjoinRoot (K := K) (reciprocalOpenEquation b p)
       (AdjoinRoot.mk (reciprocalOpenEquation b p) X)) = _
@@ -100,7 +99,6 @@ private theorem reciprocalToField_root :
 private theorem reciprocalToField_parameter :
     reciprocalOpenToField b p (reciprocalParameterCoordinate b p) =
       ((algebraMap K (E b p)) RatFunc.X)⁻¹ := by
-  rw [reciprocalOpenToField, AlgHom.comp_apply, AlgEquiv.coe_toAlgHom]
   change reciprocalOpenFieldEquiv b p
     (toFractionAdjoinRoot (K := K) (reciprocalOpenEquation b p)
       (algebraMap (B b p) (A b p) (algebraMap R (B b p) X))) = _

@@ -16,20 +16,17 @@ noncomputable section
 set_option maxHeartbeats 3200000
 attribute [local instance] ComplexCharts.complexManifold_isRealSmooth
 
-theorem normalizedWitness_radialJet_betti_ne_zero (j : Fin 2)
+/-- For every certified compact Newton face, the ordinary Betti class
+detects the radial coefficient of the numerator. -/
+theorem normalized_radialJet_betti_ne_zero (κ δ : ℂ) (f : NewtonAxis → ℂ[X])
+    (hκ : κ ≠ 0) (hTests : QuarticFaceTests δ f)
     (G N : MvPolynomial NewtonVariable ℂ) (hG : ∀ d ∈ G.support, d .z = 0 ∧ 5 ≤ ∑ i, d i)
     (hN : N.coeff 0 = 0) (hNt : N.coeff (Finsupp.single .t 1) ≠ 0) (ε : ℝ) (hε : 0 < ε) :
-    let H := checkedFaceCoefficients ℂ
-    let F := normalizedLocalPolynomial (H.cubic j) (H.constant j) (H.quartic j) + G
+    let F := normalizedLocalPolynomial κ δ f + G
     sphereBoxDoublePoleBettiClass F N ε ≠ 0 := by
-  let H := checkedFaceCoefficients ℂ
-  let κ := H.cubic j
-  let δ := H.constant j
-  let φ := H.quartic j .q
-  let ψ := H.quartic j .r
-  let F := normalizedLocalPolynomial κ δ (H.quartic j) + G
-  have hH : H.certificate ≠ 0 := checkedFaceCoefficients_certificate_ne_zero ℂ
-  obtain ⟨hκ,hTests⟩ := H.quarticFaceTests_of_certificate_ne_zero hH j
+  let φ := f .q
+  let ψ := f .r
+  let F := normalizedLocalPolynomial κ δ f + G
   have hφ : φ.eval 0 = 0 := (Polynomial.coeff_zero_eq_eval_zero _).symm.trans (hTests.const .q)
   have hψ : ψ.eval 0 = 0 := (Polynomial.coeff_zero_eq_eval_zero _).symm.trans (hTests.const .r)
   obtain ⟨u,R,hR,hu,hRoot⟩ := exists_facetAnalyticRoot δ φ ψ hTests.delta_ne_zero hφ hψ
@@ -41,11 +38,11 @@ theorem normalizedWitness_radialJet_betti_ne_zero (j : Fin 2)
     (facetSphereTubeCoordinates_continuous _ hκ hρ hρR u hu.continuousOn)
   let A := range g
   have hA : IsCompact A := isCompact_range hg
-  obtain ⟨hMin,hInitial⟩ := firstFacet_minAndInitial κ δ (H.quartic j) G hG
+  obtain ⟨hMin,hInitial⟩ := firstFacet_minAndInitial κ δ f G hG
   have hFaceE (x : FacetSphereTube ρ) : MvPolynomial.eval (g x)
       (MvPolynomial.weightedHomogeneousComponent firstCompactFacetWeight 4 F) = x.2.1.val := by
     rw [hInitial]
-    exact (compactFirstFacet_eval κ δ (H.quartic j) hTests _ _ _ _).trans
+    exact (compactFirstFacet_eval κ δ f hTests _ _ _ _).trans
       (facetSphereTubeCoordinates_equation κ δ φ ψ hκ hρ hρR u (fun p hp => (hRoot p hp).1) x)
   have hcirc (v : sphere (0 : ℂ) ρ) : v.val ≠ 0 := by
     have hv := mem_sphere_zero_iff_norm.mp v.property
@@ -90,6 +87,17 @@ theorem normalizedWitness_radialJet_betti_ne_zero (j : Fin 2)
     (hI.trans_ne (hPeriod.trans_ne (mul_ne_zero hSpeed (mul_ne_zero (by norm_num)
       (mul_ne_zero (pow_ne_zero _ hSpeed) (div_ne_zero hNt (mul_ne_zero hκ (mul_ne_zero two_ne_zero hU₀))))))))
 
+theorem normalizedWitness_radialJet_betti_ne_zero (j : Fin 2)
+    (G N : MvPolynomial NewtonVariable ℂ) (hG : ∀ d ∈ G.support, d .z = 0 ∧ 5 ≤ ∑ i, d i)
+    (hN : N.coeff 0 = 0) (hNt : N.coeff (Finsupp.single .t 1) ≠ 0) (ε : ℝ) (hε : 0 < ε) :
+    let H := checkedFaceCoefficients ℂ
+    let F := normalizedLocalPolynomial (H.cubic j) (H.constant j) (H.quartic j) + G
+    sphereBoxDoublePoleBettiClass F N ε ≠ 0 := by
+  let H := checkedFaceCoefficients ℂ
+  obtain ⟨hκ,hTests⟩ := H.quarticFaceTests_of_certificate_ne_zero (checkedFaceCoefficients_certificate_ne_zero ℂ) j
+  exact normalized_radialJet_betti_ne_zero (H.cubic j) (H.constant j) (H.quartic j) hκ hTests G N hG hN hNt ε hε
+
+#print axioms normalized_radialJet_betti_ne_zero
 #print axioms normalizedWitness_radialJet_betti_ne_zero
 
 end

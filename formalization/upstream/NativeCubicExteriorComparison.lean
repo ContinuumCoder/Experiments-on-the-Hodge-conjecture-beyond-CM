@@ -71,7 +71,7 @@ private theorem positiveFormula_rational (a : Basis (Fin 3) K E) (τ : Fin 3 ≃
 /-- The complex coordinates of the exterior comparison in both quadratic
 orientations, expressed in the native rational target marking. -/
 def exteriorComparisonCoordinates (a : Basis (Fin 3) K E) (τ : Fin 3 ≃ (E →ₐ[K] ℂ))
-    (b : Fin 3 → ℂ) (n : ℂ) : MultilinearMap ℂ (fun j => Complexification (sourceH1 B R j)) (Word → ℂ) :=
+    (b : Fin 3 → ℂ) (n : ℂ) : MultilinearMap (by first | exact RingHom.id ℂ | exact ℂ) (fun j => Complexification (sourceH1 B R j)) (Word → ℂ) :=
   let δ := (orientationMatrix a τ).det
   MultilinearMap.pi fun w => δ⁻¹ • splitExteriorWord B R (labels τ) (labelK (K := K)) w +
     (n⁻¹ * weight b w * (conj δ)⁻¹) • splitExteriorWord B R (fun j => conjugateEmbedding (labels τ j))

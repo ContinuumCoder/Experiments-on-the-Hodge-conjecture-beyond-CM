@@ -33,7 +33,15 @@ private theorem sector_entry_integral (τ : Fin 3 → E →ₐ[K] ℂ) (w : Tens
   obtain ⟨j,rfl⟩ := wordEquiv.surjective i
   change IsIntegral ℚ (sectorCoordinates τ w (words j))
   rw [sectorCoordinates_words]
-  fin_cases j <;> first | exact hK _ | exact hE _ _
+  fin_cases j
+  · exact hK w.1
+  · exact hE 0 w.2.1
+  · exact hE 1 w.2.1
+  · exact hE 2 w.2.1
+  · exact hE 2 w.2.2.1
+  · exact hE 1 w.2.2.1
+  · exact hE 0 w.2.2.1
+  · exact hK w.2.2.2
 
 /-- The concrete rational quaternion word model already supplies the
 finite splitting basis needed in the finite trace. All coefficients used

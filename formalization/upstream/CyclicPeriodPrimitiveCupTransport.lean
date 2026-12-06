@@ -27,28 +27,6 @@ private abbrev V (b : CoverType) (p : IncidenceIndex → ℂ) (h : Function.Inje
 private abbrev X (b : CoverType) (p : IncidenceIndex → ℂ) (h : Function.Injective p) :=
   schemePointSpace (V b p h).toOver
 
-theorem compactPeriodRationalH2_finrank (b : CoverType) (p : IncidenceIndex → ℂ) (hp : Function.Injective p) :
-    finrank ℚ ((V b p hp).rationalCohomology 2) = 1 := by
-  let C := V b p hp
-  let : PathConnectedSpace C.analyticSpace := compactPeriodPoints_pathConnectedSpace b p hp
-  have h := rationalTop_finrank C
-  rw [show C.complexDimension = 1 from compactPeriod_complexDimension b p hp] at h
-  exact h
-
-theorem compactPeriodRationalTopTrace_injective (b : CoverType) (p : IncidenceIndex → ℂ)
-    (hp : Function.Injective p) : Function.Injective (compactPeriodRationalTopTrace b p hp) := by
-  let C := V b p hp
-  let : PathConnectedSpace C.analyticSpace := compactPeriodPoints_pathConnectedSpace b p hp
-  let hd : 2 = 2 * C.complexDimension := by rw [show C.complexDimension = 1 from compactPeriod_complexDimension b p hp]
-  show Function.Injective ((rationalTopEvaluation C).comp
-    (cohomologyCast (TopCat.toSSet.obj (X b p hp)) (ModuleCat.of ℚ ℚ) hd))
-  apply (rationalTopEvaluation_injective C).comp
-  have hCast {d : ℕ} (he : 2 = d) : Function.Injective
-      (cohomologyCast (TopCat.toSSet.obj (X b p hp)) (ModuleCat.of ℚ ℚ) he) := by
-    subst d
-    exact Function.injective_id
-  exact hCast hd
-
 private theorem compactPeriodRationalTopTrace_scale_of_marking (g : X b p hp ≃ₜ X b q hq) :
     ∃ c : ℚ, c ≠ 0 ∧ ∀ z : (V b q hq).rationalCohomology 2,
       compactPeriodRationalTopTrace b p hp

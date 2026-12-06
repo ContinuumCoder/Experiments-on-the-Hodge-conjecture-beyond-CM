@@ -167,16 +167,16 @@ theorem compactGaussian_interval_halfTurn_quarterTurn_pairing
     match j with
     | false => G₀'
     | true => G₁'
-  have hG₀Center : (G false).P 0 = c s := (congrArg (fun f => f 0) hG₀).trans hCenter₀
-  have hG₁Center : (G true).P 0 = ar t := (congrArg (fun f => f 0) hG₁).trans hCenter₁
-  have hDistinct : (G false).P 0 ≠ (G true).P 0 := by
+  have hG₀Center : (G false).P.toFun 0 = c s := (congrArg (fun f : OpenPartialHomeomorph (ℝ × ℝ) M => f.toFun 0) hG₀).trans hCenter₀
+  have hG₁Center : (G true).P.toFun 0 = ar t := (congrArg (fun f : OpenPartialHomeomorph (ℝ × ℝ) M => f.toFun 0) hG₁).trans hCenter₁
+  have hDistinct : (G false).P.toFun 0 ≠ (G true).P.toFun 0 := by
     intro h
     have he := congrArg π (hG₀Center.symm.trans (h.trans hG₁Center))
     change π (c s) = π (a (reverseTime t)) at he
     rw [hc,ha',reverseTime_value] at he
     have eq := affine_projection_time_injective (p i) σ hσ he
     linarith only [hs₁,ht₁,eq]
-  have hCenters : Function.Injective (fun j => (G j).P 0) := by
+  have hCenters : Function.Injective (fun j => (G j).P.toFun 0) := by
     intro x y h
     cases x <;> cases y
     · rfl
@@ -184,16 +184,16 @@ theorem compactGaussian_interval_halfTurn_quarterTurn_pairing
     · exact False.elim (hDistinct h.symm)
     · rfl
   have hMeet (e : Bool) (v : TopCat.I) (hv : A e v ∈ range a ∪ range c) :
-      A e v = (G e).P 0 := by
+      A e v = (G e).P.toFun 0 := by
     cases e
     · exact (hMeet₀ v (by rw [hFirst,union_comm]; exact hv)).trans
-        (congrArg (fun f => f 0) hG₀).symm
+        (congrArg (fun f : OpenPartialHomeomorph (ℝ × ℝ) M => f.toFun 0) hG₀).symm
     · have hRange : range ar ∪ range (reverseTime ≫ c) = range a ∪ range c :=
         range_twoEndAxisOther a c true
       have hIn : A true v ∈ range ar ∪ range (ar ≫ stabilizerDeck b p hp j 2) := by
         rw [hEnd 2,hRange]
         exact hv
-      exact (hMeet₁ v hIn).trans (congrArg (fun f => f 0) hG₁).symm
+      exact (hMeet₁ v hIn).trans (congrArg (fun f : OpenPartialHomeomorph (ℝ × ℝ) M => f.toFun 0) hG₁).symm
   have hSep : Disjoint (range a ∪ range c)
       (range (affineTimePath s.down t' ≫ k) ∪ range (affineTimePath s.down t' ≫ l)) := by
     have h (n k : ℕ) (hn : n < 4) (hk : k < 4) (he : n ≠ k) :=

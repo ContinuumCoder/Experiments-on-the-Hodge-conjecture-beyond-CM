@@ -1,0 +1,14 @@
+import MumfordUpstream.QuaternionFiniteWordBasis
+import MumfordUpstream.WeightOneEigenlines
+
+/-! Kernel audit for finite coefficient and absolute conjugation comparisons
+on the rational quaternion word module of the original period. -/
+
+#print axioms Mumford.QuaternionMatrixDescent.normalized_quaternion_coordinate_formula
+#print axioms Mumford.QuaternionMatrixDescent.rationalWordEquiv_coordinate_transport
+#print axioms Mumford.HodgeCircle.exists_quaternion_word_coefficient_action
+#print axioms Mumford.HodgeCircle.factor_transports_of_quaternion_word_action
+#print axioms Mumford.HodgeCircle.exists_finite_quaternion_word_basis
+#print axioms Mumford.HodgeCircle.exists_finite_and_semilinear_quaternion_basis
+#print axioms Mumford.HodgeCircle.exists_typed_gauge_of_active_columns
+#print axioms Mumford.HodgeCircle.exists_typed_gauge_of_active_SL2_weil_operator

@@ -65,7 +65,7 @@ theorem gaussianCompactSurfaceGeometry
     (j : relativeProductOpen D.parameter Y.parameter (A Y g) ⟶ R.toOver)
     (hPB : IsPullback (relativeProductOpenSecond D.parameter Y.parameter (A Y g)).left j.left (A Y g).ι F.left)
     (hSmooth : Smooth (Y.parameter.left ∣_ S g))
-    (hIntegral : GeometricallyIntegral (Y.parameter.left ∣_ S g))
+    (hIntegral : GaussianIntegralPrincipalFibres Y g)
     (connected : IntegralComplexAnalyticOpenPathConnected) :
     Nonempty (F.left ⁻¹ᵁ A Y g) ∧ IsFinite (F.left ∣_ A Y g) ∧ Etale (F.left ∣_ A Y g) ∧
       Nonempty (PathConnectedSpace ((Opens.map (pointsMap F)).obj (gaussianPrincipalTotalOpen Y g))) := by
@@ -76,7 +76,7 @@ theorem gaussianCompactSurfaceGeometry
   let : Etale (D.parameter.left ∣_ S g) := D.etale
   let : Nonempty (D.parameter.left ⁻¹ᵁ S g) := D.nonempty
   let : Smooth (Y.parameter.left ∣_ S g) := hSmooth
-  let : GeometricallyIntegral (Y.parameter.left ∣_ S g) := hIntegral
+  let : GaussianIntegralPrincipalFibres Y g := hIntegral
   obtain ⟨hFin,hEt,_,hI⟩ := relativeProductOpen_geometry D.parameter Y.parameter (S g)
   let v := (relativeProductOpenSecond D.parameter Y.parameter (A Y g)).left
   let : IsFinite v := hFin

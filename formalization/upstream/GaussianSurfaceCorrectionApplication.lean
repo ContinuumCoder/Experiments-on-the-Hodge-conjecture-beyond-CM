@@ -31,12 +31,10 @@ local instance (X : TopCat.{0}) : HasDerivedCategory (RationalSheaves X) := HasD
 theorem gaussianMarkedCorrections_of_compactSurfaceActions {p : IncidenceIndex → ℂ} (Y : GaussianQuotientFamily p)
     (g : ℂ[X]) (hg : g ≠ 0)
     (decomposition : ProjectiveCurveDecompositionOrdinaryTruncation)
-    (polarization : ProjectiveInvariantPolarization) (invariantCycles : ProjectiveCurveInvariantCycles)
-    (moving : GeometricConiveauPullback)
+    (moving : GeometricConiveauPullbackInDegreeFive)
     (blochSrinivas : RationalConnectivityConiveauThree)
     (hRC : RationallyConnected Y.W)
     (hW : Y.W.complexDimension = 5)
-    (hSmooth : Smooth (Y.parameter.left ∣_ (gaussianPrincipalParameterOpen g).opensRange))
     (hCompact : ContractibleProductChartBasis (gaussianPrincipalRestrictedMap Y g))
     (hMarked : ContractibleProductChartBasis (gaussianPrincipalMarkedInclusion Y g ≫ gaussianPrincipalRestrictedMap Y g))
     (c : ℂ) (hc : g.eval c ≠ 0) (F : GaussianSmoothFibre Y c)
@@ -75,7 +73,7 @@ theorem gaussianMarkedCorrections_of_compactSurfaceActions {p : IncidenceIndex �
     exact hPt
   let e : F.F.toOver ≅ actualComplexFibre Y.parameter s := Over.isoMk F.iso F.above
   exact exists_gaussianCompactCorrections_of_surfaceActions Y g (gaussianCompactResolution Y) J₀
-    decomposition polarization invariantCycles moving hW hSmooth hg hCompact s hs F.F F.dimension e
+    decomposition moving hW hg hCompact s hs F.F F.dimension e
     (blochSrinivas Y.W hRC) (gaussianMarkedAffineFirstStep_isIso Y g hg hMarked) C u A Z hProper β hAction split
 
 #print axioms gaussianMarkedCorrections_of_compactSurfaceActions

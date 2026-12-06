@@ -39,7 +39,7 @@ private theorem chart_pivots (t : DistinctBranch) :
       (coefficients t.val.rows t.val.gamma).a5Base ≠ 0 :=
   branchPlaneRows_chart_pivots t.val.points t.property t.val.gamma
 
-private def branchPivotEval (t : DistinctBranch) : ConfigurationChart →+* ℂ :=
+def branchPivotEval (t : DistinctBranch) : ConfigurationChart →+* ℂ :=
   configurationEvaluation t.val.rows t.val.gamma (chart_pivots t).1 (chart_pivots t).2.1
 
 private theorem branchPivotEval_isQuotient (b : ConfigurationChart) :
@@ -57,14 +57,37 @@ private theorem branchPivotEval_isQuotient (b : ConfigurationChart) :
   clear he
   induction p using MvPolynomial.induction_on with
   | C c => simpa only [eval₂Hom_C] using IsPolynomialQuotient.const (a := Subtype.val) (Rat.castHom ℂ c)
-  | add a b ha hb => simpa only [map_add] using ha.add hb
+  | add a b ha hb =>
+    have h : (fun t : DistinctBranch => eval₂Hom (Rat.castHom ℂ) (w t) (a+b)) =
+        (fun t : DistinctBranch => eval₂Hom (Rat.castHom ℂ) (w t) a + eval₂Hom (Rat.castHom ℂ) (w t) b) :=
+      funext (fun t => (eval₂Hom (Rat.castHom ℂ) (w t)).map_add a b)
+    rw [h]
+    exact ha.add hb
   | mul_X a i ha =>
     have hi : IsPolynomialQuotient (Subtype.val : DistinctBranch → CubicBranchParameter) (fun t => w t i) := by
       cases i with
       | inl j => exact branch_row_isQuotient j.1 j.2
       | inr _ => exact coordinate_isQuotient Subtype.val (.inr ())
     have he (t : DistinctBranch) : eval₂Hom (Rat.castHom ℂ) (w t) (X i) = w t i := by simp
-    simpa only [map_mul,he] using ha.mul hi
+    have hm (t : DistinctBranch) :
+        eval₂Hom (Rat.castHom ℂ) (w t) (a * X i) = eval₂Hom (Rat.castHom ℂ) (w t) a * w t i := by
+      rw [(eval₂Hom (Rat.castHom ℂ) (w t)).map_mul,he]
+    have h : (fun t : DistinctBranch => eval₂Hom (Rat.castHom ℂ) (w t) (a * X i)) =
+        (fun t : DistinctBranch => eval₂Hom (Rat.castHom ℂ) (w t) a * w t i) :=
+      funext hm
+    rw [h]
+    exact ha.mul hi
+
+theorem branchConfigurationEvaluation_isPolynomialQuotient {X : Type*}
+    (a : X → CubicBranchParameter) (ha : ∀ x, Function.Injective (a x).points)
+    (b : ConfigurationChart) : IsPolynomialQuotient a
+      (fun x => branchPivotEval ⟨a x,ha x⟩ b) :=
+  (branchPivotEval_isQuotient b).comp (fun x => ⟨a x,ha x⟩)
+
+theorem branchConfigurationEvaluation_coefficients (t : CubicBranchParameter)
+    (h : Function.Injective t.points) :
+    universalCubicCoefficients.map (branchPivotEval ⟨t,h⟩) = coefficients t.rows t.gamma :=
+  universalCubicCoefficients_specialize _ _ _ _
 
 private def branchRootEval (t : DistinctBranch) : SecondSectionChart →+* ℂ :=
   sectionChartEvaluation t.val.rows t.val.gamma (chart_pivots t).1 (chart_pivots t).2.1 (chart_pivots t).2.2

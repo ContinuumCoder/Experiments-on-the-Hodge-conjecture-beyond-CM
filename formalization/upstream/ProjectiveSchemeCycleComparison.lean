@@ -1,4 +1,4 @@
-import MumfordUpstream.CurvePrincipalFiberTrace
+import MumfordUpstream.ProjectiveNativeCycleNormalization
 import OAI.AlgebraicGeometry.Divisors.LineBundles.Scheme.GradedAbsoluteOpenClass
 
 /-! # Projective and scheme cycle classes use the same complex orientation -/
@@ -9,10 +9,11 @@ open CategoryTheory AlgebraicGeometry OAI.AlgebraicGeometry TopologicalSpace
 open OAI.AlgebraicGeometry.CycleClass.Geometric.DimensionCycles
 open OAI.AlgebraicGeometry.Divisors.LineBundles.Scheme
 open OAI.AlgebraicGeometry.Divisors.LineBundles.Graded.GlobalSpecialization.BundleCycles
-open Mumford.Betti
 open MumfordUpstream.CurvePrincipalFiberTrace
 
 noncomputable section
+
+private abbrev Variety := Foundations.Scheme.IntegralProjective.IntegralProjectiveVariety
 
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false

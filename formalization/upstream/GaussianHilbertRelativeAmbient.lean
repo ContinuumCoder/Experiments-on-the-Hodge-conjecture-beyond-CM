@@ -114,6 +114,7 @@ include D in
 theorem hilbertRelativeBase_dimension [IsIntegral (Tc Y H G R g).left] :
     TranscendenceDimension.schemeTranscendenceDimension (Tc Y H G R g).hom = 1 := by
   let : IsOpenImmersion D.immersion.left := D.openImmersion
+  let : IsIntegral D.E.toOver.left := D.E.property
   have h := OpenFunctionField.schemeTranscendenceDimension_openImmersion D.immersion.left D.E.toOver.hom
   rw [D.immersion.w] at h
   exact h.trans (D.E.complexDimension_eq_transcendenceDimension.symm.trans D.dimension)

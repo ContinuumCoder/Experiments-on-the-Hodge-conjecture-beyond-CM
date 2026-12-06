@@ -24,13 +24,14 @@ variable (b : CoverType) (p : IncidenceIndex → ℂ) (hp : Function.Injective p
 
 theorem compactPeriodSquaredDeck_ramification (i : IncidenceIndex) (z : ℂ)
     (hz : z ^ b.coverDegree = 1) : (z ^ 2) ^ ramificationIndex b i = 1 := by
-  rw [← pow_mul]
-  cases b <;> cases i <;>
-    norm_num [ramificationIndex, branchExponent, CoverType.coverDegree, CoverType.firstExponent] at hz ⊢
-  all_goals first
-    | exact hz
-    | rw [show 8 = 4*2 by decide, pow_mul, hz, one_pow]
-    | rw [show 12 = 6*2 by decide, pow_mul, hz, one_pow]
+  have he : branchExponent b i ∣ 2 := by
+    cases b <;> cases i
+    all_goals first | exact one_dvd 2 | exact (dvd_rfl : (2 : ℕ) ∣ 2)
+  obtain ⟨n, hn⟩ := he
+  have hExp : 2 * ramificationIndex b i = b.coverDegree * n := by
+    rw [hn, ← index_mul_branchExponent b i]
+    ac_rfl
+  rw [← pow_mul, hExp, pow_mul, hz, one_pow]
 
 /-- An interval with branch-free interior admits a compact singular
 edge and the squared deck translate has the same endpoints. -/

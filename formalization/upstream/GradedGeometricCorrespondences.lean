@@ -1,4 +1,4 @@
-import MumfordUpstream.BettiPushforward
+import MumfordUpstream.BettiPushforwardComposition
 import MumfordUpstream.CorrespondenceCombinations
 import MumfordUpstream.MixedKunnethCoefficientCup
 
@@ -18,20 +18,6 @@ set_option backward.isDefEq.respectTransparency false
 variable (K : Type*) [Field K] [Algebra ℚ K]
 
 private abbrev cohomology (X : Variety) (p : ℕ) := K ⊗[ℚ] X.rationalCohomology p
-
-/-- The even cycle-class pushforward agrees with the native Poincaré
-pushforward whenever the indicated complementary degree exists. -/
-theorem evenPushforward_eq_native {X Y : Variety} (f : X.toOver ⟶ Y.toOver)
-    (hf : AlgebraicGeometry.IsProper f.left) (p q n : ℕ)
-    (hdeg : p + Y.complexDimension = q + X.complexDimension)
-    (hX : (p + p) + n = 2 * X.complexDimension) (hY : (q + q) + n = 2 * Y.complexDimension) :
-    Cycles.Functoriality.UnitCap.cohomologyPushforward f hf p q hdeg =
-      Mumford.Betti.pushforward f (p + p) (q + q) n hX hY := by
-  have hbound : p ≤ X.complexDimension := by omega
-  have hn : n = 2 * (X.complexDimension - p) := by omega
-  subst n
-  rw [Cycles.Functoriality.UnitCap.cohomologyPushforward_eq_poincare _ _ _ _ _ hbound]
-  simp only [Mumford.Betti.pushforward, Mumford.Betti.pointsMap, Category.assoc]
 
 /-- Pull back an arbitrary-degree Betti class, cup with an algebraic kernel on
 the product, and push forward using Poincaré duality. -/

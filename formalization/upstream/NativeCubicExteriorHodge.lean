@@ -87,16 +87,19 @@ theorem exteriorComparison_positive_line {T : AbelianVariety}
       (if s then Complex.I else -Complex.I) • ![(x active).1, (x active).2]) :
     f.baseChange ℂ ((nativeCubeAverage B.abelianVariety R.abelianVariety).baseChange ℂ
       (positiveWord m B R τ x)) ∈ if s then J.holomorphic else J.antiholomorphic := by
-  rw [exteriorComparison_nativeCubeAverage B R d a τ b n f hf]
+  let v : ∀ j, slot m B R j := orientedMarkedAuxiliarySlots m B (labels τ) ε R σK true x
+  let coordinates (i : Fin 3) : Fin 2 → ℂ := ![(x i).1, (x i).2]
+  let scale := (orientationMatrix a τ).det⁻¹
+  have hAverage := exteriorComparison_nativeCubeAverage B R d a τ b n f hf v
+  have hCoordinates := (hf v).trans (exteriorComparisonCoordinates_marked_vectors R m B a τ b n x)
   have he : f.baseChange ℂ (positiveWord m B R τ x) =
-      (orientationMatrix a τ).det⁻¹ •
-        nativeDecomposableWord d (fun i => ![(x i).1, (x i).2]) := by
+      scale • nativeDecomposableWord d coordinates := by
     apply d.equivFun.injective
-    unfold positiveWord
-    rw [hf, exteriorComparisonCoordinates_marked_vectors, map_smul, nativeDecomposableWord,
-      LinearEquiv.apply_symm_apply]
-  rw [he]
-  exact nativeDecomposableWord_mem_type J d active M hW _ s hx _
+    change d.equivFun (f.baseChange ℂ (nativeH1ProductClass ℂ 4 (S m B R) v)) = _
+    rw [hCoordinates, map_smul, nativeDecomposableWord, LinearEquiv.apply_symm_apply]
+  have hType := nativeDecomposableWord_mem_type (U := T.variety.rationalCohomology 1)
+    J d active M hW coordinates s hx scale
+  exact (hAverage.trans he).symm ▸ hType
 
 /-- The positive marked word and its image lie in the two geometric
 Hodge types that match after the twist by two. -/

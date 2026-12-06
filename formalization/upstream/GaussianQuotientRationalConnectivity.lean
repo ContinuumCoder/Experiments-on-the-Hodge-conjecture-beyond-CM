@@ -1,5 +1,6 @@
-import MumfordUpstream.GaussianFixedRationalConnectivity
+import MumfordUpstream.GaussianQuarticPencilRationalConnectivity
 import MumfordUpstream.GaussianCofiniteProjectiveFibres
+import MumfordUpstream.GaussianFixedModelRationalConnectivityFromConic
 
 /-! Rational connectedness of the actual Gaussian compact model and of
 every smooth projective model of a nonzero marked fibre. -/
@@ -39,10 +40,16 @@ private def gaussianActualFibreNormalizedIso (c : ℂ) (hc : c ≠ 0) :
     exact affineIsoOfAlgEquiv (gaussianFixedNormalizedEquiv p _ hC)
   exact e.symm ≪≫ e'.symm ≪≫ e''
 
+theorem gaussianActualNonzeroFibre_model_rationallyConnected_of_conic
+    (hp : Function.Injective p) (c : ℂ) (hc : c ≠ 0)
+    (W : Variety) (hOpen : CommonNonemptyOpen W.toOver (T Y c)) : RationallyConnected W :=
+  gaussianFixedModel_rationallyConnected_of_conic p hp c hc W
+    (commonNonemptyOpen_compIso (gaussianActualFibreNormalizedIso Y c hc) hOpen)
+
 /-- The nonzero original fibre has the rationally connected model
 calculated from its actual monic quartic fibration. -/
 theorem gaussianActualNonzeroFibre_model_rationallyConnected
-    (fano : SmoothQuarticDoubleSolidModel) (ghs : RationalConnectivityFromAffineGeneralFibres)
+    (ghs : RationalConnectivityFromAffineGeneralFibres)
     (hp : Function.Injective p) (c : ℂ) (hc : c ≠ 0)
     (W : Variety) (hOpen : CommonNonemptyOpen W.toOver (T Y c)) : RationallyConnected W := by
   let e := gaussianActualFibreNormalizedIso Y c hc
@@ -57,12 +64,12 @@ theorem gaussianActualNonzeroFibre_model_rationallyConnected
   let : IsIso e.inv.left := inferInstanceAs (IsIso ((Over.forget _).map e.inv))
   have hFT : LocallyOfFiniteType (affineSchemeOver ℂ (GaussianFixedNormalizedRing p c)).hom :=
     e.inv.w ▸ inferInstanceAs (LocallyOfFiniteType (e.inv.left ≫ (T Y c).hom))
-  exact gaussianFixedModel_rationallyConnected fano ghs p hp c hc hFT W (commonNonemptyOpen_compIso e hOpen)
+  exact gaussianFixedModel_rationallyConnected_of_pencils ghs p hp c hc hFT W (commonNonemptyOpen_compIso e hOpen)
 
 /-- Apply rational connectedness over the parameter line to the literal
 compact quotient, using the same fixed nonzero model at each good point. -/
 theorem gaussianQuotientFamily_rationallyConnected
-    (fano : SmoothQuarticDoubleSolidModel) (ghs : RationalConnectivityFromAffineGeneralFibres)
+    (ghs : RationalConnectivityFromAffineGeneralFibres)
     (ghsProper : RationalConnectivityOverProjectiveLine)
     (smooth : GenericSmoothnessOverComplexProjectiveLine) (density : GeneralFibreOpenDensity)
     (smoothReduced : SmoothComplexSchemeIsReduced)
@@ -81,9 +88,10 @@ theorem gaussianQuotientFamily_rationallyConnected
   let : IsIntegral (T Y c).left := gaussianFibreOpen_isIntegral Y c hn
   have hj : IsOpenImmersion j.left := complexFibreMap_isOpenImmersion Y.parameter (finiteParameterPoint c) Y.openChart Y.chartOpen
   have hOpen : CommonNonemptyOpen W.toOver (T Y c) := ⟨T Y c,inferInstance,j,𝟙 _,hj,inferInstance⟩
-  exact ⟨W,gaussianActualNonzeroFibre_model_rationallyConnected Y fano ghs hp c hn W hOpen,⟨Iso.refl _⟩⟩
+  exact ⟨W,gaussianActualNonzeroFibre_model_rationallyConnected Y ghs hp c hn W hOpen,⟨Iso.refl _⟩⟩
 
 #print axioms gaussianActualNonzeroFibre_model_rationallyConnected
+#print axioms gaussianActualNonzeroFibre_model_rationallyConnected_of_conic
 #print axioms gaussianQuotientFamily_rationallyConnected
 
 end

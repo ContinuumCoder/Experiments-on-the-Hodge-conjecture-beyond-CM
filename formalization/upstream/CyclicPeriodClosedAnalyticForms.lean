@@ -1,4 +1,5 @@
 import MumfordUpstream.CyclicPeriodDimension
+import MumfordUpstream.CyclicPeriodHodge
 import MumfordUpstream.CyclicGaussianRegularDifferential
 import OAI.AlgebraicGeometry.Comparison.Betti.Algebraic.HolomorphicForms
 import OAI.AlgebraicGeometry.Comparison.Betti.KaehlerEquivalence
@@ -60,7 +61,7 @@ theorem openSmoothFormMap_one_closed (hdim : Module.finrank ℂ E = 1) (U : X.le
   let W := Open.AffineIsoEvaluation.analyticOpen X U
   let e := IntrinsicOpenEquivalence.intrinsicOpenFormEquiv E W 2
   apply e.injective
-  rw [map_zero]
+  rw [e.map_zero]
   apply Subtype.ext
   have h := Algebraic.HolomorphicForms.openSmoothFormMap_intrinsic_pure X U 2
     (Algebraic.Forms.differential Γ(X.left, U) 1 a)

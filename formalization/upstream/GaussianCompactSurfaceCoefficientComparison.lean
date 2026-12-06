@@ -1,4 +1,5 @@
 import MumfordUpstream.GaussianCompactSurfaceAction
+import MumfordUpstream.CurveCompactRelativeSurface
 import MumfordUpstream.GaussianCompactSurfaceSheetClass
 import MumfordUpstream.CurveSurfaceBettiSheafComparison
 import MumfordUpstream.CoveringFibreBetti

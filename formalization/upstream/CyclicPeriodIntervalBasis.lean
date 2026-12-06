@@ -1,5 +1,6 @@
 import MumfordUpstream.CyclicPeriodIntervalProjectionNormalization
 import MumfordUpstream.CyclicPeriodPrimitiveRankTransport
+import MumfordUpstream.CyclicPeriodIntervalPairingMatrix
 import Mathlib.LinearAlgebra.Matrix.Nondegenerate
 
 /-! An invertible actual interval pairing matrix produces a basis of the
@@ -24,14 +25,6 @@ private abbrev V := (P b p hp ζ hζ).range
 private abbrev E := PrimitiveDeckField b
 private abbrev Q (a : K) := compactPeriodHomologyCharacterProjection K b p hp ζ hζ a
 private abbrev h := compactPrimitiveHermitian b p hp ζ hζ
-
-/-- Rows use the inverse character and columns the direct character,
-as in the cup pairing after Poincaré duality. -/
-def compactPeriodIntervalPairingMatrix (u : Fin 6 → compactPeriodRationalH1 b p hp) :
-    Matrix (Fin 6) (Fin 6) K :=
-  Matrix.of fun i j => (compactPeriodCurveIntersectionForm b p hp).baseChange K
-    (Q b p hp ζ hζ K z⁻¹ ((1 : K) ⊗ₜ[ℚ] u i))
-    (Q b p hp ζ hζ K z ((1 : K) ⊗ₜ[ℚ] u j))
 
 /-- The individual interval entries expressed in the primitive Hermitian form. -/
 theorem compactPeriodIntervalPairingMatrix_hermitian

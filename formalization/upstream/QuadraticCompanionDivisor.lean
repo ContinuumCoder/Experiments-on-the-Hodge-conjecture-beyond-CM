@@ -1,3 +1,4 @@
+import MumfordUpstream.QuadraticCompanionType
 import MumfordUpstream.PolarizationDivisor
 import MumfordUpstream.RiemannRealization
 import MumfordUpstream.RationalAbelianActions
@@ -21,31 +22,6 @@ noncomputable section
 set_option maxRecDepth 4096
 
 variable {E : Type} [Field E] [NumberField E] [Algebra ℚ E] [NumberField.IsCMField E]
-
-private theorem conjugate_ne (σ : E →ₐ[ℚ] ℂ) : conjugateEmbedding σ ≠ σ := by
-  intro h
-  obtain ⟨x, hx⟩ := TypeHodgeStructure.CMEmbeddingType.exists_positive_im σ
-  have he := congrArg (fun ρ : E →ₐ[ℚ] ℂ => (ρ x).im) h
-  change -(σ x).im = (σ x).im at he
-  linarith
-
-open Classical in
-/-- The CM type of a quadratic field with the stipulated holomorphic line. -/
-def chosenType (hE : finrank ℚ E = 2) (σ : E →ₐ[ℚ] ℂ) : TypeHodgeStructure.CMEmbeddingType E := by
-  refine ⟨fun τ => decide (τ = σ), fun τ => ?_⟩
-  have hu : (Finset.univ : Finset (E →ₐ[ℚ] ℂ)) = {σ, conjugateEmbedding σ} := by
-    symm
-    apply Finset.eq_of_subset_of_card_le (Finset.subset_univ _)
-    simp [AlgHom.card, hE, Ne.symm (conjugate_ne σ)]
-  have hτ : τ = σ ∨ τ = conjugateEmbedding σ := by
-    have hm : τ ∈ ({σ, conjugateEmbedding σ} : Finset (E →ₐ[ℚ] ℂ)) := hu ▸ Finset.mem_univ τ
-    simpa using hm
-  rcases hτ with rfl | rfl <;> simp [conjugate_ne]
-
-theorem chosenType_holomorphic (hE : finrank ℚ E = 2) (σ : E →ₐ[ℚ] ℂ) :
-    EmbeddingDecomposition.CM.embeddingVector E σ ∈ (chosenType hE σ).hodgeStructure.holomorphic := by
-  apply ((chosenType hE σ).embeddingVector_mem_subspace true σ).mpr
-  simp [chosenType]
 
 variable (ε : TypeHodgeStructure.CMEmbeddingType E)
 
@@ -129,7 +105,6 @@ theorem exists_elliptic_with_label_divisors (hE : finrank ℚ E = 2) (σ : E →
   rw [hE, abelian_h1_finrank] at hr
   exact ⟨R, by omega, fun K _ _ ι _ _ b τ => ellipticLabelDivisor_on_realization ε R K b τ⟩
 
-#print axioms chosenType_holomorphic
 #print axioms ellipticLabelDivisor_on_realization
 #print axioms exists_elliptic_with_label_divisors
 

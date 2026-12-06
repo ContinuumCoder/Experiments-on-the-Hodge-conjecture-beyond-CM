@@ -83,7 +83,7 @@ theorem exists_compactPeriodStraightInterval_radius_cut
     exact hb.trans (congrArg u he)
   · intro w hw
     by_cases hZero : w.down.val = 0
-    · have hW : w = 0 := ULift.ext w 0 (Subtype.ext hZero)
+    · have hW : w = 0 := congrArg ULift.up (Subtype.ext hZero)
       rw [hW,ha₀]
       exact Set.mem_range_self _
     · have hW : w.down.val ∈ Ioo 0 δ :=
@@ -158,7 +158,7 @@ theorem exists_compactPeriodStraightInterval_complex_radius_cut
   refine ⟨hIn,t,rfl,hTime.1,hTime.2.trans_le hδ₁,haW.trans (congrArg u (Subtype.ext hEq)),?_⟩
   intro w' hw'
   by_cases hZero : w'.down.val = 0
-  · have hW : w' = 0 := ULift.ext w' 0 (Subtype.ext hZero)
+  · have hW : w' = 0 := congrArg ULift.up (Subtype.ext hZero)
     rw [hW,ha₀]
     exact Set.mem_range_self _
   · have hW : w'.down.val ∈ Ioo 0 δ :=

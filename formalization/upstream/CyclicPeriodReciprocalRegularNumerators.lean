@@ -12,18 +12,26 @@ open scoped KaehlerDifferential RatFunc
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 900000
+set_option backward.isDefEq.respectTransparency.types false
+set_option maxHeartbeats 1600000
 
 variable (b : CoverType) (p : IncidenceIndex → ℂ)
   [Fact (Irreducible (coverPolynomial b p))]
+
+/-- The rational differential `f(t) dt / y^k` in the cyclic covering function field. -/
+abbrev numeratorDifferential (f : ℂ[X]) (k : ℕ) : Ω[CurveField b p⁄ℂ] := by
+  let r : RatFunc ℂ := algebraMap ℂ[X] (RatFunc ℂ) f
+  let a : CurveField b p := AdjoinRoot.of (coverPolynomial b p) r
+  let y : CurveField b p := coveringCoordinate b p
+  let c : CurveField b p := a / y ^ k
+  exact c • dt b p
 
 /-- Regularity of a native reciprocal differential bounds the degree of
 its finite-chart polynomial numerator. -/
 theorem reciprocalRegularNumerator_natDegree_le
     (ω : Ω[ReciprocalOpenRing b p⁄ℂ]) (f : ℂ[X]) {k : ℕ} (hk : 0 < k)
     (hω : kaehlerChartPullback (reciprocalOpenToField b p) ω =
-      (algebraMap (RatFunc ℂ) (CurveField b p) (algebraMap ℂ[X] (RatFunc ℂ) f) /
-        coveringCoordinate b p ^ k) • dt b p) : f.natDegree ≤ 2*k - 2 := by
+      numeratorDifferential b p f k) : f.natDegree ≤ 2*k - 2 := by
   obtain ⟨a,ha⟩ :=
     reciprocalDifferential_coefficient_membership b p ω (algebraMap ℂ[X] (RatFunc ℂ) f) hk hω
   exact natDegree_le_of_reciprocalBase b p f (2*k - 2) a ha.symm
@@ -33,8 +41,7 @@ soon as it is polynomial on the finite chart. -/
 theorem reciprocalRegularFirstNumerator_constant
     (ω : Ω[ReciprocalOpenRing b p⁄ℂ]) (f : ℂ[X])
     (hω : kaehlerChartPullback (reciprocalOpenToField b p) ω =
-      (algebraMap (RatFunc ℂ) (CurveField b p) (algebraMap ℂ[X] (RatFunc ℂ) f) /
-        coveringCoordinate b p ^ 1) • dt b p) : ∃ c : ℂ, f = C c := by
+      numeratorDifferential b p f 1) : ∃ c : ℂ, f = C c := by
   have h := reciprocalRegularNumerator_natDegree_le b p ω f (by decide : 0 < 1) hω
   exact ⟨f.coeff 0, eq_C_of_natDegree_eq_zero (Nat.eq_zero_of_le_zero h)⟩
 
@@ -43,9 +50,8 @@ for the opposite primitive character on either normalization. -/
 theorem reciprocalRegularOppositeNumerator_degree_le_four
     (ω : Ω[ReciprocalOpenRing b p⁄ℂ]) (f : ℂ[X])
     (hω : kaehlerChartPullback (reciprocalOpenToField b p) ω =
-      (algebraMap (RatFunc ℂ) (CurveField b p)
-        (algebraMap ℂ[X] (RatFunc ℂ) (f * oppositeBranchFactor b p)) /
-        coveringCoordinate b p ^ (b.coverDegree - 1)) • dt b p) : f.natDegree ≤ 4 := by
+      numeratorDifferential b p (f * oppositeBranchFactor b p) (b.coverDegree - 1)) :
+    f.natDegree ≤ 4 := by
   by_cases hf : f = 0
   · simp [hf]
   have hk : 0 < b.coverDegree - 1 := by cases b <;> decide

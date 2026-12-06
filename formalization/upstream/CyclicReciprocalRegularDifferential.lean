@@ -54,19 +54,25 @@ def reciprocalFirstEigenform : Ω[A b p⁄ℂ] :=
 
 variable [Fact (Irreducible (coverPolynomial b p))]
 
-def reciprocalOpenToField : A b p →ₐ[ℂ] E b p := by
-  let : IsScalarTower ℂ (B b p) K := by
-    apply IsScalarTower.of_algebraMap_eq
-    intro c
-    rw [IsScalarTower.algebraMap_apply ℂ R K, IsScalarTower.algebraMap_apply R (B b p) K,
-      ← IsScalarTower.algebraMap_apply ℂ R (B b p)]
-  exact (reciprocalOpenFieldEquiv b p).toAlgHom.comp
-    ((toFractionAdjoinRoot (K := K) (reciprocalOpenEquation b p)).restrictScalars ℂ)
+def reciprocalOpenToField : A b p →ₐ[ℂ] E b p where
+  toRingHom := (reciprocalOpenFieldEquiv b p).toRingHom.comp
+    (toFractionAdjoinRoot (K := K) (reciprocalOpenEquation b p)).toRingHom
+  commutes' c := by
+    change reciprocalOpenFieldEquiv b p
+      (toFractionAdjoinRoot (K := K) (reciprocalOpenEquation b p) (algebraMap ℂ (A b p) c)) =
+      algebraMap ℂ (E b p) c
+    rw [IsScalarTower.algebraMap_apply ℂ (B b p) (A b p), AlgHom.commutes]
+    letI := reciprocalOpenFieldAlgebra b p
+    change algebraMap (B b p) (E b p) (algebraMap ℂ (B b p) c) = algebraMap ℂ (E b p) c
+    rw [reciprocalOpenFieldAlgebra_map]
+    have hC : algebraMap (B b p) K (algebraMap ℂ (B b p) c) = algebraMap ℂ K c := by
+      rw [IsScalarTower.algebraMap_apply ℂ R (B b p), ← IsScalarTower.algebraMap_apply R (B b p) K,
+        ← IsScalarTower.algebraMap_apply ℂ R K]
+    rw [hC, AlgEquiv.commutes, ← IsScalarTower.algebraMap_apply ℂ K (E b p)]
 
 private theorem reciprocalOpenToField_root :
     reciprocalOpenToField b p (reciprocalRootCoordinate b p) =
       reciprocalCoveringCoordinate b p := by
-  rw [reciprocalOpenToField, AlgHom.comp_apply, AlgEquiv.coe_toAlgHom]
   change reciprocalOpenFieldEquiv b p
     (toFractionAdjoinRoot (K := K) (reciprocalOpenEquation b p)
       (AdjoinRoot.mk (reciprocalOpenEquation b p) X)) = _
@@ -75,7 +81,6 @@ private theorem reciprocalOpenToField_root :
 private theorem reciprocalOpenToField_base (q : B b p) :
     reciprocalOpenToField b p (algebraMap (B b p) (A b p) q) =
       algebraMap K (E b p) (reciprocalRatFunc (algebraMap (B b p) K q)) := by
-  rw [reciprocalOpenToField, AlgHom.comp_apply, AlgEquiv.coe_toAlgHom]
   change reciprocalOpenFieldEquiv b p
     (toFractionAdjoinRoot (K := K) (reciprocalOpenEquation b p)
       (algebraMap (B b p) (A b p) q)) = _

@@ -34,7 +34,6 @@ private abbrev F (c : ℂ) := complexProjectiveFibre Y.parameter (finiteParamete
 private abbrev T (c : ℂ) := actualComplexFibre (Y.openChart ≫ Y.parameter) (finiteParameterPoint c)
 
 theorem exists_gaussianRationalSmoothFibres
-    (fano : SmoothQuarticDoubleSolidModel) (ghs : RationalConnectivityFromAffineGeneralFibres)
     (smooth : GenericSmoothnessOverComplexProjectiveLine) (density : GeneralFibreOpenDensity)
     (smoothReduced : SmoothComplexSchemeIsReduced)
     (dim : DimensionOfDominantSmoothProjectiveCurveFibre) (hp : Function.Injective p) (hW : Y.W.complexDimension = 5)
@@ -55,7 +54,7 @@ theorem exists_gaussianRationalSmoothFibres
   have hv : IsOpenImmersion v.left := complexFibreMap_isOpenImmersion Y.parameter (finiteParameterPoint c) Y.openChart Y.chartOpen
   let : IsIntegral (T Y c).left := gaussianFibreOpen_isIntegral Y c hn
   have hOpen : CommonNonemptyOpen W.toOver (T Y c) := ⟨T Y c,inferInstance,v,𝟙 _,hv,inferInstance⟩
-  have hRC := gaussianActualNonzeroFibre_model_rationallyConnected Y fano ghs hp c hn W hOpen
+  have hRC := gaussianActualNonzeroFibre_model_rationallyConnected_of_conic Y hp c hn W hOpen
   have hDim := dim Y.W Y.parameter (gaussianCompactParameter_isDominant Y) (finiteParameterPoint c) W (Iso.refl _)
   rw [hW] at hDim
   exact ⟨⟨W,Iso.refl _,Category.id_comp _,by omega,hRC⟩⟩

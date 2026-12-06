@@ -1,5 +1,5 @@
 import MumfordUpstream.CurveFlatFamilyFundamentalCycle
-import MumfordUpstream.ProjectiveSchemeCycleComparison
+import OAI.AlgebraicGeometry.Divisors.LineBundles.Scheme.GradedAbsoluteClass
 
 /-! Refined specialization of flat fundamental cycles over smooth
 curves, expressed in the native scheme Betti groups. -/
@@ -7,7 +7,7 @@ curves, expressed in the native scheme Betti groups. -/
 namespace MumfordUpstream.FlatSurfaceCycleSpecialization
 
 open AlgebraicGeometry CategoryTheory Limits TopologicalSpace
-open Mumford.Betti MumfordUpstream.CurveFlatFamilyFundamentalCycle
+open MumfordUpstream.CurveFlatFamilyFundamentalCycle
 open OAI.AlgebraicGeometry OAI.AlgebraicGeometry.Foundations.Scheme
 open OAI.AlgebraicGeometry.Divisors.LineBundles.Scheme
 open OAI.AlgebraicGeometry.CycleClass.Geometric.GenericPoint
@@ -19,9 +19,13 @@ set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 1700000
 
+private abbrev Variety := Foundations.Scheme.IntegralProjective.IntegralProjectiveVariety
 private abbrev CS := Over ProjectiveSpace.complexBase
 private abbrev dim {X : CS} [IsIntegral X.left] := TranscendenceDimension.schemeTranscendenceDimension X.hom
 private abbrev Q := ModuleCat.of ℚ ℚ
+
+local instance flatSurfaceSpecializationFibreSmooth (F : Variety) : Smooth F.toOver.hom :=
+  F.presentation.smooth
 
 /-- For a flat family over a nonsingular curve the refined intersection
 with a fibre is its scheme-theoretic fibre cycle. Taking the cycle class

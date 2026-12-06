@@ -70,7 +70,7 @@ private def exteriorWordLine (σ : K →ₐ[ℚ] ℂ) (j : Fin 2) :
 /-- The exterior word coefficient uses an alternating table of the
 selected sixfold coordinates and the corresponding two elliptic lines. -/
 def splitExteriorWord (labels : Fin 3 → Emb E) (σ : K →ₐ[ℚ] ℂ) (w : Word) :
-    MultilinearMap ℂ (fun j => Complexification (sourceH1 B R j)) ℂ :=
+    MultilinearMap (by first | exact RingHom.id ℂ | exact ℂ) (fun j => Complexification (sourceH1 B R j)) ℂ :=
   determinantWithTwoLines (exteriorWordColumn B R labels w) (exteriorWordLine B R σ)
 
 theorem splitExteriorWord_rational (labels : Fin 3 → Emb E) (σ : K →ₐ[ℚ] ℂ)

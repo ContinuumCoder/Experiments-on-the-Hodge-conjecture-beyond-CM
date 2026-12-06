@@ -1,6 +1,6 @@
 import MumfordUpstream.NativeSlotCoefficientNormalization
 import MumfordUpstream.NormalizedCurveWordEvaluation
-import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
+import MumfordUpstream.ComplexSpanningInvariance
 
 /-! The rational span of the marked words lies in the actual five-factor
 cup subspace used in the compact boundary argument. -/
@@ -126,7 +126,7 @@ theorem markedWordRange_le_fiveFactorCupSpan
   change U.mkQ.baseChange ℂ (T.baseChange ℂ ((1 : ℂ) ⊗ₜ[ℚ] x)) = 0 at ht
   rw [LinearMap.baseChange_tmul, LinearMap.baseChange_tmul] at ht
   exact (Submodule.Quotient.mk_eq_zero U).mp
-    ((Module.FaithfullyFlat.one_tmul_eq_zero_iff ℚ _ (A := ℂ) (U.mkQ (T x))).mp ht)
+    ((MumfordUpstream.ComplexSpanningInvariance.one_tmul_eq_zero_iff (U.mkQ (T x))).mp ht)
 
 #print axioms pulledProjectedWord_fiveFactorCupSpan_mkQ_eq_zero
 #print axioms markedWordRange_le_fiveFactorCupSpan

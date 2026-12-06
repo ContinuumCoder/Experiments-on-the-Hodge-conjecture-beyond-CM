@@ -42,6 +42,30 @@ def sectionComparison (n a : ℤ) [K.obj.IsStrictlyGE a] (hK : ∀ j, (K.obj.X j
   (H n).mapIso (@asIso _ _ _ _ ((Γ X).rightDerivedFunctorPlusUnit.app K) (globalUnit_isIso_of_flasque K a hK)).symm ≪≫
     (DerivedCategory.homologyFunctorFactors Ab n).app _
 
+/-- The comparison with actual section cohomology retains the cochain
+map induced by any morphism of bounded-below flasque models. -/
+theorem sectionComparison_naturality (L : CochainComplex.Plus (ASh X)) (f : K ⟶ L)
+    (n a b : ℤ) [K.obj.IsStrictlyGE a] [L.obj.IsStrictlyGE b]
+    (hK : ∀ j, (K.obj.X j).IsFlasque) (hL : ∀ j, (L.obj.X j).IsFlasque) :
+    (B X n).map ((Q X).map f) ≫ (sectionComparison X L n b hL).hom =
+      (sectionComparison X K n a hK).hom ≫ homologyMap (((Γ X).mapCochainComplexPlus.map f).hom) n := by
+  let p := (Γ X).rightDerivedFunctorPlusUnit.app K
+  let r := (Γ X).rightDerivedFunctorPlusUnit.app L
+  let : IsIso p := globalUnit_isIso_of_flasque K a hK
+  let : IsIso r := globalUnit_isIso_of_flasque L b hL
+  let qa := DerivedCategory.Plus.Q (C := Ab)
+  let m := (Γ X).mapCochainComplexPlus.map f
+  have hn : qa.map m ≫ r = p ≫ (DΓ X).map ((Q X).map f) := (Γ X).rightDerivedFunctorPlusUnit.naturality f
+  have h : (DΓ X).map ((Q X).map f) ≫ inv r = inv p ≫ qa.map m := by
+    apply (cancel_epi p).mp
+    rw [← Category.assoc, ← hn, Category.assoc, IsIso.hom_inv_id, Category.comp_id, IsIso.hom_inv_id_assoc]
+  let D := DerivedCategory.homologyFunctorFactors Ab n
+  have hD := D.hom.naturality m.hom
+  change (H n).map ((DΓ X).map ((Q X).map f)) ≫ (H n).map (inv r) ≫ D.hom.app _ =
+    ((H n).map (inv p) ≫ D.hom.app _) ≫ homologyMap m.hom n
+  rw [← (H n).map_comp_assoc, h, (H n).map_comp_assoc, Category.assoc]
+  exact congrArg ((H n).map (inv p) ≫ ·) hD
+
 /-- On a bounded-below flasque complex, the image of the lower derived truncation
 consists of the global cohomology classes whose class in the cohomology sheaf is zero. -/
 theorem lowerTruncation_range_iff_sectionClass_zero (n a : ℤ) [K.obj.IsStrictlyGE a]
@@ -125,6 +149,7 @@ theorem lowerTruncation_range_iff_sectionClass_zero (n a : ℤ) [K.obj.IsStrictl
     _ ↔ _ := by rw [← d.hom.map_zero]; exact (ConcreteCategory.bijective_of_isIso _).injective.eq_iff
 
 #print axioms lowerTruncation_range_iff_sectionClass_zero
+#print axioms sectionComparison_naturality
 
 end
 

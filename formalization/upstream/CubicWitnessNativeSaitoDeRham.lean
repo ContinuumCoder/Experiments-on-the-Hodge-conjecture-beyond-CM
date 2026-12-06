@@ -203,8 +203,8 @@ theorem exists_gaussianCofiniteCubicFibres_of_point_ideal_filtration
     (I : LocalHodgeIdealReadout) (hI : NewtonHodgeIdealFormula I) (hCov : HodgeIdealCoordinateInvariance I)
     (H : AbsoluteIntersectionHodgeReadout)
     (L : HodgeFiltrationReadout) (hL : LocalizationStrict L)
-    (hCdm : ShiftedDualHodgeSupport H L) (hDR : SaitoPointIdealFilteredDeRham I L)
-    (e : EyralOkaIsolatedNewtonWhitneyB) (iso : ThomFirstIsotopyForMarkedHypersurfaces)
+    (hCdm : WitnessFilteredSupportComparison H L) (hDR : SaitoPointIdealFilteredDeRham I L)
+    (e : EyralOkaIsolatedNewtonWhitneyB)
     (saito : SaitoAnalyticProjectiveIHDirectImage H) :
     ∃ r : PeriodBranchRestriction, ∀ t : CubicBranchParameter, r.certifies t →
       ∃ bad : Set ℂ, bad.Finite ∧ ∀ c ∉ bad,
@@ -216,7 +216,7 @@ theorem exists_gaussianCofiniteCubicFibres_of_point_ideal_filtration
         ∀ x : cubicFamilyIntersectionCohomology q 4, cubicFamilyIH4Sign q x = -x →
           x ∈ (cubicFamilyHodgeOfSaito H q).hodgeClasses 2 :=
   exists_gaussianCofiniteCubicFibres_of_classical_support H L hL hCdm compactWitnessNativeFilteredTerms
-    (compactWitness_filteredDR_of_point_ideals I hI hCov L hDR).le e iso saito
+    (compactWitness_filteredDR_of_point_ideals I hI hCov L hDR).le e saito
 
 #print axioms compactWitness_filteredDR_of_point_ideals
 #print axioms witnessAlgebraicDivisorChartEquations

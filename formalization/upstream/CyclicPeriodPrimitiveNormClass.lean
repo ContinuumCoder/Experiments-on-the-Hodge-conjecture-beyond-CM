@@ -1,4 +1,4 @@
-import MumfordUpstream.CyclicPeriodPrimitiveDeckField
+import MumfordUpstream.CyclicPeriodDeckNumberField
 import Mumford.CorestrictionNorm
 import Mumford.TwistedPairing
 
@@ -213,6 +213,34 @@ theorem primitiveIntervalHermitian_compact_dual_norm (c : ℚ) (hc : c ≠ 0)
   (negativeDeterminantIsNorm_basisChange b _ U hU).mp
     ((negativeDeterminantIsNorm_rationalScale b _ c hc).mp
       ((negativeDeterminantIsNorm_dual b _).mp (primitiveIntervalHermitian_negativeDetNorm b)))
+
+def primitiveDeckImaginary : (b : CoverType) → PrimitiveDeckField b
+  | .gaussian => primitiveDeckRoot .gaussian
+  | .eisenstein => 2 * primitiveDeckRoot .eisenstein - 1
+
+def primitiveDeckImaginarySquare : CoverType → ℚ
+  | .gaussian => 1
+  | .eisenstein => 3
+
+theorem primitiveDeckImaginary_sq (b : CoverType) :
+    primitiveDeckImaginary b ^ 2 = -(algebraMap ℚ (PrimitiveDeckField b) (primitiveDeckImaginarySquare b)) := by
+  cases b
+  · simpa [primitiveDeckImaginary, primitiveDeckImaginarySquare] using gaussian_primitiveDeckRoot_sq
+  · simp only [primitiveDeckImaginary, primitiveDeckImaginarySquare, map_ofNat]
+    linear_combination 4 * eisenstein_primitiveDeckRoot_sq
+
+theorem primitiveDeckImaginary_conjugation (b : CoverType) :
+    primitiveDeckConjugation b (primitiveDeckImaginary b) = -(primitiveDeckImaginary b) := by
+  cases b
+  · rw [primitiveDeckImaginary, primitiveDeckConjugation_root]
+    apply inv_eq_of_mul_eq_one_right
+    linear_combination -gaussian_primitiveDeckRoot_sq
+  · simp only [primitiveDeckImaginary, map_sub, map_mul, map_ofNat, primitiveDeckConjugation_root, map_one]
+    have h : (primitiveDeckRoot .eisenstein)⁻¹ = 1 - primitiveDeckRoot .eisenstein := by
+      apply inv_eq_of_mul_eq_one_right
+      linear_combination -eisenstein_primitiveDeckRoot_sq
+    rw [h]
+    ring
 
 #print axioms primitiveDeckEmbedding_conjugation
 #print axioms primitiveDeck_norm

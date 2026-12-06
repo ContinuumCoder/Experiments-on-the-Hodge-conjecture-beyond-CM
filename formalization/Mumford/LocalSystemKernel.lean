@@ -1,6 +1,7 @@
 import Mumford.SimplyConnectedLocalSheaf
 import Mumford.DeligneIntersectionComplex
 import Mathlib.Topology.Connected.LocallyConnected
+import Mathlib.Topology.Connected.LocallyPathConnected
 import Mathlib.Topology.Sheaves.Skyscraper
 
 /-! # Kernels of rational local systems -/
@@ -123,6 +124,24 @@ theorem commonGermBasis {X : TopCat.{0}} [LocallyConnectedSpace X] {F G : Ration
   have f := germ_bijective_on_preconnected_subopen F hF hWU y hy (hU y (hWU hy)).surjective
   have g := germ_bijective_on_preconnected_subopen G hG hWL y hy (hL y (hWL hy)).surjective
   exact ⟨f, g⟩
+
+/-- Two local systems on a locally path-connected base admit a common
+trivializing neighbourhood that is path connected. -/
+theorem commonPathConnectedGermBasis {X : TopCat.{0}} [LocallyPathConnectedSpace X]
+    {F G : RationalSheaves X} (hF : HasLocalGermBasis F) (hG : HasLocalGermBasis G)
+    (x : X) (V : Opens X) (hx : x ∈ V) :
+    ∃ W : Opens X, x ∈ W ∧ W ≤ V ∧ IsPathConnected (W : Set X) ∧ ∀ y (hy : y ∈ W),
+      Function.Bijective ((presh F).germ W y hy).hom ∧
+        Function.Bijective ((presh G).germ W y hy).hom := by
+  obtain ⟨U, hxU, hUV, hU⟩ := commonGermBasis hF hG x V hx
+  let W : Opens X := ⟨pathComponentIn (U : Set X) x, U.isOpen.pathComponentIn x⟩
+  have hW : IsPathConnected (W : Set X) := isPathConnected_pathComponentIn hxU
+  have hWU : W ≤ U := pathComponentIn_subset
+  let : PreconnectedSpace W := (isPreconnected_iff_preconnectedSpace).1 hW.isConnected.isPreconnected
+  refine ⟨W, mem_pathComponentIn_self hxU, hWU.trans hUV, hW, fun y hy => ?_⟩
+  obtain ⟨hf, hg⟩ := hU y (hWU hy)
+  exact ⟨germ_bijective_on_preconnected_subopen F hF hWU y hy hf.surjective,
+    germ_bijective_on_preconnected_subopen G hG hWU y hy hg.surjective⟩
 
 /-- On a locally connected space, the actual sheaf kernel of a morphism
 of rational local systems again has locally constant germs. -/

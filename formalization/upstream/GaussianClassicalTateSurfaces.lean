@@ -9,6 +9,7 @@ namespace MumfordUpstream.GaussianWeierstrassGraphComparison
 
 open CategoryTheory AlgebraicGeometry
 open Mumford.Cubic Mumford.Betti Mumford.CubicPlaneConfiguration
+open Mumford.Coniveau (ProjectiveBoundaryLocalizationDegreeFive)
 open MumfordUpstream.CubicAmbientTopology MumfordUpstream.CubicAnalyticJets
 open MumfordUpstream.CubicRelativePurity
 open MumfordUpstream.GaussianWeierstrassScheme MumfordUpstream.GaussianCompactCubicChart
@@ -27,25 +28,24 @@ theorem exists_principalGaussianSurfaceBasis_of_classical_Hodge_comparisons
     (I : LocalHodgeIdealReadout) (hI : NewtonHodgeIdealFormula I)
     (hCov : HodgeIdealCoordinateInvariance I)
     (H : AbsoluteIntersectionHodgeReadout) (L : HodgeFiltrationReadout) (hL : LocalizationStrict L)
-    (hCdm : ShiftedDualHodgeSupport H L) (hDR : SaitoPointIdealFilteredDeRham I L)
-    (whitney : EyralOkaIsolatedNewtonWhitneyB) (thom : ThomFirstIsotopyForMarkedHypersurfaces)
+    (hCdm : WitnessFilteredSupportComparison H L) (hDR : SaitoPointIdealFilteredDeRham I L)
+    (whitney : EyralOkaIsolatedNewtonWhitneyB)
     (variation : SaitoAnalyticProjectiveIHDirectImage H)
     (smooth : GenericSmoothnessOverComplexProjectiveLine) (density : GeneralFibreOpenDensity)
     (reduced : SmoothComplexSchemeIsReduced) (dim : DimensionOfDominantSmoothProjectiveCurveFibre)
-    (constancy : SmoothProperGeometricConnectedness)
-    (fano : SmoothQuarticDoubleSolidModel) (ghs : RationalConnectivityFromAffineGeneralFibres)
     (isotopy : ProjectiveSNCIsotopy) (conteMurre : ConteMurreForRationallyConnectedFourfolds)
-    (MHS : DeligneSmoothWeightFour) (saito : SaitoProjectiveIntersectionRestriction H MHS)
-    (resolve : ProjectiveCommonMarkedResolution) (decomp : IsolatedFourfoldDecompositionImage) :
+    (saito : SaitoRegularCubicHodgeRestriction H)
+    (loc : ProjectiveBoundaryLocalizationDegreeFive)
+    (polarize : RationallyConnectedFourfoldMiddlePolarization) :
     ∃ r : PeriodBranchRestriction, ∀ (t : CubicBranchParameter), r.certifies t → Function.Injective t.points →
       ∀ (Y : GaussianQuotientFamily t.points), Y.W.complexDimension = 5 →
         CompactSNCBoundary Y.W Y.openChart → GaussianPrincipalSurfaceBasis Y := by
   obtain ⟨r,hr⟩ := exists_gaussianCofiniteCubicFibres_of_point_ideal_filtration I hI hCov H L hL hCdm hDR
-    whitney thom variation
+    whitney variation
   refine ⟨r,fun t ht hp Y hW D => ?_⟩
   obtain ⟨bad,hBad,hFibre⟩ := hr t ht
-  apply exists_gaussianPrincipalTateHilbertBasis Y D hW hp smooth density reduced dim constancy
-    fano ghs isotopy conteMurre H MHS saito resolve decomp bad hBad
+  apply exists_gaussianPrincipalTateHilbertBasis Y D hW hp smooth density reduced dim
+    isotopy conteMurre H saito loc polarize bad hBad
   intro c hc
   obtain ⟨hC,_,_,hJ,hInt,hType⟩ := hFibre c hc
   exact ⟨hC,hJ,hInt,hType⟩

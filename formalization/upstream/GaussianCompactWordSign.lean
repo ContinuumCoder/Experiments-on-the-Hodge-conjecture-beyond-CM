@@ -62,9 +62,9 @@ private theorem orderedAffineCharacter_elliptic_sign (p : IncidenceIndex → ℂ
     (hChart : (ellipticChartInclusion false).left ≫ t.hom =
       AlgebraicGeometry.Spec.map (CommRingCat.ofHom ellipticAffineRotation.toRingHom) ≫
         (ellipticChartInclusion false).left) :
-    let d : End (compactOver .E₀) := Over.homMk t.hom ht
+    let d : End (compactOver .E₀) := End.of (Over.homMk t.hom ht)
     (affineSchemePointEquiv _ (χ.comp (ellipticAffineInclusion p)) ≫
-      auxiliaryUnmarkedChartOver .E₀) ≫ d^2 =
+      auxiliaryUnmarkedChartOver .E₀) ≫ (d^2).asHom =
     affineSchemePointEquiv _ (χ'.comp (ellipticAffineInclusion p)) ≫ auxiliaryUnmarkedChartOver .E₀ := by
   intro d
   obtain ⟨a,ha,ha'⟩ := orderedAffineCharacter_compactOrdinaryEllipticPoint p χ
@@ -95,7 +95,7 @@ private theorem orderedAffineCharacter_quartic_sign (p : IncidenceIndex → ℂ)
 
 def gaussianCompactWordSign (p : IncidenceIndex → ℂ) (hp : Function.Injective p)
     (d : ∀ i, End (gaussianEllipticFactor i).toOver) :
-    End (gaussianCompactBettiProduct p hp).toOver :=
+    (gaussianCompactBettiProduct p hp).toOver ⟶ (gaussianCompactBettiProduct p hp).toOver :=
   curveProductMap (C p hp) (C p hp) (gaussianSignMaps p hp d)
 
 theorem gaussianCompactWordSign_compatible (p : IncidenceIndex → ℂ) (hp : Function.Injective p)

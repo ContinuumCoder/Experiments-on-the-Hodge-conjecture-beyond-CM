@@ -2,6 +2,8 @@ import MumfordUpstream.BettiPushforward
 import MumfordUpstream.GeometricConiveau
 import OAI.AlgebraicTopology.Duality.Poincare.CanonicalCapNaturality
 import OAI.AlgebraicGeometry.Cycles.Functoriality.SupportFields
+import OAI.AlgebraicGeometry.Cycles.Functoriality.Support
+import OAI.AlgebraicGeometry.Foundations.Scheme.SupportDimensionDrop
 
 /-! # Coniveau of a map with image in a closed support
 
@@ -209,6 +211,43 @@ private theorem mapsTo_image_component {X Y : Variety} (f : X.toOver ⟶ Y.toOve
   let F := ComplexPoints.Analytic.SchemePointHomeomorphs.schemeComplexPointsFunctor
   exact functor_mapsTo_range_of_square F f (imageFactorization f hf D) D.toAmbient
     (imageComponent f D).toAmbient (imageFactorization_comm f hf D)
+
+/-- If every component of a cycle misses the target generic point under
+a proper map, its image lies in one algebraic support of positive codimension. -/
+theorem exists_support_of_nondominant_cycle {X Y : Variety} (f : X.toOver ⟶ Y.toOver)
+    (hf : AlgebraicGeometry.IsProper f.left) {p : ℕ} (z : RationalDimensionCycle X p)
+    (h : ∀ D ∈ z.support, f.left D.genericPoint ≠ genericPoint Y.carrier) :
+    ∃ Z : Support Y 1, ∀ D ∈ z.support, Set.MapsTo (Mumford.Betti.pointsMap f)
+      (Set.range D.analyticInclusion) Z.points := by
+  let _ : AlgebraicGeometry.IsProper Y.structureMap := Y.presentation.isProper
+  let d := fun D : z.support => UnitCap.imageSupport f D.val
+  let full := Cycles.Functoriality.Support.Construction.fullIrreducibleSupport Y
+  have hlt (D : z.support) : d D < full := by
+    apply lt_of_le_of_ne
+    · exact Set.subset_univ _
+    · intro e
+      apply h D.val D.property
+      have hg : IsGenericPoint (f.left D.val.genericPoint) Set.univ := by
+        change closure ({f.left D.val.genericPoint} : Set Y.carrier) = Set.univ
+        rw [← UnitCap.imageSupport_coe f D.val]
+        exact congrArg (fun W : IrreducibleCloseds Y.carrier => (W : Set Y.carrier)) e
+      exact hg.eq (genericPoint_spec Y.carrier)
+  let Z : Support Y 1 :=
+    { index := z.support
+      codimension := fun D => dimensionCodimension Y (d D)
+      codimension_ge := fun D => by
+        have hdim := Foundations.Scheme.SupportDimensionDrop.supportTranscendenceDimension_lt_of_lt
+          (d D) full Y.structureMap (hlt D)
+        have hFull := supportDimension_add_dimensionCodimension Y full
+        have hD := supportDimension_add_dimensionCodimension Y (d D)
+        have hZero : dimensionCodimension Y full = 0 :=
+          Cycles.Functoriality.Support.Construction.fullIrreducibleSupport_codimension Y
+        omega
+      component := fun D => imageComponent f D.val }
+  refine ⟨Z, fun D hD w hw => ?_⟩
+  exact Set.mem_iUnion.mpr ⟨⟨D,hD⟩, mapsTo_image_component f hf D hw⟩
+
+#print axioms exists_support_of_nondominant_cycle
 
 /-- Under a proper map the dimensions of the irreducible supports cannot
 increase. This bounds the minimum codimension of their closed images. -/

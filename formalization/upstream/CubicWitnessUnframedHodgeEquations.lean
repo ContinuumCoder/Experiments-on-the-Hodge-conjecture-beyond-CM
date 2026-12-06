@@ -85,34 +85,47 @@ private theorem originIdeal_map (e : OriginGerm 5 ≃+* OriginGerm 5) :
   rw [originIdeal_eq_maximalIdeal]
   exact IsLocalRing.map_maximalIdeal_of_surjective e.toRingHom e.surjective
 
-/-- The same two Hodge ideals are obtained on the original local
-equations without changing the pole numerator convention. -/
-theorem witness_original_hodge_ideals (I : LocalHodgeIdealReadout)
-    (hNewton : NewtonHodgeIdealFormula I) (hCov : HodgeIdealCoordinateInvariance I) (j : Fin 2) :
-    I (witnessNewtonEquation j) 0 = ⊤ ∧ I (witnessNewtonEquation j) 1 = originIdeal 5 := by
-  obtain ⟨h₀, h₁, hA, hdet, hD⟩ := witness_corrected_hodge_ideals_of_Newton_formula I hNewton
-  obtain ⟨d, hd, hIdeal⟩ := hD j
-  let a := unframedMovingChartGerm (witnessRows ℂ) 8 j
-  let e := movingFrameGermPullback (witnessRows ℂ) 8 h₀ h₁ hA hdet j
+/-- The actual unframed equations at the moving sections have the
+same two Hodge ideals throughout the certified open. -/
+theorem moving_original_hodge_ideals (I : LocalHodgeIdealReadout)
+    (hNewton : NewtonHodgeIdealFormula I) (hCov : HodgeIdealCoordinateInvariance I)
+    (P : PlaneRows ℂ) (s : ℂ) (h₀ : P.entries 0 2 ≠ 0) (h₁ : P.entries 1 2 ≠ 0)
+    (hA : (coefficients P s).a5Base ≠ 0)
+    (hdet : sectionChartEvaluation P s h₀ h₁ hA sectionFrameDeterminant ≠ 0)
+    (hOpen : NewtonFaceFamily.fieldPoint (framedConfigurationPoint P s h₀ h₁ hA hdet) ∈
+      configurationNewtonFaces.principalOpen) (j : Fin 2) :
+    I (unframedMovingChartGerm P s j) 0 = ⊤ ∧
+      I (unframedMovingChartGerm P s j) 1 = originIdeal 5 := by
+  obtain ⟨d, hd, hIdeal⟩ :=
+    corrected_hodge_ideals_on_Newton_open I hNewton P s h₀ h₁ hA hdet hOpen j
+  let a := unframedMovingChartGerm P s j
+  let e := movingFrameGermPullback P s h₀ h₁ hA hdet j
   let f := correctionGermRingEquiv d hd
-  have he : e a = framedChartGerm (witnessRows ℂ) 8 h₀ h₁ hA hdet j :=
-    unframedMovingChartGerm_pullback (witnessRows ℂ) 8 h₀ h₁ hA hdet j
+  have he : e a = framedChartGerm P s h₀ h₁ hA hdet j :=
+    unframedMovingChartGerm_pullback P s h₀ h₁ hA hdet j
   have hCov' (k : ℕ) : I (f (e a)) k = Ideal.map f.toRingHom (Ideal.map e.toRingHom (I a k)) :=
     (hCov.2 d hd (e a) k).trans (congrArg (Ideal.map f.toRingHom)
-      (hCov.1 (witnessRows ℂ) 8 h₀ h₁ hA hdet j a k))
+      (hCov.1 P s h₀ h₁ hA hdet j a k))
   have hReflect (k : ℕ) (J : Ideal (OriginGerm 5)) (hf : I (f (e a)) k = J) :
       I a k = Ideal.map e.symm.toRingHom (Ideal.map f.symm.toRingHom J) := by
     have h := congrArg (fun P => Ideal.map e.symm.toRingHom (Ideal.map f.symm.toRingHom P))
       ((hCov' k).symm.trans hf)
     simpa only [ideal_map_symm] using h
-  rw [← witness_unframedGerm_eq]
   constructor
   · have h := hReflect 0 ⊤ (he.symm ▸ hIdeal.1)
     simpa only [Ideal.map_top] using h
   · have h := hReflect 1 (originIdeal 5) (he.symm ▸ hIdeal.2)
     simpa only [originIdeal_map] using h
 
+theorem witness_original_hodge_ideals (I : LocalHodgeIdealReadout)
+    (hNewton : NewtonHodgeIdealFormula I) (hCov : HodgeIdealCoordinateInvariance I) (j : Fin 2) :
+    I (witnessNewtonEquation j) 0 = ⊤ ∧ I (witnessNewtonEquation j) 1 = originIdeal 5 := by
+  obtain ⟨h₀,h₁,hA,hdet,hOpen⟩ := witness_complex_mem_configurationNewtonOpen
+  rw [← witness_unframedGerm_eq]
+  exact moving_original_hodge_ideals I hNewton hCov (witnessRows ℂ) 8 h₀ h₁ hA hdet hOpen j
+
 #print axioms witness_unframedGerm_eq
+#print axioms moving_original_hodge_ideals
 #print axioms witness_original_hodge_ideals
 
 end

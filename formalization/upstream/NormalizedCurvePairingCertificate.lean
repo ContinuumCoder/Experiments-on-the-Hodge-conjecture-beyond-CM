@@ -1,6 +1,6 @@
 import MumfordUpstream.CurveProductMiddlePairing
 import MumfordUpstream.NativeMarkedCubeSpan
-import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
+import MumfordUpstream.ComplexSpanningInvariance
 
 /-! # A finite pairing criterion for the pulled-back normalized exterior cube -/
 
@@ -129,7 +129,8 @@ theorem rational_middle_nondegenerate_of_dual_word_pairs
       rw [← hspan] at hy
       obtain ⟨t,rfl⟩ := hy
       exact hz t)
-  exact hr ((Module.FaithfullyFlat.one_tmul_eq_zero_iff ℚ W (r x)).mp hwz |>.trans (map_zero r).symm)
+  have hx := (MumfordUpstream.ComplexSpanningInvariance.one_tmul_eq_zero_iff (r x)).mp hwz
+  exact hr (hx.trans (map_zero r).symm)
 
 #print axioms rational_middle_nondegenerate_of_dual_word_pairs
 #print axioms pairing_of_signed_exterior_averages

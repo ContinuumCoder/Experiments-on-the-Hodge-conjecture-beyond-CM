@@ -2,6 +2,8 @@ import MumfordUpstream.GaussianMarkedCubicRegular
 import MumfordUpstream.GaussianCompactFibrePointSign
 import MumfordUpstream.CubicAlgebraicInteriorCohomology
 import MumfordUpstream.ProjectiveCommonMarkedResolution
+import MumfordUpstream.ProjectiveCommonResolutionFromGraph
+import MumfordUpstream.CubicAlgebraicProjectivePresentation
 import MumfordUpstream.GaussianWeierstrassResolvedTransfer
 import Mumford.GaussianCubicBranchPivots
 
@@ -72,7 +74,7 @@ open, compare the two proper modifications, and rewrite the result in
 terms of the very same middle intersection group used for the odd Hodge
 filtration calculation. -/
 theorem gaussianFixedRestriction_range_le_cubicIH
-    (resolve : ProjectiveCommonMarkedResolution) (decomp : IsolatedFourfoldDecompositionImage)
+    (decomp : IsolatedFourfoldDecompositionImage)
     (hZ : IsIntegral (Z p r).left)
     (hT : IsIntegral (T p r).left) (hAff : IsAffine (T p r).left)
     (W : Variety) (hW : W.complexDimension = 4) (v : T p r ⟶ W.toOver) [IsOpenImmersion v.left] :
@@ -91,8 +93,9 @@ theorem gaussianFixedRestriction_range_le_cubicIH
     rw [← k.w]
     infer_instance
   have hProperZ : IsProper (Z p r).hom := cubicFamilyAlgebraicOver_proper (q p r)
-  obtain ⟨D,j,f,g,hj,hf,hg,hCF,hCG⟩ := resolve (k ≫ i) v hT hAff hSm hZ hProperZ
-    (inferInstanceAs (IsIntegral W.carrier)) W.presentation.isProper inferInstance inferInstance
+  obtain ⟨PZ⟩ := cubicFamilyAlgebraicOver_projectivePresentation (A p r)
+  obtain ⟨D,j,f,g,hj,hf,hg,hCF,hCG⟩ := projectiveCommonResolutionFromGraph
+    (k ≫ i) v hT hAff hSm PZ W.presentation.projective inferInstance inferInstance
   let : IsOpenImmersion j.left := hj
   let : IsIntegral D.toOver.left := inferInstanceAs (IsIntegral D.carrier)
   obtain ⟨hη,hDeg⟩ := genericPoint_residueDegree_one_of_markedPullback j v g hCG

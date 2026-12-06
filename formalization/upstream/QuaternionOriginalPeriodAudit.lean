@@ -1,0 +1,15 @@
+import Mumford.QuaternionOrientationLine
+import MumfordUpstream.QuaternionGeometricGalois
+import MumfordUpstream.QuaternionWeightOneCorrespondences
+
+/-! Kernel audit of the comparison on actual auxiliary abelian cohomology
+and the algebraic transport after a normalized cube realization. -/
+
+#print axioms Mumford.QuaternionHodgeStructure.normalizedExteriorCircle_on_marked_projectors
+#print axioms Mumford.QuaternionHodgeStructure.linearIndependent_actual_selected_wedges
+#print axioms Mumford.QuaternionHodgeStructure.actual_selected_basis_support
+#print axioms Mumford.QuaternionHodgeStructure.scalarConjugate_sixfold_embedding_projector
+#print axioms Mumford.QuaternionSector.orientationMatrix_det_ne_zero
+#print axioms Mumford.QuaternionSector.orientation_rescale_galois
+#print axioms Mumford.hodgeTypes_of_weightOne_intertwining
+#print axioms Mumford.algebraic_weight_one_equivalence

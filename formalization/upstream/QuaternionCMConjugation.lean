@@ -2,7 +2,7 @@ import MumfordUpstream.QuaternionWeightOneGalois
 import MumfordUpstream.QuaternionFiniteWordBasis
 import MumfordUpstream.FiniteGaloisWordBasis
 import MumfordUpstream.FiniteGaugeTransport
-import OAI.AlgebraicGeometry.ComplexMultiplication.CM.TraceForm
+import MumfordUpstream.MumfordClassicalCorestrictionNorm
 
 /-! # Intrinsic conjugation in the normalized quaternion period -/
 
@@ -23,18 +23,6 @@ variable {F K E : Type*} [Field F] [NumberField F] [Algebra ℚ F] [NumberField.
   [IsScalarTower ℚ K E] [IsScalarTower ℚ K ℂ]
 
 private abbrev t : ℂ ≃ₐ[ℚ] ℂ := Complex.conjAe.restrictScalars ℚ
-
-omit [NumberField F] [NumberField.IsTotallyReal F] [Algebra F E] [IsScalarTower ℚ F E] in
-theorem cmConjugation_scalar_into_compositum (φ : E →ₐ[K] ℂ) (x : K) :
-    TraceForm.cmFieldConjugation E (algebraMap K E x) =
-      algebraMap K E (TraceForm.cmFieldConjugation K x) := by
-  apply φ.injective
-  calc
-    _ = star (φ (algebraMap K E x)) := TraceForm.cmFieldConjugation_embedding E (φ.restrictScalars ℚ) _
-    _ = algebraMap K ℂ (TraceForm.cmFieldConjugation K x) := by
-      rw [φ.commutes]
-      exact (TraceForm.cmFieldConjugation_embedding K (IsScalarTower.toAlgHom ℚ K ℂ) x).symm
-    _ = _ := (φ.commutes _).symm
 
 private theorem conjugation_fixes_totally_real (φ : F →ₐ[ℚ] ℂ) (x : F) : t (φ x) = φ x := by
   have h := NumberField.IsTotallyReal.complexEmbedding_isReal φ.toRingHom

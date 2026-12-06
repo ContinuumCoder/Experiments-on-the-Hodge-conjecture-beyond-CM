@@ -52,8 +52,8 @@ theorem orderedMixedTensor_decomposable (X Y : Variety) (n : ℕ)
 /-- The ordered Betti tensor fold as a multilinear map in the input
 divisor tensors. -/
 def orderedMixedTensorMultilinear (X Y : Variety) : (n : ℕ) →
-    MultilinearMap K (fun _ : Fin n => K ⊗[ℚ] MiddleTensor X Y 1) (K ⊗[ℚ] MiddleTensor X Y n)
-  | 0 => MultilinearMap.constOfIsEmpty K (fun _ : Fin 0 => K ⊗[ℚ] MiddleTensor X Y 1)
+    MultilinearMap (by first | exact RingHom.id K | exact K) (fun _ : Fin n => K ⊗[ℚ] MiddleTensor X Y 1) (K ⊗[ℚ] MiddleTensor X Y n)
+  | 0 => MultilinearMap.constOfIsEmpty (by first | exact RingHom.id K | exact K) (fun _ : Fin 0 => K ⊗[ℚ] MiddleTensor X Y 1)
       (orderedMixedTensor K X Y 0 (fun i => i.elim0))
   | n + 1 => ((coefficientSignedMiddleCup K X Y n 1).compMultilinearMap
       (orderedMixedTensorMultilinear X Y n)).uncurryRight

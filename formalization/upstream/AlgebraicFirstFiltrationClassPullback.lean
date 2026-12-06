@@ -27,15 +27,10 @@ private theorem derivedSinglePullback_eq :
       ((Algebraic.Sheaves.inverseImage f).mapDerivedCategoryFactors.hom.app ((S Y).obj (A Y))) =
     DerivedCategory.Q.map (firstTruncationSinglePullback f) := by
   let G := Algebraic.Sheaves.inverseImage f
-  let c := (Algebraic.Sheaves.inverseImageConstantIso f).inv
-  let a := (G.mapDerivedCategorySingleFunctor 0).inv.app (A Y)
-  let F := G.mapDerivedCategoryFactors.hom.app ((S Y).obj (A Y))
-  let e := (G.mapCochainComplexSingleFunctor 0).inv.app (A Y)
-  have ha : a ≫ F = DerivedCategory.Q.map e :=
-    G.mapDerivedCategorySingleFunctor_inv_app_mapDerivedCategoryFactors_hom_app (A Y)
-  change ((DerivedCategory.singleFunctor (C X) 0).map c ≫ a) ≫ F =
-    DerivedCategory.Q.map ((S X).map c ≫ e)
-  rw [Category.assoc, ha, Functor.map_comp]
+  have ha := G.mapDerivedCategorySingleFunctor_inv_app_mapDerivedCategoryFactors_hom_app (A Y)
+  unfold OpenForms.derivedInverseImageConstantIso firstTruncationSinglePullback
+  simp only [Iso.trans_inv, Functor.mapIso_inv, Category.assoc, Functor.map_comp]
+  rw [← ha]
   rfl
 
 private theorem derivedRepresentative_pullback

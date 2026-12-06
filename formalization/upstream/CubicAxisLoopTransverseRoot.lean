@@ -59,7 +59,9 @@ private theorem exists_axisTransverseRoot_positive (z : ℝ → ℂ) (ψ : ℂ[X
     have hpV : p ∈ V := hBall hp'
     have hPair : (⟨t,ht⟩,p) ∈ A ×ˢ V :=
       ⟨subset_of_mem_nhdsSet hA (mem_univ (⟨t,ht⟩ : S)), hpV⟩
-    exact hProd hPair
+    have hm : ((⟨t, ht⟩ : S), p) ∈ U := hProd hPair
+    change 0 < (1 + (p.2 - ψ.eval p.1)/(z t)^2).re at hm
+    exact hm
   refine ⟨R,hR,hPos,?_,fun t ht => ?_⟩
   · funext p
     simp [axisTransverseRoot,hEnds]
@@ -155,8 +157,12 @@ theorem exists_axisTransverseRoot_smooth (z : ℝ → ℂ) (ψ : ℂ[X])
       hZ.contDiffAt.comp (t,p) contDiff_fst.contDiffAt
     have hψ' : ContDiffAt ℝ ∞ (fun w : ℂ => ψ.eval w) p.1 :=
       ((AnalyticOnNhd.eval_polynomial (𝕜 := ℂ) ψ) p.1 (mem_univ _)).contDiffAt.restrict_scalars ℝ
+    have harg : ContDiff ℝ ∞ (fun x : ℝ × (ℂ × ℂ) => x.2.1) :=
+      ((ContinuousLinearMap.fst ℝ ℂ ℂ).comp
+        (ContinuousLinearMap.snd ℝ ℝ (ℂ × ℂ))).contDiff
     have hP : ContDiffAt ℝ ∞ (fun x : ℝ × (ℂ × ℂ) => ψ.eval x.2.1) (t,p) :=
-      hψ'.comp (t,p) (contDiff_fst.comp contDiff_snd).contDiffAt
+      ContDiffAt.comp (f := fun x : ℝ × (ℂ × ℂ) => x.2.1)
+        (g := fun w : ℂ => ψ.eval w) (t,p) hψ' harg.contDiffAt
     have hV : ContDiff ℝ ∞ (fun x : ℝ × (ℂ × ℂ) => x.2.2) :=
       contDiff_snd.comp contDiff_snd
     have hB : ContDiffAt ℝ ∞ B (t,p) := by

@@ -23,7 +23,7 @@ theorem exists_rational_map_on_native_product_words
     (K : Type*) [Field K] [Algebra ℚ K]
     {V : Type*} [AddCommGroup V] [Module ℚ V]
     (n : ℕ) (A : Fin (n + 1) → AbelianVariety)
-    (N : MultilinearMap K (fun j => K ⊗[ℚ] (A j).variety.rationalCohomology 1) (K ⊗[ℚ] V))
+    (N : MultilinearMap (by first | exact RingHom.id K | exact K) (fun j => K ⊗[ℚ] (A j).variety.rationalCohomology 1) (K ⊗[ℚ] V))
     (a : (∀ j, (A j).variety.rationalCohomology 1) → V)
     (ha : ∀ w, N (fun j => (1 : K) ⊗ₜ[ℚ] w j) = (1 : K) ⊗ₜ[ℚ] a w) :
     ∃ f : (finiteProduct n A).variety.rationalCohomology (n + 1) →ₗ[ℚ] V,
@@ -68,7 +68,7 @@ theorem exists_rational_map_on_native_product_words
     rw [hf, ha]
   intro v
   rw [← hΩ v]
-  exact congrArg (fun (g : MultilinearMap K _ _) => g v) he
+  exact DFunLike.congr_fun he v
 
 #print axioms exists_rational_map_on_native_product_words
 

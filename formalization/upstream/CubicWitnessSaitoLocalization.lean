@@ -52,6 +52,28 @@ theorem cubicWitnessSaito_oddF3_zero_of_localization
   exact oddFiltration_eq_bot_of_pullback e (cubicFamilyHodgeOfSaito H cubicWitnessPlaneParameter)
     compactWitnessSignIH4.toLinearMap (cubicFamilyIH4Sign cubicWitnessPlaneParameter).toLinearMap h 3 hw
 
+/-- The canonical Betti arrow only needs to preserve the indicated
+filtration on the odd part of the actual compact witness. -/
+theorem cubicWitnessSaito_oddF3_zero_of_intrinsic_localization
+    (H : AbsoluteIntersectionHodgeReadout) (L : HodgeFiltrationReadout)
+    (hL : LocalizationStrict L) (A : WitnessHodgeIdealTerms)
+    (hDR : L.onComplement compactWitnessAlgebraicPair 5 4 ≤ A.filteredBettiMap.hom.range)
+    (hTate : (compactWitnessHodgeFiltration (compactWitnessHodgeOfSaito H) 3 ⊓ compactWitnessOddIH4).map
+      compactIntrinsicComplexIH4ToRelative ≤ L.onSupport compactWitnessAlgebraicPair 6 4) :
+    pureFiltration (cubicFamilyHodgeOfSaito H cubicWitnessPlaneParameter) 3 ⊓
+      cubicFamilyOddIH4 cubicWitnessPlaneParameter = ⊥ := by
+  have hw := witnessOddF3_zero_of_localHodgeIdeals A (compactWitnessHodgeFiltration (compactWitnessHodgeOfSaito H))
+    (L.onComplement compactWitnessAlgebraicPair 5 4) (L.onSupport compactWitnessAlgebraicPair 6 4)
+    hDR hTate (compactWitnessLocalizationStrict L hL)
+  let e := cubicWitnessFamilyIHEquiv 4
+  have h : e.toLinearMap.comp compactWitnessSignIH4.toLinearMap =
+      (cubicFamilyIH4Sign cubicWitnessPlaneParameter).toLinearMap.comp e.toLinearMap :=
+    LinearMap.ext cubicWitnessFamilyIHEquiv_sign
+  exact oddFiltration_eq_bot_of_pullback e (cubicFamilyHodgeOfSaito H cubicWitnessPlaneParameter)
+    compactWitnessSignIH4.toLinearMap (cubicFamilyIH4Sign cubicWitnessPlaneParameter).toLinearMap h 3 hw
+
+#print axioms cubicWitnessSaito_oddF3_zero_of_intrinsic_localization
+
 #print axioms cubicWitnessSaito_oddF3_zero_of_localization
 
 end

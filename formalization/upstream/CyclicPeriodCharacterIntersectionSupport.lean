@@ -40,8 +40,9 @@ private theorem compactPeriodDeckPointMap_mem_openAbove (U : Opens Base)
 private abbrev H₁ (Y : TopCat) := (Evaluation.singularScalarChains (R := ℚ) Y).homology 1
 
 private abbrev H₁Functor : TopCat.{0} ⥤ ModuleCat ℚ :=
-  TopCat.toSSet ⋙ (SSet.chainComplexFunctor (ModuleCat ℚ)).obj (ModuleCat.of ℚ ℚ) ⋙
-    HomologicalComplex.homologyFunctor (ModuleCat ℚ) (ComplexShape.down ℕ) 1
+  let F : SSet.{0} ⥤ ChainComplex (ModuleCat.{0} ℚ) ℕ :=
+    (SSet.chainComplexFunctor (ModuleCat.{0} ℚ)).obj (ModuleCat.of ℚ ℚ)
+  TopCat.toSSet ⋙ F ⋙ HomologicalComplex.homologyFunctor (ModuleCat ℚ) (ComplexShape.down ℕ) 1
 
 def compactPeriodOpenHomologyInclusion (K : Subfield ℂ) (U : Opens Base) :
     (K ⊗[ℚ] H₁ (TopCat.of (compactPeriodOpenAbove b p hp U))) →ₗ[K] compactPeriodScalarH1 K b p hp :=

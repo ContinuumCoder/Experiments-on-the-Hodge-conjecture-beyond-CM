@@ -1,0 +1,5 @@
+import ComparatorChallenges.HodgeConjectureCMAbelianVarieties.Solution
+
+#print axioms HodgeCM.hodge_conjecture_for_cm_abelian_varieties
+#print axioms OAI.AlgebraicGeometry.HodgeConjecture.CMReduction.Core.cm_hodge
+#print axioms OAI.AlgebraicGeometry.ComplexMultiplication.Reference.GeometricAlgebraicity.originalHodgeClass_nativeGeometricAlgebraic

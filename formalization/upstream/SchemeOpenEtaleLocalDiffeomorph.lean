@@ -1,4 +1,4 @@
-import MumfordUpstream.CurveCompactRelativeSurfaceEtale
+import OAI.AlgebraicGeometry.Cycles.Functoriality.IntrinsicEtale
 import MumfordUpstream.RelativeSupportPullback
 import MumfordUpstream.BettiPushforwardOpen
 import OAI.AlgebraicGeometry.Cycles.Functoriality.ImageOpen

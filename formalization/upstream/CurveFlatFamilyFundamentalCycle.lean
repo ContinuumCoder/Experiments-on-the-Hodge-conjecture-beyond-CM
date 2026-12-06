@@ -12,6 +12,7 @@ open OAI.AlgebraicGeometry OAI.AlgebraicGeometry.Foundations.Scheme
 open OAI.AlgebraicGeometry.Divisors.LineBundles
 open OAI.AlgebraicGeometry.Divisors.LineBundles.Graded.GlobalSpecialization.BundleCycles
 open OAI.AlgebraicGeometry.Divisors.LineBundles.FiberFundamentalCycle.BundleCycles
+open scoped Classical
 
 noncomputable section
 
@@ -29,7 +30,7 @@ abbrev componentMultiplicity (C : irreducibleComponents I.subscheme) : ℚ :=
   (Module.length (I.subscheme.presheaf.stalk (componentGenericPoint I.subscheme C))
     (I.subscheme.presheaf.stalk (componentGenericPoint I.subscheme C))).toNat
 
-private def componentCycle (d : ℕ) (C : irreducibleComponents I.subscheme) :
+def componentCycle (d : ℕ) (C : irreducibleComponents I.subscheme) :
     SchemeDimensionCyclePoint X.hom d →₀ ℚ := by
   classical
   exact if h : SupportDimension.supportTranscendenceDimension
@@ -43,6 +44,52 @@ def subschemeCycle (d : ℕ) : SchemeDimensionCyclePoint X.hom d →₀ ℚ := b
   classical
   let := (NoetherianSpace.finite_irreducibleComponents (α := I.subscheme)).fintype
   exact ∑ C : irreducibleComponents I.subscheme, componentCycle X I d C
+
+/-- The coefficient at a point of the specified grade is its generic
+length if it is a component point of the closed subscheme. -/
+theorem subschemeCycle_apply (d : ℕ) (x : SchemeDimensionCyclePoint X.hom d) :
+    letI := (NoetherianSpace.finite_irreducibleComponents (α := I.subscheme)).fintype
+    subschemeCycle X I d x =
+      ∑ C : irreducibleComponents I.subscheme,
+        if componentPoint X I C = x.val then componentMultiplicity X I C else 0 := by
+  classical
+  unfold subschemeCycle
+  rw [Finsupp.finsetSum_apply]
+  apply Finset.sum_congr rfl
+  intro C _
+  by_cases h : componentPoint X I C = x.val
+  · have hgrade : SupportDimension.supportTranscendenceDimension
+        (irreducibleSetEquivPoints.symm (componentPoint X I C)) X.hom = d := by
+      rw [h]
+      exact x.property
+    have hp : (⟨componentPoint X I C, hgrade⟩ : SchemeDimensionCyclePoint X.hom d) = x :=
+      Subtype.ext h
+    unfold componentCycle
+    rw [dite_eq_left hgrade, ite_eq_left h, hp, Finsupp.single_eq_same]
+  · unfold componentCycle
+    split_ifs with hg
+    · exact Finsupp.single_eq_of_ne fun he =>
+        h (congrArg (fun z : SchemeDimensionCyclePoint X.hom d => z.val) he.symm)
+    · rfl
+
+/-- Forgetting the dimension label retains precisely the components
+of the specified dimension, with their original multiplicities. -/
+theorem subschemeCycle_forget (d : ℕ) :
+    letI := (NoetherianSpace.finite_irreducibleComponents (α := I.subscheme)).fintype
+    schemeDimensionCycleInclusion X.hom d (subschemeCycle X I d) =
+      ∑ C : irreducibleComponents I.subscheme,
+        if SupportDimension.supportTranscendenceDimension
+            (irreducibleSetEquivPoints.symm (componentPoint X I C)) X.hom = d then
+          Finsupp.single (componentPoint X I C) (componentMultiplicity X I C) else 0 := by
+  classical
+  unfold subschemeCycle
+  rw [map_sum]
+  apply Finset.sum_congr rfl
+  intro C _
+  unfold componentCycle
+  split_ifs with h
+  · exact Finsupp.mapDomain_single
+  · exact map_zero _
 
 /-- The reduced integral support of a basis surface occurs with
 multiplicity one in the native fundamental cycle of its closed family. -/
@@ -72,6 +119,8 @@ theorem subschemeCycle_of_integral [IsIntegral I.subscheme] (d : ℕ)
     (Subtype.ext hPoint)
 
 #print axioms subschemeCycle_of_integral
+#print axioms subschemeCycle_apply
+#print axioms subschemeCycle_forget
 
 end
 end MumfordUpstream.CurveFlatFamilyFundamentalCycle

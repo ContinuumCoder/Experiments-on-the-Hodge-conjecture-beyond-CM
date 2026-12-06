@@ -1,4 +1,5 @@
 import Mumford.DeligneIntersectionNaturality
+import MumfordUpstream.DerivedShiftDescent
 import Mathlib.CategoryTheory.Functor.Derived.Adjunction
 
 /-! # Derived restriction and uniqueness of maps into a truncated direct image -/
@@ -15,7 +16,7 @@ set_option backward.isDefEq.respectTransparency.types false
 variable {C D : Type*} [Category C] [Category D] [Abelian C] [Abelian D]
   (G : C ⥤ D) (F : D ⥤ C) [G.Additive] [F.Additive]
 
-private def cochainUnit (adj : G ⊣ F) : 𝟭 (CochainComplex.Plus C) ⟶
+def cochainUnit (adj : G ⊣ F) : 𝟭 (CochainComplex.Plus C) ⟶
     G.mapCochainComplexPlus ⋙ F.mapCochainComplexPlus where
   app X := ⟨{ f n := adj.unit.app (X.obj.X n)
               comm' := fun i j _ => (adj.unit.naturality (X.obj.d i j)).symm }⟩
@@ -35,7 +36,8 @@ private def cochainCounit (adj : G ⊣ F) : F.mapCochainComplexPlus ⋙ G.mapCoc
     funext n
     exact adj.counit.naturality (f.hom.f n)
 
-private def cochainAdjunction (adj : G ⊣ F) : G.mapCochainComplexPlus ⊣ F.mapCochainComplexPlus :=
+/-- A sheaf adjunction induces the termwise adjunction on bounded-below cochains. -/
+def cochainAdjunction (adj : G ⊣ F) : G.mapCochainComplexPlus ⊣ F.mapCochainComplexPlus :=
   Adjunction.mkOfUnitCounit
     { unit := cochainUnit G F adj
       counit := cochainCounit G F adj
@@ -131,6 +133,119 @@ theorem exactLeftDerivedAdjunction_unit (adj : G ⊣ F) (K : CochainComplex.Plus
   dsimp only
   rw [← ha]
   exact h
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] CategoryTheory.ObjectProperty.hasShift CategoryTheory.ObjectProperty.commShiftι in
+private theorem cochainInclusion_shift_normalized {A : Type*} [Category A] [Abelian A]
+    (K : CochainComplex.Plus A) (r : ℤ) :
+    ((CochainComplex.Plus.ι A).commShiftIso r).hom.app K = 𝟙 _ := by
+  rfl
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] CategoryTheory.ObjectProperty.hasShift CategoryTheory.ObjectProperty.commShiftι in
+private theorem cochainInclusion_shift_map_normalized {A : Type*} [Category A] [Abelian A]
+    {K L : CochainComplex.Plus A} (f : K ⟶ L) (r n : ℤ) :
+    ((CochainComplex.Plus.ι A).map ((shiftFunctor (CochainComplex.Plus A) r).map f)).f n =
+      f.hom.f (n + r) := by
+  rfl
+
+set_option backward.defeqAttrib.useBackward true in
+set_option allowUnsafeReducibility true in
+attribute [local reducible] CategoryTheory.ObjectProperty.hasShift CategoryTheory.ObjectProperty.commShiftι in
+private theorem cochainFunctor_shift_normalized {A B : Type*}
+    [Category A] [Category B] [Abelian A] [Abelian B]
+    (T : A ⥤ B) [T.Additive] (K : CochainComplex.Plus A) (r n : ℤ) :
+    (((CochainComplex.Plus.ι B).map ((T.mapCochainComplexPlus.commShiftIso r).hom.app K)).f n) = 𝟙 _ := by
+  let i := CochainComplex.Plus.ι A
+  let j := CochainComplex.Plus.ι B
+  let a := (T.mapCochainComplexPlus.commShiftIso r).hom.app K
+  let T' := T.mapHomologicalComplex (ComplexShape.up ℤ)
+  have h := NatTrans.shift_app_comm T.mapCochainComplexPlusCompι.hom r K
+  simp only [Functor.commShiftIso_comp_hom_app,Functor.mapCochainComplexPlusCompι_hom_app,
+    cochainInclusion_shift_normalized] at h
+  have h' : j.map a = (T'.commShiftIso r).hom.app (i.obj K) := by
+    change (j.map a ≫ 𝟙 _) ≫ (shiftFunctor (CochainComplex B ℤ) r).map (𝟙 _) =
+      𝟙 _ ≫ T'.map (𝟙 _) ≫ (T'.commShiftIso r).hom.app (i.obj K) at h
+    rw [(shiftFunctor (CochainComplex B ℤ) r).map_id,T'.map_id] at h
+    exact ((Category.comp_id _).trans (Category.comp_id (j.map a))).symm.trans
+      (h.trans ((Category.id_comp _).trans (Category.id_comp _)))
+  exact (congrArg (fun f => f.f n) h').trans (T.mapHomologicalComplex_commShiftIso_hom_app_f _ _ _)
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] CategoryTheory.ObjectProperty.hasShift CategoryTheory.ObjectProperty.commShiftι in
+private theorem cochainUnit_commShift (adj : G ⊣ F) :
+    NatTrans.CommShift (cochainUnit G F adj) ℤ := by
+  constructor
+  intro r
+  apply NatTrans.ext
+  funext K
+  apply (CochainComplex.Plus.ι C).map_injective
+  apply HomologicalComplex.Hom.ext
+  funext n
+  simp only [NatTrans.comp_app,Functor.whiskerLeft_app,Functor.whiskerRight_app,
+    Functor.commShiftIso_comp_hom_app,Functor.map_comp,HomologicalComplex.comp_f,
+    cochainInclusion_shift_map_normalized,cochainFunctor_shift_normalized]
+  have h : (((CochainComplex.Plus.ι C).map
+      (F.mapCochainComplexPlus.map ((G.mapCochainComplexPlus.commShiftIso r).hom.app K))).f n) =
+      𝟙 _ := by
+    change F.map (((CochainComplex.Plus.ι D).map
+      ((G.mapCochainComplexPlus.commShiftIso r).hom.app K)).f n) = _
+    rw [cochainFunctor_shift_normalized,F.map_id]
+    rfl
+  have hI : ((Functor.commShiftIso (𝟭 (CochainComplex.Plus C)) r).hom.app K) = 𝟙 _ := by
+    change 𝟙 _ ≫ 𝟙 _ = _
+    exact Category.id_comp _
+  rw [h,hI,(CochainComplex.Plus.ι C).map_id,HomologicalComplex.id_f]
+  change (𝟙 _ ≫ adj.unit.app (K.obj.X (n + r))) =
+    adj.unit.app (K.obj.X (n + r)) ≫ 𝟙 _ ≫ 𝟙 _
+  simp only [Category.id_comp,Category.comp_id]
+
+set_option maxHeartbeats 2300000 in
+/-- The derived pullback–pushforward unit is compatible with the
+canonical shifts, with the same normalization as the cochain unit. -/
+theorem exactLeftDerivedAdjunction_unit_commShift (adj : G ⊣ F) :
+    NatTrans.CommShift (exactLeftDerivedAdjunction G F adj).unit ℤ := by
+  let Q := DerivedCategory.Plus.Q (C := C)
+  let RG := G.rightDerivedFunctorPlus
+  let RF := F.rightDerivedFunctorPlus
+  let P := G.mapCochainComplexPlus
+  let S := F.mapCochainComplexPlus
+  let α := G.rightDerivedFunctorPlusUnit
+  let β := F.rightDerivedFunctorPlusUnit
+  let a := (exactLeftDerivedAdjunction G F adj).unit
+  let b := (Functor.rightUnitor Q).hom ≫ (Functor.leftUnitor Q).inv ≫
+    Functor.whiskerRight (cochainUnit G F adj) Q ≫
+    (Functor.associator P S Q).hom ≫ Functor.whiskerLeft P β ≫
+    (Functor.associator P (DerivedCategory.Plus.Q (C := D)) RF).inv ≫
+    Functor.whiskerRight α RF ≫ (Functor.associator Q RG RF).hom
+  have h : Functor.whiskerLeft Q a = b := by
+    apply NatTrans.ext
+    funext K
+    let : IsIso (α.app K) := Mumford.DeligneIntersectionComplex.isIso_rightDerivedUnit_of_exact G K
+    have hu := exactLeftDerivedAdjunction_unit G F adj K
+    dsimp only at hu
+    have hf : a.app (Q.obj K) = Q.map ((cochainUnit G F adj).app K) ≫
+        β.app (P.obj K) ≫ RF.map (α.app K) := by
+      have ht := congrArg (· ≫ RF.map (α.app K)) hu
+      change (a.app (Q.obj K) ≫ RF.map (inv (α.app K))) ≫ RF.map (α.app K) =
+        (Q.map ((cochainUnit G F adj).app K) ≫ β.app (P.obj K)) ≫ RF.map (α.app K) at ht
+      rw [Category.assoc,← RF.map_comp,IsIso.inv_hom_id,RF.map_id,Category.assoc] at ht
+      exact (Category.comp_id (a.app (Q.obj K))).symm.trans ht
+    change a.app (Q.obj K) = b.app K
+    rw [hf]
+    simp only [b,NatTrans.comp_app,Functor.whiskerLeft_app,Functor.whiskerRight_app,
+      Functor.associator_hom_app,Functor.associator_inv_app,Functor.rightUnitor_hom_app,
+      Functor.leftUnitor_inv_app,Functor.comp_obj,Functor.id_obj,Category.id_comp]
+    change _ = Q.map ((cochainUnit G F adj).app K) ≫ 𝟙 _ ≫ β.app (P.obj K) ≫
+      𝟙 _ ≫ RF.map (α.app K) ≫ 𝟙 _
+    simp only [Category.id_comp,Category.comp_id]
+  let : NatTrans.CommShift (cochainUnit G F adj) ℤ := cochainUnit_commShift G F adj
+  let : NatTrans.CommShift b ℤ := by dsimp only [b]; infer_instance
+  let : NatTrans.CommShift (Functor.whiskerLeft Q a) ℤ := h ▸ inferInstance
+  let : Q.EssSurj := Localization.essSurj Q (CochainComplex.Plus.quasiIso C)
+  exact MumfordUpstream.DerivedShiftDescent.commShift_of_essSurj_whiskering Q a
+
+#print axioms exactLeftDerivedAdjunction_unit_commShift
 
 /-- A map into a lower truncation of a derived direct image, from another
 object in the lower range, is determined by its derived restriction. -/

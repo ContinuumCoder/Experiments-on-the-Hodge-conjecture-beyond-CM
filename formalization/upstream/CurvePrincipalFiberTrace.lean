@@ -1,3 +1,4 @@
+import MumfordUpstream.ProjectiveNativeCycleNormalization
 import MumfordUpstream.CurveFiberCycleTrace
 import OAI.AlgebraicGeometry.Divisors.LineBundles.Integral.PresentationCycleComparison
 import OAI.AlgebraicGeometry.Divisors.LineBundles.PresentationGradedClass
@@ -63,25 +64,6 @@ local instance (C F : Variety) : IsIntegral (prod C F).toOver.left :=
 
 local instance (C F : Variety) : Smooth (prod C F).toOver.hom :=
   (prod C F).presentation.smooth
-
-/-- View the rational geometric cycle in its actual complementary
-dimension grading. Both maps preserve its original coefficients. -/
-def projectiveGradedCycle (X : Variety) (d p : ℕ)
-    (hd : d + p = dimension X.structureMap) :
-    RationalDimensionCycle X p →ₗ[ℚ] PointCycle X.structureMap d :=
-  (PresentationGradedCycle.BundleCycles.presentationGradedCycle X.presentation p d hd).comp
-    (Integral.PresentationCycleComparison.BundleCycles.integralVarietyPresentationCycle X p)
-
-/-- For the geometric cycle stored on an integral projective variety, the
-canonical dimension-graded class gives exactly the native Betti class. -/
-theorem projectiveGradedCycle_class (X : Variety) (d p : ℕ)
-    (hd : d + p = dimension X.structureMap) (z : RationalDimensionCycle X p) :
-    schemeGradedCycleClass X.toOver d p hd (projectiveGradedCycle X d p hd z) =
-    X.rationalCycleClass p z := by
-  change schemeGradedCycleClass X.presentation.toOver d p hd _ = _
-  rw [projectiveGradedCycle, LinearMap.comp_apply, PresentationGradedClass.BundleCycles.presentationGradedCycle_class,
-    Integral.PresentationCycleComparison.BundleCycles.integralVarietyPresentationCycle_class,
-    CycleClass.Thom.GeometricTrace.Constructions.HigherThom.rationalCycleClassMap_eq_geometric]
 
 private theorem projectiveGradedCycle_absolute_class (X : Variety) (d p : ℕ)
     (hd : d + p = dimension X.structureMap) (z : RationalDimensionCycle X p) :

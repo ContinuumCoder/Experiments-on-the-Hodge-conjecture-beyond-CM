@@ -14,34 +14,6 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 8192
 
-def primitiveDeckImaginary : (b : CoverType) → PrimitiveDeckField b
-  | .gaussian => primitiveDeckRoot .gaussian
-  | .eisenstein => 2 * primitiveDeckRoot .eisenstein - 1
-
-def primitiveDeckImaginarySquare : CoverType → ℚ
-  | .gaussian => 1
-  | .eisenstein => 3
-
-theorem primitiveDeckImaginary_sq (b : CoverType) :
-    primitiveDeckImaginary b ^ 2 = -(algebraMap ℚ (PrimitiveDeckField b) (primitiveDeckImaginarySquare b)) := by
-  cases b
-  · simpa [primitiveDeckImaginary, primitiveDeckImaginarySquare] using gaussian_primitiveDeckRoot_sq
-  · simp only [primitiveDeckImaginary, primitiveDeckImaginarySquare, map_ofNat]
-    linear_combination 4 * eisenstein_primitiveDeckRoot_sq
-
-theorem primitiveDeckImaginary_conjugation (b : CoverType) :
-    primitiveDeckConjugation b (primitiveDeckImaginary b) = -(primitiveDeckImaginary b) := by
-  cases b
-  · rw [primitiveDeckImaginary, primitiveDeckConjugation_root]
-    apply inv_eq_of_mul_eq_one_right
-    linear_combination -gaussian_primitiveDeckRoot_sq
-  · simp only [primitiveDeckImaginary, map_sub, map_mul, map_ofNat, primitiveDeckConjugation_root, map_one]
-    have h : (primitiveDeckRoot .eisenstein)⁻¹ = 1 - primitiveDeckRoot .eisenstein := by
-      apply inv_eq_of_mul_eq_one_right
-      linear_combination -eisenstein_primitiveDeckRoot_sq
-    rw [h]
-    ring
-
 variable (b : CoverType) (p : IncidenceIndex → ℂ) (hp : Function.Injective p)
 variable (ζ : ℂ) (hζ : ζ ^ b.coverDegree = 1)
 

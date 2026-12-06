@@ -1,3 +1,4 @@
+import MumfordUpstream.CurveDegreeOneProjection
 import MumfordUpstream.GaussianEquivariantTraceGraph
 import MumfordUpstream.GaussianCompactOddQuotientTrace
 import MumfordUpstream.GaussianCompactWordEquivariance
@@ -29,16 +30,6 @@ open scoped TensorProduct
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2800000
 set_option maxRecDepth 8192
-
-/-- Orthogonal Künneth decomposition in middle degree for the product
-of five smooth projective curves, with the degree-one summand singled out. -/
-def OrthogonalDegreeOneCurveProjection : Prop :=
-  ∀ (C : Fin 5 → Variety) (hC : ∀ i, (C i).complexDimension = 1),
-    ∃ P : Module.End ℚ ((productOfCurves C).rationalCohomology 5),
-      P.comp P = P ∧
-      P.range = Submodule.span ℚ (Set.range (fiveFactorCup C (curveFactorProjection C))) ∧
-      ∀ a b, pairing (productOfCurves C) 5 5 (by rw [productOfCurves_complexDimension C hC]) (P a) b =
-        pairing (productOfCurves C) 5 5 (by rw [productOfCurves_complexDimension C hC]) a (P b)
 
 private abbrev P := gaussianCompactBettiProduct
 private abbrev V (p : IncidenceIndex → ℂ) (hp : Function.Injective p) := compactPeriodVariety .gaussian p hp

@@ -1,5 +1,5 @@
 import MumfordUpstream.CyclicPeriodMarkedHermitianIsogeny
-import MumfordUpstream.QuaternionPeriods
+import MumfordUpstream.QuaternionAuxiliaryHermitianForm
 
 /-! The trace normalization on the manuscript's quaternionic auxiliary
 sixfold agrees with the primitive-cover period comparison. -/
@@ -23,33 +23,6 @@ variable [FiniteDimensional (PrimitiveDeckField b) E] (m : MarkedPeriod E)
 
 private abbrev K := PrimitiveDeckField b
 private abbrev H := hodgeStructure E m.holomorphicAt m.antiholomorphicAt m.complementary m.conjugate_mem
-
-/-- The binary trace form of the marked auxiliary variety in the same
-Hermitian normalization as the compact primitive pairing. -/
-def markedAuxiliaryHermitian (x y : E × E) : K b :=
-  -(2 * primitiveDeckImaginary b) * Algebra.trace (K b) E
-    (m.ξ * TraceForm.cmFieldConjugation E y.1 * x.1 + m.η * TraceForm.cmFieldConjugation E y.2 * x.2)
-
-theorem markedAuxiliaryHermitian_trace (x y : E × E) :
-    m.auxiliaryTracePolarization.form x y = Algebra.trace ℚ (K b)
-      (markedAuxiliaryHermitian b m x y / (2 * primitiveDeckImaginary b)) := by
-  let θ := primitiveDeckImaginary b
-  let v := m.ξ * TraceForm.cmFieldConjugation E y.1 * x.1 + m.η * TraceForm.cmFieldConjugation E y.2 * x.2
-  have hθ : θ ≠ 0 := by
-    intro hz
-    have hs := primitiveDeckImaginary_sq b
-    change θ ^ 2 = _ at hs
-    rw [hz] at hs
-    cases b <;> norm_num [primitiveDeckImaginarySquare] at hs
-  have hdiv : markedAuxiliaryHermitian b m x y / (2 * θ) = -Algebra.trace (K b) E v := by
-    change -(2 * θ) * Algebra.trace (K b) E v / (2 * θ) = _
-    field_simp
-  rw [hdiv, map_neg, Algebra.trace_trace, m.auxiliaryTracePolarization_form, traceBinary_apply]
-  change TraceForm.cmTracePairing E m.ξ x.1 y.1 + TraceForm.cmTracePairing E m.η x.2 y.2 =
-    -Algebra.trace ℚ E (m.ξ * TraceForm.cmFieldConjugation E y.1 * x.1 + m.η * TraceForm.cmFieldConjugation E y.2 * x.2)
-  rw [map_add, TraceForm.cmTracePairing_skew E m.ξ m.imag_ξ x.1 y.1,
-    TraceForm.cmTracePairing_skew E m.η m.imag_η x.2 y.2, TraceForm.cmTracePairing_apply, TraceForm.cmTracePairing_apply]
-  ring
 
 omit [IsScalarTower ℚ (PrimitiveDeckField b) E] [FiniteDimensional (PrimitiveDeckField b) E] in
 theorem markedAuxiliary_root_isHodgeMap :
@@ -102,7 +75,6 @@ theorem markedAuxiliaryIsogeny_of_compact_period (hRoot : IsPrimitiveRoot ζ b.c
   Mumford.realized_weightOneFieldHodgeEquiv_isogeny (H m) (compactPeriodPrimitiveHodgeStructure b p hp ζ hζ) B C e
     (markedAuxiliaryHodgeEquiv_of_compact_period b m p hp ζ hζ hRoot c hc e hIso hL)
 
-#print axioms markedAuxiliaryHermitian_trace
 #print axioms markedAuxiliaryHodgeEquiv_of_compact_period
 #print axioms markedAuxiliaryIsogeny_of_compact_period
 

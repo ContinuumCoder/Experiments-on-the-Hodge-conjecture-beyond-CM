@@ -85,7 +85,7 @@ classes on the same integral fibres selected by the period restriction.
 The finite exceptional set is taken after the chosen power base change. -/
 theorem exists_periodRestriction_cofinite_integral_odd_type22_of_filtered_witness
     (H : AbsoluteIntersectionHodgeReadout)
-    (e : EyralOkaIsolatedNewtonWhitneyB) (iso : ThomFirstIsotopyForMarkedHypersurfaces)
+    (e : EyralOkaIsolatedNewtonWhitneyB)
     (saito : SaitoAnalyticProjectiveIHDirectImage H)
     (A : WitnessHodgeIdealTerms) (Frel : Submodule ℂ WitnessRelativeBetti6)
     (f : SupportMorphism)
@@ -104,7 +104,7 @@ theorem exists_periodRestriction_cofinite_integral_odd_type22_of_filtered_witnes
             cubicFamilyIH4Sign u.toPlaneParameter x = -x →
               x ∈ (cubicFamilyHodgeOfSaito H u.toPlaneParameter).hodgeClasses 2 := by
   have hZero := cubicWitnessSaito_oddF3_zero H A Frel f hOrientation hTate hStrict
-  obtain ⟨d, hd, hGood⟩ := exists_integral_branch_open_odd_type22_of_Saito H e iso saito hZero
+  obtain ⟨d, hd, hGood⟩ := exists_integral_branch_open_odd_type22_of_Saito H e saito hZero
   obtain ⟨r, hR⟩ := exists_periodBranchRestriction_of_jointPrincipalOpen d hd
   refine ⟨r, fun t ht m hm => ?_⟩
   obtain ⟨bad, hFin, hOutside⟩ := (hR t ht).2 m hm

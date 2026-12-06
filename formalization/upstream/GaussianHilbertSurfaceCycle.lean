@@ -1,6 +1,7 @@
 import MumfordUpstream.GaussianHilbertRelativeProduct
 import MumfordUpstream.CurveFlatFamilyFundamentalCycle
 import MumfordUpstream.CurveCompactRelativeSurfaceEtale
+import MumfordUpstream.GaussianSmoothGeometricIntegral
 
 /-! The actual transported Gaussian Hilbert family gives a rational
 surface correspondence by closing its fundamental cycle. -/
@@ -79,7 +80,7 @@ def hilbertSurfaceCycle : SchemeDimensionCyclePoint (X Y H G R g D).hom 3 →₀
 correspondence on the compact covering curve and the Gaussian total space,
 with the original scheme and fundamental cycle over the selected open. -/
 theorem exists_gaussianHilbertSurfaceCorrespondence_preservingProjections
-    [Smooth (Y.parameter.left ∣_ S g)] [GeometricallyIntegral (Y.parameter.left ∣_ S g)]
+    [Smooth (Y.parameter.left ∣_ S g)] [GaussianIntegralPrincipalFibres Y g]
     (hW : Y.W.complexDimension = 5) :
     ∃ (M : Variety) (T : M.toOver ⟶ (nativeProduct D.E Y.W).toOver)
       (j : X Y H G R g D ⟶ M.toOver) (hT : IsProper T.left) (hj : IsOpenImmersion j.left)
@@ -106,7 +107,7 @@ theorem exists_gaussianHilbertSurfaceCorrespondence_preservingProjections
   exact ⟨M,T,j,hT,hj,hM,w,Z,hZ,hComp,hBase,hPB,hRes⟩
 
 theorem exists_gaussianHilbertSurfaceCorrespondence
-    [Smooth (Y.parameter.left ∣_ S g)] [GeometricallyIntegral (Y.parameter.left ∣_ S g)]
+    [Smooth (Y.parameter.left ∣_ S g)] [GaussianIntegralPrincipalFibres Y g]
     (hW : Y.W.complexDimension = 5) :
     ∃ (M : Variety) (T : M.toOver ⟶ (nativeProduct D.E Y.W).toOver)
       (j : X Y H G R g D ⟶ M.toOver) (hT : IsProper T.left) (hj : IsOpenImmersion j.left)

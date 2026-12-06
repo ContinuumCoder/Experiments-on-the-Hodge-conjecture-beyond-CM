@@ -171,7 +171,7 @@ theorem fourSlot_repeatedTensor_sum_coefficientPair (A B E : AbelianVariety)
     funext i
     simp only [map_sum, map_smul, a, j, k]
   rw [hExpand, O.map_sum, Finset.smul_sum]
-  simp only [O.map_smul_univ, map_sum, map_smul]
+  simp only [O.map_smul_univ, RingHom.id_apply, map_sum, map_smul]
   apply Finset.sum_congr rfl
   intro z _
   rw [show O (fun i => a i (z i)) = actualPairingTensor K B E 1 σ

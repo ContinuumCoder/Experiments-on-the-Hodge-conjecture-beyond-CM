@@ -98,6 +98,8 @@ theorem native_normalized_cube_weightOne_comparison {T : AbelianVariety}
     (P m B R).variety 5
   let U₀ : Submodule ℚ V := U
   letI : FiniteDimensional ℚ U := @FiniteDimensional.finiteDimensional_submodule ℚ V _ _ _ hV U₀
+  let : Module.Free ℚ ℂ := Module.Free.of_basis (Basis.ofVectorSpace ℚ ℂ)
+  let : Module.Flat ℚ ℂ := Module.Flat.of_free
   let i := U.subtype.baseChange ℂ
   have hi : Function.Injective i := Module.Flat.lTensor_preserves_injective_linearMap U.subtype Subtype.val_injective
   let ec := LinearEquiv.ofInjective i hi

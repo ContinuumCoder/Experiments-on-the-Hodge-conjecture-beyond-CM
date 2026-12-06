@@ -30,10 +30,27 @@ theorem fixedIncidenceBlock_map {A S : Type*} [CommRing A] [CommRing S] [Algebra
     AlgHom.commutes,Function.comp_apply]
 
 private def fixedCoordinateBaseMap {A : Type*} [CommRing A] [Algebra ℂ A]
-    (p : IncidenceIndex → ℂ) (c : ℂ) (a : Fin 4 → A) : WeierstrassBase →ₐ[ℂ] A :=
+    (p : IncidenceIndex → ℂ) (c : A) (a : Fin 4 → A) : WeierstrassBase →ₐ[ℂ] A :=
   let s := a 3
   let d := fixedIncidenceBlock p a Sum.inl * s ^ 2 * (s - 1)
-  MvPolynomial.aeval (Fin.lastCases (algebraMap ℂ A c * d) a)
+  MvPolynomial.aeval (Fin.lastCases (c * d) a)
+
+abbrev weierstrassBaseFromNormalizedCoordinates {A : Type*} [CommRing A] [Algebra ℂ A]
+    (p : IncidenceIndex → ℂ) (c : A) (a : Fin 4 → A) : WeierstrassBase →ₐ[ℂ] A :=
+  fixedCoordinateBaseMap p c a
+
+theorem weierstrassBaseFromNormalizedCoordinates_rename {A : Type*} [CommRing A] [Algebra ℂ A]
+    (p : IncidenceIndex → ℂ) (c : A) (a : Fin 4 → A) (q : MvPolynomial (Fin 4) ℂ) :
+    weierstrassBaseFromNormalizedCoordinates p c a (MvPolynomial.rename Fin.castSucc q) =
+      MvPolynomial.aeval a q := by
+  change MvPolynomial.aeval (Fin.lastCases _ a) (MvPolynomial.rename Fin.castSucc q) = _
+  rw [MvPolynomial.aeval_rename]
+  have h (b : A) : (Fin.lastCases b a : Fin 5 → A) ∘ Fin.castSucc = a := by
+    apply _root_.funext
+    intro i
+    change Fin.lastCases b a i.castSucc = a i
+    rw [Fin.lastCases_castSucc]
+  rw [h]
 
 private theorem fixedIncidenceValue_image {A : Type*} [CommRing A] [Algebra ℂ A]
     (a : Fin 4 → A) (φ : WeierstrassBase →ₐ[ℂ] A)
@@ -53,6 +70,28 @@ private theorem fixedParameterDenominator_image {A : Type*} [CommRing A] [Algebr
   have h3 : φ (MvPolynomial.X 3) = a 3 := h 3
   simp only [map_mul,map_pow,map_sub,map_one,h3,firstIncidenceProduct,map_prod,
     fixedIncidenceValue_image a φ h,fixedIncidenceBlock]
+
+theorem weierstrass_base_eq_from_normalized_coordinates {A : Type*} [CommRing A] [Algebra ℂ A]
+    (p : IncidenceIndex → ℂ) (χ : WeierstrassOpenRing p →ₐ[ℂ] A) (a : Fin 4 → A) (c : A)
+    (ha : ∀ i, χ (openBase p (MvPolynomial.X i.castSucc)) = a i)
+    (hc : χ (weierstrassParameterUnit p) = c) (q : WeierstrassBase) :
+    χ (openBase p q) = weierstrassBaseFromNormalizedCoordinates p c a q := by
+  let φ : WeierstrassBase →ₐ[ℂ] A :=
+    { toRingHom := χ.toRingHom.comp (openBase p)
+      commutes' := fun z => χ.commutes z }
+  change φ q = fixedCoordinateBaseMap p c a q
+  congr 1
+  apply MvPolynomial.algHom_ext
+  intro j
+  refine Fin.lastCases ?_ (fun i => ?_) j
+  · have hd := fixedParameterDenominator_image p a φ ha
+    have hh := congrArg χ (weierstrassParameterUnit_mul_denominator p)
+    change χ _ = φ (MvPolynomial.X 4) at hh
+    rw [map_mul,hc,show χ (openBase p _) = φ _ from rfl,hd] at hh
+    rw [fixedCoordinateBaseMap,MvPolynomial.aeval_X,Fin.lastCases_last]
+    exact hh.symm
+  · rw [fixedCoordinateBaseMap,MvPolynomial.aeval_X,Fin.lastCases_castSucc]
+    exact ha i
 
 /-- The normalized coordinates of every point of the marked open satisfy
 the quartic equation and invert the marked base factors. -/
@@ -88,28 +127,27 @@ theorem weierstrassFixedCoordinates_of_algHom {A : Type} [CommRing A] [Algebra �
   have he := congrArg f (gaussianNormalizedOrdinate_sq p)
   simpa only [c,map_pow,map_mul,map_sub,map_one,map_add,gaussianUntwistedRadicand,h₁,h₂,h₃] using he
 
-/-- The normalized equation presents the fixed affine chart on
-arbitrary complex algebras. The image of the normalized ordinate and
-the original parameter are specified. -/
-theorem exists_weierstrassFixedAffineMap
-    {A : Type} [CommRing A] [Algebra ℂ A] (p : IncidenceIndex → ℂ)
-    (c : ℂ) (hc : c ≠ 0) (a : Fin 4 → A) (w : A)
+/-- The normalized equation presents the marked affine chart over
+arbitrary complex algebras. -/
+theorem exists_weierstrassAffineMap
+    {A : Type*} [CommRing A] [Algebra ℂ A] (p : IncidenceIndex → ℂ)
+    (c : A) (hc : IsUnit c) (a : Fin 4 → A) (w : A)
     (hInv : IsUnit (fixedIncidenceBlock p a Sum.inl * fixedIncidenceBlock p a Sum.inr * (a 3 * (a 3 - 1))))
-    (hEq : w ^ 2 = algebraMap ℂ A c * gaussianUntwistedRadicand (algebraMap ℂ A c) (a 3)
+    (hEq : w ^ 2 = c * gaussianUntwistedRadicand c (a 3)
       (fixedIncidenceBlock p a Sum.inl) (fixedIncidenceBlock p a Sum.inr)) :
     ∃! χ : WeierstrassOpenRing p →ₐ[ℂ] A,
       (∀ i : Fin 4, χ (openBase p (MvPolynomial.X i.castSucc)) = a i) ∧
-      χ (weierstrassParameterUnit p) = algebraMap ℂ A c ∧ χ (gaussianNormalizedOrdinate p) = w := by
+      χ (weierstrassParameterUnit p) = c ∧ χ (gaussianNormalizedOrdinate p) = w := by
   let P := fixedIncidenceBlock p a Sum.inl
   let Q := fixedIncidenceBlock p a Sum.inr
   let s := a 3
   let d := P * s ^ 2 * (s - 1)
-  let c₀ := algebraMap ℂ A c
+  let c₀ := c
   have hP : IsUnit P := isUnit_of_mul_isUnit_left (isUnit_of_mul_isUnit_left hInv)
   have hs : IsUnit s := isUnit_of_mul_isUnit_left (isUnit_of_mul_isUnit_right hInv)
   have hs' : IsUnit (s-1) := isUnit_of_mul_isUnit_right (isUnit_of_mul_isUnit_right hInv)
   have hd : IsUnit d := (hP.mul (hs.pow 2)).mul hs'
-  have hc₀ : IsUnit c₀ := (isUnit_iff_ne_zero.mpr hc).map (algebraMap ℂ A)
+  have hc₀ : IsUnit c₀ := hc
   let φ := fixedCoordinateBaseMap p c a
   have hVar (i : Fin 4) : φ (MvPolynomial.X i.castSucc) = a i := by
     simp [φ,fixedCoordinateBaseMap]
@@ -205,6 +243,20 @@ theorem exists_weierstrassFixedAffineMap
     rw [map_mul,hρ.2.2,hDρ] at hh
     exact hh.symm.trans hyχ.symm
 
+/-- The specialization of the normalized presentation at a nonzero
+constant parameter. -/
+theorem exists_weierstrassFixedAffineMap
+    {A : Type*} [CommRing A] [Algebra ℂ A] (p : IncidenceIndex → ℂ)
+    (c : ℂ) (hc : c ≠ 0) (a : Fin 4 → A) (w : A)
+    (hInv : IsUnit (fixedIncidenceBlock p a Sum.inl * fixedIncidenceBlock p a Sum.inr * (a 3 * (a 3 - 1))))
+    (hEq : w ^ 2 = algebraMap ℂ A c * gaussianUntwistedRadicand (algebraMap ℂ A c) (a 3)
+      (fixedIncidenceBlock p a Sum.inl) (fixedIncidenceBlock p a Sum.inr)) :
+    ∃! χ : WeierstrassOpenRing p →ₐ[ℂ] A,
+      (∀ i : Fin 4, χ (openBase p (MvPolynomial.X i.castSucc)) = a i) ∧
+      χ (weierstrassParameterUnit p) = algebraMap ℂ A c ∧ χ (gaussianNormalizedOrdinate p) = w :=
+  exists_weierstrassAffineMap p (algebraMap ℂ A c) ((isUnit_iff_ne_zero.mpr hc).map _) a w hInv hEq
+
+#print axioms exists_weierstrassAffineMap
 #print axioms exists_weierstrassFixedAffineMap
 #print axioms weierstrassFixedCoordinates_of_algHom
 

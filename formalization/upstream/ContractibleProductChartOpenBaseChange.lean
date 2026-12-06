@@ -29,15 +29,17 @@ private def subtypeHomeomorph {X Y : Type} [TopologicalSpace X] [TopologicalSpac
 
 /-- Transport a basis of product charts through a Cartesian square of open
 embeddings. The chart over a point uses the map of its actual fibres. -/
-theorem ContractibleProductChartBasis.of_open_baseChange
+theorem ContractibleProductChartBasis.of_open_baseChange_on
     {X X' S S' : TopCat.{0}} {f : X ⟶ S} {f' : X' ⟶ S'}
     (a : X' ⟶ X) (b : S' ⟶ S) (ha : IsEmbedding a) (hb : IsOpenEmbedding b)
     (comm : a ≫ f = f' ≫ b) (hRange : range a = f ⁻¹' range b)
-    (h : ContractibleProductChartBasis f) :
+    (h : ∀ (s : S), s ∈ range b →
+      ∀ (V : Opens S), s ∈ V → ∃ (U : Opens S), s ∈ U ∧ U ≤ V ∧
+        _root_.IsPreconnected (U : Set S) ∧ ∀ y (hy : y ∈ U), Nonempty (ProductChart f y U hy)) :
     ContractibleProductChartBasis f' := by
   intro s V hs
   let W : Opens S := ⟨b '' V, hb.isOpenMap V V.isOpen⟩
-  obtain ⟨U,hsU,hUW,hU,hProd⟩ := h (b s) W ⟨s,hs,rfl⟩
+  obtain ⟨U,hsU,hUW,hU,hProd⟩ := h (b s) (mem_range_self s) W ⟨s,hs,rfl⟩
   let L := (Opens.map b).obj U
   have hL : L ≤ V := by
     intro v hv
@@ -98,6 +100,14 @@ theorem ContractibleProductChartBasis.of_open_baseChange
   rw [eT.apply_symm_apply]
   exact ConcreteCategory.congr_hom C.overFiber (eF x)
 
+theorem ContractibleProductChartBasis.of_open_baseChange
+    {X X' S S' : TopCat.{0}} {f : X ⟶ S} {f' : X' ⟶ S'}
+    (a : X' ⟶ X) (b : S' ⟶ S) (ha : IsEmbedding a) (hb : IsOpenEmbedding b)
+    (comm : a ≫ f = f' ≫ b) (hRange : range a = f ⁻¹' range b)
+    (h : ContractibleProductChartBasis f) : ContractibleProductChartBasis f' :=
+  ContractibleProductChartBasis.of_open_baseChange_on a b ha hb comm hRange (fun s _ => h s)
+
+#print axioms ContractibleProductChartBasis.of_open_baseChange_on
 #print axioms ContractibleProductChartBasis.of_open_baseChange
 
 end

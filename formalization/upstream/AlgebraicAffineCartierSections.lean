@@ -4,6 +4,7 @@ import MumfordUpstream.AffineSchemeImageFlatBaseChange
 import OAI.AlgebraicGeometry.Divisors.LineBundles.Cartier.IdealBundle
 import OAI.AlgebraicGeometry.Divisors.LineBundles.RegularRingEquiv
 import OAI.AlgebraicGeometry.Divisors.LineBundles.Scheme.IdealModuleGenerator
+import OAI.AlgebraicGeometry.SheafCohomology.Projective.PowerCancellationPairing
 
 /-! The principal-equation description of the conormal obstruction
 on the actual affine scheme of a complex coefficient ring. -/
@@ -163,6 +164,65 @@ def affineTopLogNumeratorEquiv (q : ℕ) (t : A) :
 #print axioms affineCartierLogModule
 #print axioms affineCartierLogModuleIsoSheafifiedKernel
 #print axioms affineTopLogNumeratorEquiv
+
+theorem affinePoleLineIsoUnit_hom_normalized (t : A) (ht : IsRegular t)
+    (p : Γ(poleLine (affineComplexScheme A) (affineDivisorSchemeInclusion A t), ⊤)) :
+    let X := (affineComplexScheme A).left
+    let c := affineDivisorSchemeInclusion A t
+    let B : X.affineOpens := ⟨⊤, isAffineOpen_top (Spec (.of A))⟩
+    let s := Affine.OpenPrincipalIdealModule.BundleCycles.affineOpenPrincipalIdealSection c B
+      (affineTopEquation A t) (affineTopConormalIdeal_principal A t)
+    (affinePoleLineIsoUnit A t ht).hom.val.app (op ⊤) p = (TensorSections.monoidalUnitObjIso X).inv.val.app
+      (op ⊤) (Evaluation.SheafOfModules.evalSection X.ringCatSheaf _ ⊤ p s) := by
+  dsimp only
+  let X := (affineComplexScheme A).left
+  let c := affineDivisorSchemeInclusion A t
+  let I := Scheme.SchemeIdealModule.BundleCycles.schemeIdealModule c
+  let B : X.affineOpens := ⟨⊤, isAffineOpen_top (Spec (.of A))⟩
+  let s := Affine.OpenPrincipalIdealModule.BundleCycles.affineOpenPrincipalIdealSection c B
+    (affineTopEquation A t) (affineTopConormalIdeal_principal A t)
+  let e := affineIdealTrivialization A t ht
+  let W := Over.mk (X := (⊤ : X.Opens)) (𝟙 (⊤ : X.Opens))
+  have hf : e.inv.val.app (op ⊤) (1 : Γ(X,⊤)) = s :=
+    Module.SectionHom.BundleCycles.moduleSectionHom_app_top_one I s
+  change (TensorSections.monoidalUnitObjIso X).inv.val.app (op ⊤)
+      (Dual.SheafOfModules.dualUnitSectionsEquiv X.ringCatSheaf (⊤ : X.Opens) (e.inv.over ⊤ ≫ p)) = _
+  apply congrArg ((TensorSections.monoidalUnitObjIso X).inv.val.app (op ⊤))
+  rw [Dual.SheafOfModules.dualUnitSectionsEquiv_apply, Evaluation.SheafOfModules.evalSection_eq]
+  change p.val.app (op W) (e.inv.val.app (op ⊤) (1 : Γ(X,⊤))) =
+    p.val.app (op W) (I.val.map (𝟙 (⊤ : X.Opens)).op s)
+  rw [hf]
+  have hi : I.val.map (𝟙 (⊤ : X.Opens)).op = 𝟙 (I.val.obj (op ⊤)) := I.val.map_id (op ⊤)
+  rw [hi]
+  rfl
+
+#print axioms affinePoleLineIsoUnit_hom_normalized
+
+/-- The trivialization of the actual principal affine ideal by its
+defining equation. -/
+def affineIdealModuleIsoUnit (t : A) (ht : IsRegular t) :
+    Scheme.SchemeIdealModule.BundleCycles.schemeIdealModule (affineDivisorSchemeInclusion A t) ≅
+      𝟙_ (affineComplexScheme A).left.Modules :=
+  affineIdealTrivialization A t ht ≪≫ (TensorSections.monoidalUnitObjIso _).symm
+
+theorem affineIdealModuleIsoUnit_inv_normalized (t : A) (ht : IsRegular t) :
+    let X := (affineComplexScheme A).left
+    let c := affineDivisorSchemeInclusion A t
+    let U : X.affineOpens := ⟨⊤,isAffineOpen_top (Spec (.of A))⟩
+    (affineIdealModuleIsoUnit A t ht).inv.val.app (op ⊤) (PowerCancellationPairing.localMonoidalUnitSection X ⊤) =
+      Affine.OpenPrincipalIdealModule.BundleCycles.affineOpenPrincipalIdealSection c U
+        (affineTopEquation A t) (affineTopConormalIdeal_principal A t) := by
+  intro X c U
+  let u := TensorSections.monoidalUnitObjIso X
+  let e := affineIdealTrivialization A t ht
+  let s := Affine.OpenPrincipalIdealModule.BundleCycles.affineOpenPrincipalIdealSection c U
+    (affineTopEquation A t) (affineTopConormalIdeal_principal A t)
+  change e.inv.val.app (op ⊤) (u.hom.val.app (op ⊤) (u.inv.val.app (op ⊤) (1 : Γ(X,⊤)))) = s
+  exact (congrArg (e.inv.val.app (op ⊤))
+    (SectionIdentities.Scheme.Modules.iso_inv_hom_app_applyT u (op ⊤) (1 : Γ(X,⊤)))).trans
+    (Module.SectionHom.BundleCycles.moduleSectionHom_app_top_one _ s)
+
+#print axioms affineIdealModuleIsoUnit_inv_normalized
 
 end
 end MumfordUpstream.AlgebraicExteriorModuleSheaf

@@ -1,3 +1,4 @@
+import MumfordUpstream.CyclicPeriodDeckNumberField
 import MumfordUpstream.CyclicPeriodPrimitiveBettiRank
 import OAI.AlgebraicGeometry.ComplexMultiplication.Hodge.Retract
 import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
@@ -19,11 +20,6 @@ noncomputable section
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1900000
 set_option maxRecDepth 4096
-
-/-- The primitive cyclotomic factor for the fourth and sixth roots. -/
-def primitiveDeckFactor : CoverType → ℚ[X]
-  | .gaussian => X ^ 2 + 1
-  | .eisenstein => X ^ 2 - X + 1
 
 /-- The rational sum of deck powers that projects to the primitive factor. -/
 def primitiveDeckProjectorPolynomial : CoverType → ℚ[X]
@@ -110,10 +106,16 @@ private def complexificationEnd : End ℚ (H b p hp) →ₐ[ℚ] End ℂ (compac
   let e : (ℂ ⊗[ℚ] H b p hp) ≃ₗ[ℂ] compactPeriodBettiH1 b p hp := bettiComplexificationEquiv (V b p hp) 1
   exact (e.conjAlgEquiv ℚ).toAlgHom.comp (Module.End.baseChangeHom ℚ ℂ (H b p hp))
 
+private theorem faithfullyFlatOfFree {R M : Type*} [CommRing R] [AddCommGroup M]
+    [Module R M] [Nontrivial M] [Module.Free R M] : Module.FaithfullyFlat R M :=
+  inferInstance
+
 private theorem complexificationEnd_injective : Function.Injective (complexificationEnd b p hp) := by
   intro A B hAB
   apply LinearMap.ext
   intro x
+  let : Module.Free ℚ ℂ := Module.Free.of_basis (Basis.ofVectorSpace ℚ ℂ)
+  let : Module.FaithfullyFlat ℚ ℂ := faithfullyFlatOfFree
   apply Module.FaithfullyFlat.tensorProduct_mk_injective (A := ℚ) (B := ℂ) (H b p hp)
   let e := bettiComplexificationEquiv (V b p hp) 1
   apply e.injective
@@ -135,7 +137,7 @@ private theorem complexificationEnd_rationalDeck :
     (compactPeriodDeckOver b p hp ζ hζ).hom 1 u
 
 private def moduleAutomorphismEnd (M : ModuleCat ℂ) : Aut M →* End ℂ M where
-  toFun f := f.hom.hom
+  toFun f := ((@Aut.toEnd _ _ M) f).asHom.hom
   map_one' := rfl
   map_mul' _ _ := rfl
 

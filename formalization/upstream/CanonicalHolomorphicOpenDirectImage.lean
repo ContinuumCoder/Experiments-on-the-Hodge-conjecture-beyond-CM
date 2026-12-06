@@ -143,12 +143,78 @@ private def directImageNatIso : ambientFormsNat X O ≅ ((J X O).mapHomologicalC
   let c := (Holomorphic.SheafComplex.complexSheafificationAdjunction X).counit
   exact G.mapIso (presheafDirectImageIso X O) ≪≫ asIso (c.app P)
 
+private theorem directImageNatIso_unit_comp :
+    (Holomorphic.SheafComplex.complexSheafificationAdjunction X).unit.app (complementPresheafComplex X O) ≫
+      ((sheafToPresheaf (Opens.grothendieckTopology X) M).mapHomologicalComplex
+        (.up ℕ)).map (directImageNatIso X O).hom = (presheafDirectImageIso X O).hom := by
+  let adj := Holomorphic.SheafComplex.complexSheafificationAdjunction X
+  let G := (presheafToSheaf (Opens.grothendieckTopology X) M).mapHomologicalComplex (.up ℕ)
+  let H := (sheafToPresheaf (Opens.grothendieckTopology X) M).mapHomologicalComplex (.up ℕ)
+  let P := ((J X O).mapHomologicalComplex (.up ℕ)).obj (K X O)
+  let e := (presheafDirectImageIso X O).hom
+  change adj.unit.app (complementPresheafComplex X O) ≫ H.map (G.map e ≫ adj.counit.app P) = e
+  have h : e ≫ adj.unit.app (H.obj P) = adj.unit.app (complementPresheafComplex X O) ≫ H.map (G.map e) :=
+    adj.unit.naturality e
+  rw [H.map_comp,← Category.assoc,← h,Category.assoc]
+  exact (congrArg (e ≫ ·) (adj.right_triangle_components P)).trans (Category.comp_id _)
+
+private theorem directImageUnitApp (n : ℕ) (W : Opens X) :
+    (toSheafify (Opens.grothendieckTopology X) ((complementPresheafComplex X O).X n)).app (op W) ≫
+      ((directImageNatIso X O).hom.f n).hom.app (op W) =
+    (intersectionComplexIso X O W).hom.f n ≫
+      (toSheafify (Opens.grothendieckTopology O) ((Holomorphic.Presheaf.presheafComplex Model O).X n)).app
+        (op (pre X O W)) :=
+  congrArg (fun f => (f.f n).app (op W)) (directImageNatIso_unit_comp X O)
+
 /-- The ordinary sheaf direct image with its canonical identification
 on the intersections of opens. -/
 def canonicalAmbientDirectImage :
     ambientForms X O ≅ ((J X O).mapHomologicalComplex (.up ℤ)).obj (K X O |>.extend E) :=
   (E.extendFunctor (Sh X)).mapIso (directImageNatIso X O) ≪≫
     (OAI.Algebra.Homology.MapExtend.HomologicalComplex.mapExtendCanonicalIso (J X O) (K X O) E).symm
+
+abbrev ambientExtendXAt (n : ℕ) : (ambientForms X O).X (n : ℤ) ≅ (ambientFormsNat X O).X n :=
+  (ambientFormsNat X O).extendXIso E (by simp : E.f n = (n : ℤ))
+
+abbrev complementExtendXAt (n : ℕ) : ((K X O).extend E).X (n : ℤ) ≅ (K X O).X n :=
+  (K X O).extendXIso E (by simp : E.f n = (n : ℤ))
+
+private theorem canonicalAmbientDirectImage_hom_f (n : ℕ) :
+    (ambientExtendXAt X O n).inv ≫ (canonicalAmbientDirectImage X O).hom.f (n : ℤ) ≫
+      (J X O).map (complementExtendXAt X O n).hom = (directImageNatIso X O).hom.f n := by
+  let P := ((J X O).mapHomologicalComplex (.up ℕ)).obj (K X O)
+  let c := OAI.Algebra.Homology.MapExtend.HomologicalComplex.mapExtendCanonicalIso (J X O) (K X O) E
+  let t := P.extendXIso E (by simp [E] : E.f n = (n : ℤ))
+  let w := complementExtendXAt X O n
+  have h : c.hom.f (n : ℤ) = (J X O).map w.hom ≫ t.inv :=
+    OAI.Algebra.Homology.MapExtend.HomologicalComplex.mapExtendCanonicalIso_hom_f (J X O) (K X O) E
+      (by simp [E] : E.f n = (n : ℤ))
+  have h' : c.inv.f (n : ℤ) ≫ (J X O).map w.hom = t.hom := by
+    have he := congrArg (fun m => m.f (n : ℤ)) c.inv_hom_id
+    change c.inv.f (n : ℤ) ≫ c.hom.f (n : ℤ) = 𝟙 _ at he
+    rw [h,← Category.assoc] at he
+    apply (cancel_mono t.inv).mp
+    exact he.trans (t.hom_inv_id.symm)
+  change (ambientExtendXAt X O n).inv ≫ (HomologicalComplex.extendMap (directImageNatIso X O).hom E ≫ c.inv).f
+    (n : ℤ) ≫ (J X O).map w.hom = _
+  rw [HomologicalComplex.comp_f,HomologicalComplex.extendMap_f _ _ (by simp [E] : E.f n = (n : ℤ))]
+  change (ambientExtendXAt X O n).inv ≫ ((ambientExtendXAt X O n).hom ≫ (directImageNatIso X O).hom.f n ≫ t.inv) ≫
+    c.inv.f (n : ℤ) ≫ (J X O).map w.hom = _
+  simp only [Category.assoc,Iso.inv_hom_id_assoc,h',Iso.inv_hom_id,Category.comp_id]
+
+/-- The degreewise comparison applies the literal coordinate
+identification between an intersection and the open preimage. -/
+theorem canonicalAmbientDirectImage_apply (n : ℕ) (W : Opens X)
+    (a : (Holomorphic.DeRhamComplex.complex Model (↥(W ⊓ O))).X n) :
+    ((ambientExtendXAt X O n).inv ≫ (canonicalAmbientDirectImage X O).hom.f (n : ℤ) ≫
+        (J X O).map (complementExtendXAt X O n).hom).hom.app (op W)
+      (((toSheafify (Opens.grothendieckTopology X) ((complementPresheafComplex X O).X n)).app (op W)) a) =
+    ((toSheafify (Opens.grothendieckTopology O) ((Holomorphic.Presheaf.presheafComplex Model O).X n)).app (op (pre X O W)))
+      (Holomorphic.HolomorphicPullback.pullback (preimageToIntersection X O W) (inverse_holomorphic X O W) n a) := by
+  rw [canonicalAmbientDirectImage_hom_f]
+  have h := ConcreteCategory.congr_hom (directImageUnitApp X O n W) a
+  rw [ConcreteCategory.comp_apply,ConcreteCategory.comp_apply] at h
+  exact h
 
 private theorem directImage_preservesInjectives : (J X O).PreservesInjectiveObjects := by
   let j : T X O ⟶ X := O.inclusion'
@@ -176,8 +242,18 @@ private theorem directImage_preservesInjectives : (J X O).PreservesInjectiveObje
 private def globalTopIso (Y : TopCat.{0}) : Γ Y ≅ (sheafSections (Opens.grothendieckTopology Y) M).obj (op ⊤) :=
   Sheaf.ΓNatIsoSheafSections _ _ (isTerminalTop : IsTerminal (⊤ : Opens Y))
 
-private def complementSectionsIso : J X O ⋙ Γ X ≅ Γ (T X O) :=
+def complementSectionsIso : J X O ⋙ Γ X ≅ Γ (T X O) :=
   isoWhiskerLeft (J X O) (globalTopIso X) ≪≫ Iso.refl _ ≪≫ (globalTopIso (T X O)).symm
+
+/-- Equality of termwise global cochains for an open direct image. -/
+def canonicalComplementCochainSections (L : CochainComplex.Plus (Sh (T X O))) :
+    (Γ X).mapCochainComplexPlus.obj ((J X O).mapCochainComplexPlus.obj L) ⟶
+      (Γ (T X O)).mapCochainComplexPlus.obj L :=
+  (mapCochainComplexPlusCompNatIso (J X O) (Γ X) (complementSectionsIso X O)).hom.app L
+
+theorem canonicalComplementCochainSections_f (L : CochainComplex.Plus (Sh (T X O))) (i : ℤ) :
+    (canonicalComplementCochainSections X O L).hom.f i = (complementSectionsIso X O).hom.app (L.obj.X i) :=
+  mapCochainComplexPlusCompNatIso_hom_f ..
 
 /-- The standard derived restriction-of-global-sections comparison
 along an open immersion. -/
@@ -186,6 +262,22 @@ def canonicalComplementDerivedSections :
   letI := directImage_preservesInjectives X O
   exact (rightDerivedCompositionIsoOfPreservesInjectives (J X O) (Γ X)).symm ≪≫
     rightDerivedNatIso (complementSectionsIso X O)
+
+/-- Derived comparison commutes with the underived edge and the
+ordinary equality of global sections. -/
+theorem canonicalComplementDerivedSections_unit (L : CochainComplex.Plus (Sh (T X O))) :
+    (Γ X).rightDerivedFunctorPlusUnit.app ((J X O).mapCochainComplexPlus.obj L) ≫
+      (Γ X).rightDerivedFunctorPlus.map ((J X O).rightDerivedFunctorPlusUnit.app L) ≫
+      ((canonicalComplementDerivedSections X O).app (DerivedCategory.Plus.Q.obj L)).hom =
+    (DerivedCategory.Plus.Q (C := M)).map (canonicalComplementCochainSections X O L) ≫
+      (Γ (T X O)).rightDerivedFunctorPlusUnit.app L := by
+  let : (J X O).PreservesInjectiveObjects := directImage_preservesInjectives X O
+  exact rightDerivedCompNatIso_normalized (J X O) (Γ X) (complementSectionsIso X O) (fun K => by
+    have (i : ℤ) : Injective (((J X O).mapCochainComplexPlus.obj
+        ((InjectiveObject.ι (Sh (T X O))).mapCochainComplexPlus.obj K)).obj.X i) := by
+      change Injective ((J X O).obj (K.obj.X i).obj)
+      infer_instance
+    exact isIso_rightDerivedUnit_of_injective (Γ X) _) L
 
 variable [MetrizableSpace (T X O)]
 
@@ -242,6 +334,8 @@ def SaitoPointIdealFilteredDeRham (I : LocalHodgeIdealReadout)
         ((K.filteredPresentation (canonicalPointIdealOrdinaryComparison X O hSix)).bettiMap X O 5).hom.range
 
 #print axioms canonicalPointIdealOrdinaryComparison
+#print axioms canonicalAmbientDirectImage_apply
+#print axioms canonicalComplementDerivedSections_unit
 
 end
 end MumfordUpstream.ProjectiveHypersurfaceFilteredPoles

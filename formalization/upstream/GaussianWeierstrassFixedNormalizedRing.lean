@@ -78,6 +78,20 @@ def gaussianFixedNormalizedToWeierstrass (p : IncidenceIndex → ℂ) (c : ℂ) 
   localizedRootLift (rad p c) (den p) (gBase p c) (q p c (gaussianNormalizedOrdinate p))
     (gBase_rad p c) (gBase_den p c)
 
+theorem gaussianFixedNormalizedToWeierstrass_base (p : IncidenceIndex → ℂ) (c : ℂ) (q₀ : Base) :
+    gaussianFixedNormalizedToWeierstrass p c (algebraMap Base (N p c) q₀) =
+      q p c (openBase p (MvPolynomial.rename Fin.castSucc q₀)) := by
+  rw [gaussianFixedNormalizedToWeierstrass,localizedRootLift_base]
+  let F : WeierstrassBase →ₐ[ℂ] G p c :=
+    {toRingHom := (q p c).toRingHom.comp (openBase p)
+     commutes' := fun z => (q p c).commutes z}
+  change gBase p c q₀ = (F.comp (MvPolynomial.rename Fin.castSucc)) q₀
+  congr 1
+  apply MvPolynomial.algHom_ext
+  intro i
+  simp only [gBase_apply_X, AlgHom.comp_apply,MvPolynomial.rename_X]
+  rfl
+
 private theorem norm_exists (p : IncidenceIndex → ℂ) (c : ℂ) (hc : c ≠ 0) :
     ∃! χ : B p →ₐ[ℂ] N p c,
       (∀ i : Fin 4, χ (openBase p (MvPolynomial.X i.castSucc)) = nBase p c (Xs i)) ∧

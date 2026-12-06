@@ -1,5 +1,6 @@
 import MumfordUpstream.CurveIntersectionBaseChange
-import OAI.AlgebraicTopology.Cohomology.Singular.UniversalCoefficient
+import MumfordUpstream.CyclicPeriodIntersectionCup
+import MumfordUpstream.CyclicPeriodDeckOrientation
 
 /-! Deck invariance and the opposite-character pairing in the actual
 compact homology. -/
@@ -26,25 +27,7 @@ variable (ζ : ℂ) (hζ : ζ^b.coverDegree = 1)
 private abbrev V := compactPeriodVariety b p hp
 private abbrev X := schemePointSpace (compactPeriodOver b p hp)
 private abbrev f := compactPeriodDeckPointMap b p hp ζ hζ
-private abbrev D := compactPeriodRationalDeck b p hp ζ hζ
-
-/-- The rational top homology of the algebraic compact curve is fixed
-by the algebraic deck transformation. -/
-theorem compactPeriodTopHomology_deck_id
-    (z : (Evaluation.singularScalarChains (R := ℚ) (X b p hp)).homology 2) :
-    singularHomologyPushforward (R := ℚ) (f b p hp ζ hζ) 2 z = z := by
-  by_contra hn
-  let T : Module.End ℚ ((Evaluation.singularScalarChains (R := ℚ) (X b p hp)).homology 2) :=
-    (singularHomologyPushforward (R := ℚ) (f b p hp ζ hζ) 2).hom
-  let w := T z - z
-  have hw : w ≠ 0 := sub_ne_zero.mpr hn
-  obtain ⟨L,hL⟩ := Module.Projective.exists_dual_ne_zero ℚ hw
-  let c := (UniversalCoefficient.singularUniversalCoefficientEquiv (F := ℚ) (X b p hp) 2).symm L
-  have he : Evaluation.singularEvaluation (ModuleCat.of ℚ ℚ) (X b p hp) 2 c = L :=
-    (UniversalCoefficient.singularUniversalCoefficientEquiv (F := ℚ) (X b p hp) 2).apply_symm_apply L
-  have ha := singularEvaluation_naturality (ModuleCat.of ℚ ℚ) (f b p hp ζ hζ) 2 c z
-  rw [compactPeriodRationalH2_deck_id b p hp ζ hζ, he] at ha
-  exact hL ((L.map_sub _ _).trans (sub_eq_zero.mpr ha.symm))
+private abbrev D := Functor.singularCohomologyPullback (ModuleCat.of ℚ ℚ) (f b p hp ζ hζ) 1
 
 theorem compactPeriodCurveDuality_deck (x : (V b p hp).rationalCohomology 1) :
     singularHomologyPushforward (R := ℚ) (f b p hp ζ hζ) 1
@@ -52,25 +35,19 @@ theorem compactPeriodCurveDuality_deck (x : (V b p hp).rationalCohomology 1) :
       (compactPeriodCurveDuality b p hp).hom x := by
   let d := (V b p hp).complexDimension
   let h : 1 + 1 = 2 * d := by dsimp [d]; rw [compactPeriod_complexDimension]
-  let z := CompactMeaning.complexFundamentalClassInDegree d (M := (V b p hp).analyticSpace) 2 h
-  let zQ := IntegralHomologyCoefficients.integralToScalarSingularHomology (R := ℚ) (X b p hp) 2 z
+  let zQ := Mumford.Betti.rationalFundamental (V b p hp) 2 h
   change singularHomologyPushforward (R := ℚ) (f b p hp ζ hζ) 1
     (CapBoundary.singularCapHomology (X b p hp) 1 1
       (Functor.singularCohomologyPullback (ModuleCat.of ℚ ℚ) (f b p hp ζ hζ) 1 x) zQ) =
     CapBoundary.singularCapHomology (X b p hp) 1 1 x zQ
   have he := CapCompatibility.singularCapHomology_naturality (R := ℚ) (f b p hp ζ hζ) 1 1 x zQ
   exact he.trans (congrArg (CapBoundary.singularCapHomology (X b p hp) 1 1 x)
-    (compactPeriodTopHomology_deck_id b p hp ζ hζ zQ))
+    (compactPeriodRationalFundamental_deck b p hp ζ hζ 2 h))
 
 private theorem compactPeriodRationalDeck_surjective :
     Function.Surjective (D b p hp ζ hζ) := by
-  intro x
-  let T := D b p hp ζ hζ
-  refine ⟨(T^(b.coverDegree - 1)) x, ?_⟩
-  have he : b.coverDegree - 1 + 1 = b.coverDegree :=
-    Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.mpr b.coverDegree_ne_zero)
-  change T ((T^(b.coverDegree - 1)) x) = x
-  rw [← End.mul_apply, ← pow_succ', he, compactPeriodRationalDeck_pow, End.one_apply]
+  let g := (schemeBettiFunctor (ModuleCat.of ℚ ℚ) 1).mapIso (compactPeriodDeckOver b p hp ζ hζ).op
+  exact (ConcreteCategory.bijective_of_isIso g.hom).surjective
 
 theorem compactPeriodCurveIntersection_deck (u v : compactPeriodRationalH1 b p hp) :
     compactPeriodCurveIntersectionForm b p hp
@@ -84,7 +61,7 @@ theorem compactPeriodCurveIntersection_deck (u v : compactPeriodRationalH1 b p h
   obtain ⟨y, rfl⟩ := hs v
   dsimp only [F]
   simp only [compactPeriodCurveIntersectionForm_apply, compactPeriodCurveDuality_deck,
-    compactPeriodCurveIntersection_dual_cup, compactPeriodRationalCup_deck]
+    compactPeriodCurveIntersection_dual_cup, compactPeriodRationalCup_deck_pullback]
 
 private theorem bilinForm_baseChange_preserves_isometry {K W : Type*}
     [Field K] [Algebra ℚ K] [AddCommGroup W] [Module ℚ W]

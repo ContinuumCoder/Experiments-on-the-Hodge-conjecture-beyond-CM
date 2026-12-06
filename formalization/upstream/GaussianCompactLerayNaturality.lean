@@ -25,8 +25,8 @@ set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 1900000
 
 private abbrev Q := ModuleCat.of ℚ ℚ
-local instance (X : TopCat.{0}) : HasDerivedCategory (RationalSheaves X) := HasDerivedCategory.standard _
-local instance : HasDerivedCategory (ModuleCat.{0} ℚ) := HasDerivedCategory.standard _
+local instance gaussianCompactLerayNaturalityDerived (X : TopCat.{0}) : HasDerivedCategory (RationalSheaves X) := HasDerivedCategory.standard _
+local instance gaussianCompactLerayNaturalityModuleDerived : HasDerivedCategory (ModuleCat.{0} ℚ) := HasDerivedCategory.standard _
 
 variable {p : IncidenceIndex → ℂ} (Y : GaussianQuotientFamily p) (g : ℂ[X])
 

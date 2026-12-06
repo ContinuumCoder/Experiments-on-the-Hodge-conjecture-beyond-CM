@@ -19,33 +19,38 @@ noncomputable section
 set_option maxHeartbeats 4400000
 attribute [local instance] ComplexCharts.complexManifold_isRealSmooth
 
-private theorem witnessAxis_exists_smooth_root (j : Fin 2) (a b : NewtonAxis) :
-    let H := checkedFaceCoefficients ℂ
+/-- A closed smooth test period of the double cover with equation
+`z² + φ(q) + δ = 0`, away from its branch points and the points above zero. -/
+def HasQuarticAxisPeriod (δ : ℂ) (φ : ℂ[X]) : Prop :=
+  ∃ q z : ℝ → ℂ, Function.Periodic q 1 ∧ Function.Periodic z 1 ∧
+    ContDiff ℝ ∞ q ∧ ContDiff ℝ ∞ z ∧
+    (∀ t : ℝ, (z t)^2 + φ.eval (q t) + δ = 0 ∧ q t ≠ 0 ∧ z t ≠ 0) ∧
+    (∫ t in (0 : ℝ)..1, deriv q t / z t) ≠ 0
+
+private theorem quarticAxis_exists_smooth_root (δ : ℂ) (φ ψ : ℂ[X])
+    (hψ : ψ.eval 0 = 0) (hPeriod : HasQuarticAxisPeriod δ φ) :
     ∃ (q z : ℝ → ℂ) (R : ℝ), 0 < R ∧ ContDiff ℝ ∞ q ∧ Function.Periodic q 1 ∧
       Function.Periodic z 1 ∧ (∀ t, q t ≠ 0 ∧ z t ≠ 0) ∧
-      (∀ t, (z t)^2 + (H.quartic j a).eval (q t) + H.constant j = 0) ∧
-      let u := axisTransverseRoot z (H.quartic j b)
+      (∀ t, (z t)^2 + φ.eval (q t) + δ = 0) ∧
+      let u := axisTransverseRoot z ψ
       (∀ t p, p ∈ ball 0 R ×ˢ ball 0 R →
         ContDiffAt ℝ ∞ (fun x : ℝ × (ℂ × ℂ) => u x.1 x.2) (t,p)) ∧
       (∀ t, u t (0,0) = z t ∧ AnalyticOnNhd ℂ (u t) (ball 0 R ×ˢ ball 0 R) ∧
-        ∀ p ∈ ball 0 R ×ˢ ball 0 R, (u t p)^2 = (z t)^2 + p.2 - (H.quartic j b).eval p.1 ∧ u t p ≠ 0) ∧
+        ∀ p ∈ ball 0 R ×ˢ ball 0 R, (u t p)^2 = (z t)^2 + p.2 - ψ.eval p.1 ∧ u t p ≠ 0) ∧
       (∫ t in (0 : ℝ)..1, deriv q t / z t) ≠ 0 := by
-  let H := checkedFaceCoefficients ℂ
-  obtain ⟨q,z,hQp,hZp,hQ,hZ,hE,hPeriod⟩ := witnessAxis_exists_smooth_closed_period j a
-  have hψ : (H.quartic j b).eval 0 = 0 :=
-    (Polynomial.coeff_zero_eq_eval_zero _).symm.trans (H.constant_zero j b)
-  obtain ⟨R,hR,hC,hU⟩ := exists_axisTransverseRoot_smooth z (H.quartic j b) hψ hZ hZp
+  obtain ⟨q,z,hQp,hZp,hQ,hZ,hE,hNZ⟩ := hPeriod
+  obtain ⟨R,hR,hC,hU⟩ := exists_axisTransverseRoot_smooth z ψ hψ hZ hZp
     (fun t => (hE t).2.2)
-  exact ⟨q,z,R,hR,hQ,hQp,hZp,fun t => (hE t).2,fun t => (hE t).1,hC,hU,hPeriod⟩
+  exact ⟨q,z,R,hR,hQ,hQp,hZp,fun t => (hE t).2,fun t => (hE t).1,hC,hU,hNZ⟩
 
 /-- The chosen first-axis jet is detected by integrating the actual
 normalized pole over a closed smooth cube. -/
-theorem witnessFace_axisJet_cube (j : Fin 2) (a : NewtonAxis) (F N : MvPolynomial NewtonVariable ℂ)
+theorem compactFace_axisJet_cube (κ δ : ℂ) (f : NewtonAxis → ℂ[X])
+    (hκ : κ ≠ 0) (hTests : QuarticFaceTests δ f) (hPeriod : HasQuarticAxisPeriod δ (f .q))
+    (F N : MvPolynomial NewtonVariable ℂ)
     (hF : ∀ d ∈ F.support, 4 ≤ Finsupp.weight firstCompactFacetWeight d)
-    (hInitial : let H := checkedFaceCoefficients ℂ
-      MvPolynomial.weightedHomogeneousComponent firstCompactFacetWeight 4 F =
-        compactInitialFace (H.cubic j) (H.constant j) (H.quartic j ∘ witnessAxisPerm a)
-          (fun i => (firstCompactFacetWeight i : ℝ)) 4)
+    (hInitial : MvPolynomial.weightedHomogeneousComponent firstCompactFacetWeight 4 F =
+      compactInitialFace κ δ f (fun i => (firstCompactFacetWeight i : ℝ)) 4)
     (hN : N.coeff 0 = 0) (hNt : N.coeff (Finsupp.single .t 1) = 0)
     (hNq : N.coeff (Finsupp.single .q 1) ≠ 0) (ε : ℝ) (hε : 0 < ε) :
     ∃ σ : SmoothManifoldCube (Fin 5 → ℂ) (sphereBoxDeletedBall F ε) 5,
@@ -53,17 +58,11 @@ theorem witnessFace_axisJet_cube (j : Fin 2) (a : NewtonAxis) (F N : MvPolynomia
         (IsDegenerateManifoldCube (manifoldCubeFace σ i 1) ∧
          IsDegenerateManifoldCube (manifoldCubeFace σ i 0))) ∧
       manifoldCubeIntegration σ (sphereBoxDoublePoleSmoothCocycle F N ε).val ≠ 0 := by
-  let H := checkedFaceCoefficients ℂ
-  let κ := H.cubic j
-  let δ := H.constant j
-  let f := H.quartic j ∘ witnessAxisPerm a
   let φ := f .q
   let ψ := f .r
-  have hc : H.certificate ≠ 0 := checkedFaceCoefficients_certificate_ne_zero ℂ
-  obtain ⟨hκ,hTests₀⟩ := H.quarticFaceTests_of_certificate_ne_zero hc j
-  have hTests : QuarticFaceTests δ f := witnessQuarticTests_perm hTests₀ a
+  have hψ : ψ.eval 0 = 0 := (Polynomial.coeff_zero_eq_eval_zero _).symm.trans (hTests.const .r)
   obtain ⟨q,z,R,hR,hQ,hQp,hZp,hNZ,hZEq,hC,hU,hNonzero⟩ :=
-    witnessAxis_exists_smooth_root j a (witnessAxisPerm a .r)
+    quarticAxis_exists_smooth_root δ φ ψ hψ hPeriod
   let u := axisTransverseRoot z ψ
   let ρ := R/2
   have hρ : 0 < ρ := half_pos hR
@@ -76,7 +75,7 @@ theorem witnessFace_axisJet_cube (j : Fin 2) (a : NewtonAxis) (F N : MvPolynomia
     have he := (hU t).2.2 p hp
     have he' : (u t p)^2 = (z t)^2 + p.2 - ψ.eval p.1 := he.1
     refine ⟨?_,he.2⟩
-    rw [he',show φ = H.quartic j a from congrArg (H.quartic j) (witnessAxisPerm_q a)]
+    rw [he']
     linear_combination hZEq t
   obtain ⟨η,hη,hDisk⟩ := axisSphere_exists_radial_safe κ δ f hTests hκ hρ hρR
     q hQ hQp hq u hUp hC (fun t p hp => (hEq t p hp).1) F hF hInitial ε hε
@@ -114,7 +113,55 @@ theorem witnessFace_axisJet_cube (j : Fin 2) (a : NewtonAxis) (F N : MvPolynomia
     (mul_ne_zero (pow_ne_zero _ hSpeed) (div_ne_zero hNq (mul_ne_zero hκ two_ne_zero))) hNonzero)))⟩
 
 /-- A test in permuted coordinates yields a nonzero Betti class for the
-actual polynomial in the original corrected coordinates. -/
+polynomial in its original corrected coordinates. -/
+theorem normalized_axisJet_betti_ne_zero (κ δ : ℂ) (f : NewtonAxis → ℂ[X]) (a : NewtonAxis)
+    (hκ : κ ≠ 0) (hTests : QuarticFaceTests δ f) (hPeriod : HasQuarticAxisPeriod δ (f a))
+    (G N : MvPolynomial NewtonVariable ℂ) (hG : ∀ d ∈ G.support, d .z = 0 ∧ 5 ≤ ∑ i, d i)
+    (hN : N.coeff 0 = 0) (hNt : N.coeff (Finsupp.single .t 1) = 0)
+    (hNa : N.coeff (Finsupp.single a.coordinate 1) ≠ 0) (ε : ℝ) (hε : 0 < ε) :
+    let F := normalizedLocalPolynomial κ δ f + G
+    sphereBoxDoublePoleBettiClass F N ε ≠ 0 := by
+  let F := normalizedLocalPolynomial κ δ f + G
+  let π := witnessNewtonPerm a
+  let G' := MvPolynomial.rename π G
+  let N' := MvPolynomial.rename π N
+  have hEq : MvPolynomial.rename π F =
+      normalizedLocalPolynomial κ δ (f ∘ witnessAxisPerm a) + G' := by
+    rw [show F = normalizedLocalPolynomial κ δ f + G from rfl,map_add]
+    rw [rename_witness_normalized]
+  obtain ⟨hMin,hInitial⟩ := firstFacet_minAndInitial κ δ (f ∘ witnessAxisPerm a) G'
+    (rename_witness_high_order a G hG)
+  rw [← hEq] at hMin hInitial
+  have h0 : N'.coeff 0 = 0 := (rename_witness_coeff_zero a N).trans hN
+  have ht : N'.coeff (Finsupp.single .t 1) = 0 := (rename_witness_coeff_t a N).trans hNt
+  have ha : N'.coeff (Finsupp.single .q 1) ≠ 0 := (rename_witness_coeff_q a N).trans_ne hNa
+  have hP : HasQuarticAxisPeriod δ ((f ∘ witnessAxisPerm a) .q) := by
+    simpa only [Function.comp_apply,witnessAxisPerm_q] using hPeriod
+  obtain ⟨σ,hFaces,hI⟩ := compactFace_axisJet_cube κ δ (f ∘ witnessAxisPerm a) hκ
+    (witnessQuarticTests_perm hTests a) hP (MvPolynomial.rename π F) N' hMin hInitial h0 ht ha ε hε
+  exact sphereBox_betti_ne_zero_of_renamed_cube π F N ε hε σ hFaces hI
+
+theorem witnessFace_axisJet_cube (j : Fin 2) (a : NewtonAxis) (F N : MvPolynomial NewtonVariable ℂ)
+    (hF : ∀ d ∈ F.support, 4 ≤ Finsupp.weight firstCompactFacetWeight d)
+    (hInitial : let H := checkedFaceCoefficients ℂ
+      MvPolynomial.weightedHomogeneousComponent firstCompactFacetWeight 4 F =
+        compactInitialFace (H.cubic j) (H.constant j) (H.quartic j ∘ witnessAxisPerm a)
+          (fun i => (firstCompactFacetWeight i : ℝ)) 4)
+    (hN : N.coeff 0 = 0) (hNt : N.coeff (Finsupp.single .t 1) = 0)
+    (hNq : N.coeff (Finsupp.single .q 1) ≠ 0) (ε : ℝ) (hε : 0 < ε) :
+    ∃ σ : SmoothManifoldCube (Fin 5 → ℂ) (sphereBoxDeletedBall F ε) 5,
+      (∀ i : Fin 5, manifoldCubeFace σ i 1 = manifoldCubeFace σ i 0 ∨
+        (IsDegenerateManifoldCube (manifoldCubeFace σ i 1) ∧
+         IsDegenerateManifoldCube (manifoldCubeFace σ i 0))) ∧
+      manifoldCubeIntegration σ (sphereBoxDoublePoleSmoothCocycle F N ε).val ≠ 0 := by
+  let H := checkedFaceCoefficients ℂ
+  obtain ⟨hκ,hTests⟩ := H.quarticFaceTests_of_certificate_ne_zero (checkedFaceCoefficients_certificate_ne_zero ℂ) j
+  have hP : HasQuarticAxisPeriod (H.constant j) (H.quartic j a) :=
+    witnessAxis_exists_smooth_closed_period j a
+  apply compactFace_axisJet_cube (H.cubic j) (H.constant j) (H.quartic j ∘ witnessAxisPerm a) hκ
+    (witnessQuarticTests_perm hTests a) _ F N hF hInitial hN hNt hNq ε hε
+  simpa only [Function.comp_apply,witnessAxisPerm_q] using hP
+
 theorem normalizedWitness_axisJet_betti_ne_zero (j : Fin 2) (a : NewtonAxis)
     (G N : MvPolynomial NewtonVariable ℂ) (hG : ∀ d ∈ G.support, d .z = 0 ∧ 5 ≤ ∑ i, d i)
     (hN : N.coeff 0 = 0) (hNt : N.coeff (Finsupp.single .t 1) = 0)
@@ -123,26 +170,12 @@ theorem normalizedWitness_axisJet_betti_ne_zero (j : Fin 2) (a : NewtonAxis)
     let F := normalizedLocalPolynomial (H.cubic j) (H.constant j) (H.quartic j) + G
     sphereBoxDoublePoleBettiClass F N ε ≠ 0 := by
   let H := checkedFaceCoefficients ℂ
-  let κ := H.cubic j
-  let δ := H.constant j
-  let F := normalizedLocalPolynomial κ δ (H.quartic j) + G
-  let π := witnessNewtonPerm a
-  let G' := MvPolynomial.rename π G
-  let N' := MvPolynomial.rename π N
-  have hEq : MvPolynomial.rename π F =
-      normalizedLocalPolynomial κ δ (H.quartic j ∘ witnessAxisPerm a) + G' := by
-    rw [show F = normalizedLocalPolynomial κ δ (H.quartic j) + G from rfl,map_add]
-    rw [rename_witness_normalized]
-  obtain ⟨hMin,hInitial⟩ := firstFacet_minAndInitial κ δ (H.quartic j ∘ witnessAxisPerm a) G'
-    (rename_witness_high_order a G hG)
-  rw [← hEq] at hMin hInitial
-  have h0 : N'.coeff 0 = 0 := (rename_witness_coeff_zero a N).trans hN
-  have ht : N'.coeff (Finsupp.single .t 1) = 0 := (rename_witness_coeff_t a N).trans hNt
-  have ha : N'.coeff (Finsupp.single .q 1) ≠ 0 := (rename_witness_coeff_q a N).trans_ne hNa
-  obtain ⟨σ,hFaces,hI⟩ := witnessFace_axisJet_cube j a (MvPolynomial.rename π F) N'
-    hMin hInitial h0 ht ha ε hε
-  exact sphereBox_betti_ne_zero_of_renamed_cube π F N ε hε σ hFaces hI
+  obtain ⟨hκ,hTests⟩ := H.quarticFaceTests_of_certificate_ne_zero (checkedFaceCoefficients_certificate_ne_zero ℂ) j
+  exact normalized_axisJet_betti_ne_zero (H.cubic j) (H.constant j) (H.quartic j) a hκ hTests
+    (witnessAxis_exists_smooth_closed_period j a) G N hG hN hNt hNa ε hε
 
+#print axioms compactFace_axisJet_cube
+#print axioms normalized_axisJet_betti_ne_zero
 #print axioms witnessFace_axisJet_cube
 #print axioms normalizedWitness_axisJet_betti_ne_zero
 

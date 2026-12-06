@@ -1,4 +1,4 @@
-import MumfordUpstream.GaussianFixedQuarticFibre
+import MumfordUpstream.GaussianQuarticFibreIntegrality
 import MumfordUpstream.ProjectiveRationalConnectedness
 import MumfordUpstream.ProjectiveFibreInvolution
 
@@ -31,7 +31,6 @@ def SmoothQuarticDoubleSolidModel : Prop :=
   ∀ (F : MvPolynomial (Fin 4) ℂ) (_ : F.IsHomogeneous 4) (a : ℂ) (_ : a ≠ 0)
     (_ : ∀ i, Algebra.Smooth ℂ (HypersurfaceAlgebra (chartEquation i F a)))
     (v : (Fin 4 → ℂ) ≃ₗ[ℂ] (Fin 4 → ℂ)) (d : A) (_ : d ≠ 0),
-    IsIntegral (Spec (.of (LocalizedRootAlgebra (C a * quarticOnMonicChart v F) d))) ∧
     ∃ X : Variety, RationallyConnected X ∧
       CommonNonemptyOpen X.toOver (affineSchemeOver ℂ (LocalizedRootAlgebra (C a * quarticOnMonicChart v F) d))
 
@@ -61,18 +60,6 @@ theorem commonNonemptyOpen_compIso {X Y Z : CS} (e : Y ≅ Z) :
   let : IsIso e.hom.left := inferInstanceAs (IsIso ((Over.forget _).map e.hom))
   exact ⟨T,hT,a,b ≫ e.hom,ha,inferInstanceAs (IsOpenImmersion (b.left ≫ e.hom.left))⟩
 
-private def quarticFibreSpecIso (p : IncidenceIndex → ℂ) (c s : ℂ) :
-    affineSchemeOver ℂ (FibreRing (gaussianFixedEllipticCoordinate p c) s) ≅
-      actualComplexFibre (gaussianFixedEllipticParameter p c) (finiteParameterPoint s) := by
-  let u := gaussianFixedEllipticCoordinate p c
-  let j := finiteParameterChartOver.left
-  let : IsOpenImmersion j := OAI.PiExponent.ProjectiveLine.chartMap_isOpenImmersion ℂ false
-  have h := pullback_comp_mono (specialization_isPullback u s) j
-  let h' : IsPullback (Spec.map (CommRingCat.ofHom (specialization u s).toRingHom))
-      (affineSchemeOver ℂ (FibreRing u s)).hom (gaussianFixedEllipticParameter p c).left
-      (finiteParameterPoint s).left := h
-  exact Over.isoMk h'.isoPullback h'.isoPullback_hom_snd
-
 /-- All but finitely many second-parameter fibres carry the literal
 smooth double-solid chart, and they therefore have rationally connected
 projective models. This works at every nonzero original parameter. -/
@@ -86,20 +73,14 @@ theorem gaussianFixedQuarticCofinite_rationalModels (fano : SmoothQuarticDoubleS
   refine ⟨bad,hBad,fun s hs => ?_⟩
   obtain ⟨hs₀,hs₁,hSm⟩ := hOutside s hs
   have hScale := mul_ne_zero (mul_ne_zero hc hs₀) (sub_ne_zero.mpr hs₁)
-  obtain ⟨hI,X,hRC,hOpen⟩ := fano (branchQuarticPencil p (c^2*s) (s-1))
+  obtain ⟨X,hRC,hOpen⟩ := fano (branchQuarticPencil p (c^2*s) (s-1))
     (branchQuartic_isHomogeneous p (c^2*s) (s-1)) (c*s*(s-1)) hScale (hSm _ hScale)
     (cubicIncidenceLinearEquiv p hp) (gaussianFixedQuarticDenominator p s)
     (gaussianFixedQuarticDenominator_ne_zero p s hs₀ hs₁)
-  let e := (affineIsoOfAlgEquiv (gaussianFixedQuarticFibreEquiv p hp c s).symm).trans (quarticFibreSpecIso p c s)
-  let S := LocalizedRootAlgebra (C (c*s*(s-1)) * quarticOnMonicChart (cubicIncidenceLinearEquiv p hp)
-    (branchQuarticPencil p (c^2*s) (s-1))) (gaussianFixedQuarticDenominator p s)
-  letI : IsIntegral (Spec (.of S)) := hI
-  letI : IsIntegral (affineSchemeOver ℂ S).left := hI
-  letI : IsIntegral ((Over.forget _).obj (affineSchemeOver ℂ S)) := hI
-  let E := (Over.forget _).mapIso e
-  let : Nonempty ((actualComplexFibre (gaussianFixedEllipticParameter p c) (finiteParameterPoint s)).left) :=
-    ⟨E.hom (genericPoint (Spec (.of S)))⟩
-  exact ⟨isIntegral_of_isOpenImmersion E.inv,X,hRC,commonNonemptyOpen_compIso e hOpen⟩
+  let e := (affineIsoOfAlgEquiv (gaussianFixedQuarticFibreEquiv p hp c s).symm).trans
+    (gaussianFixedQuarticFibreSpecIso p c s)
+  exact ⟨gaussianFixedQuarticFibre_isIntegral p hp hc hs₀ hs₁,
+    X, hRC, commonNonemptyOpen_compIso e hOpen⟩
 
 /-- A smooth projective model of the marked Gaussian fibre is rationally
 connected at every nonzero parameter. -/

@@ -78,18 +78,29 @@ private def overlapToField : O →ₐ[ℂ] F := by
       overlapGenericRingHom_spec,compactAuxiliaryGenericPoint_over_base]
   exact fun c => RingHom.congr_fun (congrArg CommRingCat.Hom.hom (Spec.map_injective h)) c
 
-private theorem overlap_pullback_injective : Function.Injective (kaehlerChartPullback overlapToField) := by
+private theorem chartDifferential_injective_of_fractionField {A K : Type}
+    [CommRing A] [Field K] [Algebra ℂ A] [Algebra ℂ K] [Algebra.Smooth ℂ A]
+    (f : A →ₐ[ℂ] K) (hFrac : letI : Algebra A K := f.toAlgebra; IsFractionRing A K) :
+    Function.Injective (kaehlerChartPullback f) := by
+  let : Algebra A K := f.toAlgebra
+  let : IsScalarTower ℂ A K := IsScalarTower.of_algebraMap_eq' f.comp_algebraMap.symm
+  let : IsFractionRing A K := hFrac
+  let : IsDomain A := Function.Injective.isDomain _ (IsFractionRing.injective A K)
+  exact Mumford.smooth_kaehler_map_fraction_injective ℂ A K
+
+private theorem overlap_fractionField :
+    letI : Algebra O F := overlapToField.toAlgebra; IsFractionRing O F := by
   let : Algebra O F := overlapToField.toAlgebra
-  let : IsScalarTower ℂ O F := IsScalarTower.of_algebraMap_eq' overlapToField.comp_algebraMap.symm
   let : IsFractionRing O X.functionField := functionField_isFractionRing_of_isAffineOpen _ _ overlap_affine
   let e : X.functionField ≃ₐ[O] F :=
     AlgEquiv.ofRingEquiv (f := compactFunctionFieldEquiv .E₀) (fun _ => rfl)
-  let : IsFractionRing O F := IsFractionRing.of_algEquiv e
-  let : IsDomain O := Function.Injective.isDomain _ (IsFractionRing.injective O F)
+  exact IsFractionRing.of_algEquiv e
+
+private theorem overlap_pullback_injective : Function.Injective (kaehlerChartPullback overlapToField) := by
   let : SmoothOfRelativeDimension 1 (compactStructureMap .E₀) := compactAuxiliary_smoothDimensionOne .E₀
   let : Smooth S.hom := SmoothOfRelativeDimension.smooth 1 (compactStructureMap .E₀)
   let : Algebra.Smooth ℂ O := schemeComplexPoints.affineOpenAlgebra_smooth S overlap overlap_affine
-  exact Mumford.smooth_kaehler_map_fraction_injective ℂ O F
+  exact chartDifferential_injective_of_fractionField overlapToField overlap_fractionField
 
 private theorem overlap_le_chart (i : Bool) : overlap ≤ ellipticChartOpen i := by
   cases i

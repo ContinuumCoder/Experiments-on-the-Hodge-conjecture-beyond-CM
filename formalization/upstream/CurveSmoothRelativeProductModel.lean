@@ -1,5 +1,5 @@
 import MumfordUpstream.GaussianWeierstrassResolvedTransfer
-import MumfordUpstream.NativeProjectiveProductCycles
+import MumfordUpstream.NativeProjectiveProduct
 
 /-! A projective model for the relative product of a compact covering
 curve with the total space of a projective family. -/

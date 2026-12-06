@@ -56,7 +56,7 @@ theorem rightDerivedNatIso_refl_hom {A B : Type*} [Category A] [Category B]
     F.rightDerivedFunctorPlusUnit.app M ≫ 𝟙 _
   rw [rightDerivedNatIso_refl_unit_app, Category.comp_id]
 
-private theorem derivedSectionsRelabelIso_unit {A B : Type*} [Category A] [Category B]
+theorem derivedSectionsRelabelIso_unit {A B : Type*} [Category A] [Category B]
     [Abelian A] [Abelian B] [HasDerivedCategory A] [HasDerivedCategory B] [EnoughInjectives A]
     (G : A ⥤ A) (H : A ⥤ B) [G.Additive] [H.Additive] [G.PreservesInjectiveObjects]
     (s : G ⋙ H ≅ H) (M : CochainComplex.Plus A) :
@@ -72,7 +72,7 @@ private theorem derivedSectionsRelabelIso_unit {A B : Type*} [Category A] [Categ
 def derivedExactCoefficientGammaIso : d J ⋙ d K ≅ d F ⋙ d L :=
   (rightDerivedCompositionIsoOfExact J K).symm ≪≫ rightDerivedNatIso ψ ≪≫ rightDerivedCompositionIsoOfPreservesInjectives F L
 
-private theorem derivedExactCoefficientGammaIso_unit (M : CochainComplex.Plus C) :
+theorem derivedExactCoefficientGammaIso_unit (M : CochainComplex.Plus C) :
     (u K).app ((Cc J).obj M) ≫ (d K).map ((u J).app M) ≫
         (derivedExactCoefficientGammaIso F J L K ψ).hom.app ((Q C).obj M) =
       (Q V).map ((mapCochainComplexPlusCompNatIso J K ψ).hom.app M) ≫

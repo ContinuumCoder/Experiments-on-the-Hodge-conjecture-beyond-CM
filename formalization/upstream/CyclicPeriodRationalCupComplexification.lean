@@ -1,5 +1,6 @@
 import MumfordUpstream.CyclicPeriodPrimitiveCupTransport
 import MumfordUpstream.CyclicPeriodPrimitiveFieldCharacters
+import MumfordUpstream.IntegralProjectiveTargetFiltration
 
 /-! Comparison of compact rational Poincaré cup with the literal native
 complex cup and its Kähler trace. -/

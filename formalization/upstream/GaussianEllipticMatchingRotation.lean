@@ -36,9 +36,9 @@ theorem ellipticMatchingRotation_finitePoint
       AlgebraicGeometry.Spec.map (CommRingCat.ofHom ellipticAffineRotation.toRingHom) ≫
         (ellipticChartInclusion false).left)
     (z : FinitePoint .E₀) (n : ℕ) :
-    let d : End (compactOver .E₀) := Over.homMk t.hom ht
+    let d : End (compactOver .E₀) := End.of (Over.homMk t.hom ht)
     ∃ w : FinitePoint .E₀, w.val = ((-1)^n*z.val.1,Complex.I^n*z.val.2) ∧
-      schemeComplexPoints.map (d^(3*n)) (finitePointInclusion .E₀ z) =
+      schemeComplexPoints.map ((d^(3*n)).asHom) (finitePointInclusion .E₀ z) =
         finitePointInclusion .E₀ w := by
   simpa only [gaussian_compensating_pow, sign_compensating_pow] using
     ellipticRotation_power_finitePoint t ht hChart z (3*n)
@@ -52,11 +52,11 @@ theorem quarticMatchingRotation_finitePoint
       AlgebraicGeometry.Spec.map (CommRingCat.ofHom gaussianAuxiliaryQuarticDeck.toRingHom) ≫
         compactAuxiliaryGenericPoint .E_g)
     (z : FiniteUnmarkedPoint .E_g) (n : ℕ) :
-    let d : End (compactOver .E_g) := Over.homMk t.hom ht
+    let d : End (compactOver .E_g) := End.of (Over.homMk t.hom ht)
     ∃ w : FiniteUnmarkedPoint .E_g,
       (finiteGaussianOriginalCoordinates w).val =
         ((finiteGaussianOriginalCoordinates z).val.1,Complex.I^n*(finiteGaussianOriginalCoordinates z).val.2) ∧
-      schemeComplexPoints.map (d^n) (finitePointInclusion .E_g z.val) =
+      schemeComplexPoints.map ((d^n).asHom) (finitePointInclusion .E_g z.val) =
         finitePointInclusion .E_g w.val := by
   obtain ⟨w,hc,hm⟩ := quarticRotation_power_finitePoint t ht hGeneric z.val n
   have hpar := congrArg (fun a : ℂ × ℂ => a.1) hc

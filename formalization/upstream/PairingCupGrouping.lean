@@ -97,8 +97,8 @@ theorem orderedDegreeOneCup_permutation (A : AbelianVariety) {H : HodgeOne A}
     (C : CupComparison A H) (n : ℕ) (v : Fin n → A.variety.rationalCohomology 1)
     (π : Equiv.Perm (Fin n)) :
     orderedDegreeOneCup A.variety n (v ∘ π) = π.sign • orderedDegreeOneCup A.variety n v := by
-  simp only [orderedDegreeOneCup_abelian, ← C.wedge, (exteriorPower.ιMulti ℚ n).map_perm,
-    Units.smul_def, map_zsmul]
+  have h := (exteriorPower.ιMulti ℚ n (M := A.variety.rationalCohomology 1)).map_perm v π
+  simp only [orderedDegreeOneCup_abelian, ← C.wedge, h, Units.smul_def, map_zsmul]
 
 /-- The two groups of pulled-back odd factors give their genuine exterior cup. -/
 theorem nativeExternalCup_orderedDegreeOneCup (X Y : Variety) (m n : ℕ)

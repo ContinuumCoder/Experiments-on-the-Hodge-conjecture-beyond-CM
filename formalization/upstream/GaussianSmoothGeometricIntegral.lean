@@ -1,5 +1,6 @@
 import MumfordUpstream.GaussianTateHilbertMultisections
 import MumfordUpstream.GaussianPrincipalParameterPoints
+import MumfordUpstream.CurveRationalFibreIntegrality
 import OAI.AlgebraicGeometry.AbelianScheme.HomExtensionLocalRings
 import OAI.AlgebraicGeometry.Quotients.FiniteDescent.SchemeSmooth
 import Mathlib.AlgebraicGeometry.Geometrically.Integral
@@ -12,6 +13,7 @@ namespace MumfordUpstream.GaussianWeierstrassGraphComparison
 open AlgebraicGeometry CategoryTheory Limits
 open Mumford.Betti Mumford.Cubic
 open MumfordUpstream.CyclicPeriodCompactCurve
+open MumfordUpstream.CurveRationalFibreIntegrality
 open OAI.AlgebraicGeometry.ComplexPoints.Analytic.SchemePointHomeomorphs
 open OAI.AlgebraicGeometry.Foundations.Scheme.AffineComplexPoints
 open OAI.AlgebraicGeometry.AbelianScheme.HomExtensionLocalRings.LocalRings
@@ -39,6 +41,43 @@ private def principalParameterRangeIso (g : ℂ[X]) : (A g).left ≅ (S g).toSch
     change Set.range (gaussianPrincipalParameterOpen g) = _
     rw [← Scheme.Hom.coe_opensRange (S g).ι, (S g).opensRange_ι]
     rfl)
+
+/-- The compact family on the principal open has integral fibres over each
+complex parameter. Its checked smooth fibre models supply the isomorphisms. -/
+abbrev GaussianIntegralPrincipalFibres {p : IncidenceIndex → ℂ}
+    (Y : GaussianQuotientFamily p) (g : ℂ[X]) :=
+  IntegralRationalFibres (Y.parameter.left ∣_ S g) ((S g).ι ≫ compactPeriodParameterLine.hom)
+
+theorem gaussianIntegralPrincipalFibres_of_smoothFibreModels
+    {p : IncidenceIndex → ℂ} (Y : GaussianQuotientFamily p) (g : ℂ[X])
+    (hFibre : ∀ c : ℂ, g.eval c ≠ 0 → Nonempty (GaussianSmoothFibre Y c)) :
+    GaussianIntegralPrincipalFibres Y g := by
+  refine ⟨fun x hx => ?_⟩
+  let e := principalParameterRangeIso g
+  have he : e.hom ≫ (S g).ι = gaussianPrincipalParameterOpen g :=
+    IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _
+  have heOver : e.inv ≫ (A g).hom = (S g).ι ≫ compactPeriodParameterLine.hom := by
+    apply (cancel_epi e.hom).mp
+    rw [Iso.hom_inv_id_assoc, ← Category.assoc, he]
+    exact (gaussianPrincipalParameterOpenOver g).w.symm
+  let a : schemeComplexPoints (A g) := Over.homMk (x ≫ e.inv) (by
+    rw [Category.assoc, heOver]
+    exact hx)
+  let c := gaussianPrincipalParameterHomeomorph g a
+  have hPoint : x ≫ (S g).ι = (finiteParameterPoint c.1).left := by
+    have h := congrArg Over.Hom.left (gaussianPrincipalParameterHomeomorph_over g a)
+    change (x ≫ e.inv) ≫ gaussianPrincipalParameterOpen g = _ at h
+    rw [← he, Category.assoc, Iso.inv_hom_id_assoc] at h
+    exact h
+  obtain ⟨F⟩ := hFibre c.1 c.2
+  let f := Y.parameter.left
+  let h := (((IsPullback.of_hasPullback (f ∣_ S g) x).flip).paste_vert
+    (isPullback_morphismRestrict f (S g))).flip
+  let eF := (hPoint ▸ h).isoPullback ≪≫ F.iso.symm
+  let : IsIntegral F.F.carrier := F.F.property
+  let : Nonempty (pullback (f ∣_ S g) x : Scheme.{0}) :=
+    ⟨eF.inv (Classical.choice (inferInstanceAs (Nonempty F.F.carrier)))⟩
+  exact isIntegral_of_isOpenImmersion eF.hom
 
 theorem gaussianSmoothPrincipalRestriction_geometricallyIntegral_of_fibre
     (constancy : SmoothProperGeometricConnectedness)
@@ -118,6 +157,7 @@ theorem geometricallyIntegral_restrict_le {X T : Scheme} (f : X ⟶ T) {U V : T.
     (isPullback_morphismRestrict (f ∣_ V) W).flip hI
 
 #print axioms gaussianSmoothPrincipalRestriction_geometricallyIntegral_of_fibre
+#print axioms gaussianIntegralPrincipalFibres_of_smoothFibreModels
 #print axioms gaussianSmoothPrincipalRestriction_geometricallyIntegral
 #print axioms geometricallyIntegral_restrict_le
 

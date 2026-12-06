@@ -1,6 +1,7 @@
 import MumfordUpstream.GaussianHilbertEndpointTransport
 import MumfordUpstream.GaussianHilbertSheetFibreMap
 import MumfordUpstream.GaussianHilbertAnchorClass
+import MumfordUpstream.GaussianFiniteParameterMembership
 
 /-! Transport a chosen geometric surface class in the original
 Gaussian fibre to the literal sheet of its completed multisection. -/
@@ -23,15 +24,6 @@ set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 2800000
 
 private abbrev A := Spec (.of ℂ[X])
-
-theorem gaussianPrincipalFinitePoint_underlying_mem (d : ℂ[X]) (c : ℂ) (hc : d.eval c ≠ 0) :
-    schemeComplexPoints.underlying (finiteParameterPoint c) ∈ (gaussianPrincipalParameterOpen d).opensRange := by
-  have h : finiteParameterPoint c ∈ gaussianPrincipalAnalyticParameter d := by
-    change finiteParameterPoint c ∈ Set.range (schemeComplexPoints.map (gaussianPrincipalParameterOpenOver d))
-    rw [gaussianPrincipalParameterOpenOver_pointRange]
-    exact ⟨c,hc,rfl⟩
-  rw [gaussianPrincipalAnalyticParameter_eq_schemeAnalyticOpen] at h
-  exact h
 
 variable {p : IncidenceIndex → ℂ} (Y : GaussianQuotientFamily p) (d : ℂ[X]) {g : ℂ[X]}
   {P : Polynomial ℚ} (H : ProjectiveHilbertFamily (gaussianFiniteFamilyProjectivePresentation Y) P)

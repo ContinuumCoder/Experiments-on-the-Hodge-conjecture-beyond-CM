@@ -1,3 +1,4 @@
+import MumfordUpstream.LocalSystemPathTransport
 import MumfordUpstream.CurveHilbertFibreClass
 import MumfordUpstream.CurveFiberStalk
 import MumfordUpstream.LocalSystemMonodromySection
@@ -45,15 +46,6 @@ abbrev flatHilbertClassAt {X S T : CS} (f : X ⟶ S) (b : T ⟶ S)
     (F : Variety) (e : F.carrier ≅ Hilbert.Functor.ambient (relativeFamily f) (Over.mk x.left))
     (hF : F.complexDimension = 4) : F.rationalCohomology 4 :=
   hilbertFibreSurfaceClass x.left e hF (Hilbert.Functor.pullbackFamily (relativeFamily f) t Z)
-
-/-- Transport is characterized on the usual trivializing opens by
-fixing the germs of each local section along a path in that open. -/
-def IsLocalSectionTransport {S : TopCat.{0}} {L : RationalSheaves S}
-    (T : LocalSystemPathTransport L) : Prop :=
-  ∀ (U : Opens S) (_hU : ∀ (s : S) (hs : s ∈ U), IsIso (TopCat.Presheaf.germ L.obj U s hs))
-    (s t : U) (η : Path.Homotopic.Quotient s t) (a : L.obj.obj (Opposite.op U)),
-    T.along (Path.Homotopic.Quotient.map η U.inclusion'.hom) (TopCat.Presheaf.germ L.obj U s.val s.property a) =
-      TopCat.Presheaf.germ L.obj U t.val t.property a
 
 abbrev flatHilbertFibreReadout {X S : TopCat.{0}} (f : X ⟶ S) [LocallyPathConnectedSpace X]
     [StronglyLocallyContractibleSpace X] [MetrizableSpace X]

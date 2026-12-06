@@ -87,7 +87,7 @@ theorem gaussianIntervalOrbit_disjoint_interior
   have he := congrArg (schemeComplexPoints.map (compactPeriodProjectionOver b p hp)) hw
   rw [hπ,hπ,ha,ha] at he
   have hσ' : (σ : ℂ) ≠ 0 := by exact_mod_cast hσ
-  have hwv : w' = v := ULift.ext _ _
+  have hwv : w' = v := congrArg ULift.up
     (Subtype.ext (Complex.ofReal_injective (mul_right_cancel₀ hσ' (add_left_cancel
       (finiteParameterPoint_injective he)))))
   have hInterior : w'.down.val ∈ Ioo (0 : ℝ) 1 := by

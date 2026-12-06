@@ -81,8 +81,8 @@ theorem exists_compactPeriod_interval_lift {a d : ℝ} (had : a < d)
   have hFilter : 𝓝[Ico a d] d = 𝓝[A] d := by
     apply nhdsWithin_eq_iff_eventuallyEqSet.mpr
     filter_upwards [Ioi_mem_nhds had] with s hs
-    change (a ≤ s ∧ s < d) = (a < s ∧ s < d)
-    exact propext (and_congr_left (fun _ => ⟨fun _ => hs, le_of_lt⟩))
+    have h : a < s := hs
+    simp only [A, mem_Ico, mem_Ioo, h, h.le, true_and]
   have hJ : ContinuousOn J C := by
     apply continuousOn_update_iff.mpr
     rw [hIcc, hFilter]

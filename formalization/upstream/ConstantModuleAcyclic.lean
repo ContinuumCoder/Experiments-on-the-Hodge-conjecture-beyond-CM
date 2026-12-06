@@ -173,7 +173,7 @@ private theorem locallyZero_acyclic (M : Coeff) (X : TopCat.{0}) :
     have hcomm := LocalPrimitives.cochainMap_primitive i n w (K.d n (n + 1) w) rfl
     exact hcomm.symm.trans ((congrArg ((Basic.singularCochains M X).d n (n + 1)) hw).trans hb)
 
-private theorem openQuasiIso (M : Coeff) (X : TopCat.{0}) (U : Opens X)
+theorem openQuasiIso (M : Coeff) (X : TopCat.{0}) (U : Opens X)
     [ParacompactSpace U] [T2Space U] :
     QuasiIso (OpenSheafComparison.singularCochainsToOpenSheafSections M X U) := by
   let e := OpenSheafComparison.singularSheafOpenSectionsIso M X U

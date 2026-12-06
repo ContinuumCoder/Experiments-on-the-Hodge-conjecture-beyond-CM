@@ -162,6 +162,12 @@ def localPoleFromNumerator (p k : ℕ) (η : LocalForms (modelDom a W) p) :
     ambientPoleFormsOnOpen p k ∅ W :=
   ⟨rawLocalPole a W hw p k η, fun b x hx => rawLocalPole_mem a W hw b p k η x hx⟩
 
+theorem localPoleFromNumerator_other_chart_fraction (b : AmbientChartIndex) (p k : ℕ)
+    (η : LocalForms (modelDom a W) p) :
+    ambientPoleChartPullback b p W (modelDom b W) le_rfl (localPoleFromNumerator a W hw p k η).val =
+      affinePoleOnOpen b p k (modelDom b W) (localNumeratorTransition a W hw b p k η) :=
+  rawLocalPole_fraction a W hw b p k η
+
 set_option maxHeartbeats 900000 in
 theorem localPoleFromNumerator_fraction (p k : ℕ) (η : LocalForms (modelDom a W) p) :
     ambientPoleChartPullback a p W (modelDom a W) le_rfl (localPoleFromNumerator a W hw p k η).val =
@@ -188,7 +194,7 @@ theorem localPoleFromNumerator_fraction (p k : ℕ) (η : LocalForms (modelDom a
 
 include hw in
 set_option maxHeartbeats 950000 in
-private theorem chartComplementPullback_injective (p : ℕ) :
+theorem chartComplementPullback_injective (p : ℕ) :
     Function.Injective (ambientPoleChartPullback a p W (modelDom a W) le_rfl) := by
   let X := ↥(ambientDomComplement W)
   let f := chartParametrizationOnComplement a W (modelDom a W) le_rfl

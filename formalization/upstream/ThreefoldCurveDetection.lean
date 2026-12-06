@@ -106,7 +106,14 @@ private theorem topCup_detects_threefold_h1 (W : Variety) (hW : W.complexDimensi
     exact (lt_irrefl 0) hp
   have hz : t = 0 := by
     rw [← he,← hn,hu0,map_zero,add_zero]
-  exact (Module.FaithfullyFlat.one_tmul_eq_zero_iff ℚ (W.rationalCohomology 1) x).mp hz
+  have hcoeff : coefficients W 1 t = W.rationalCohomologyInclusion 1 x := by
+    change singularCohomologyComplexification (Betti.Scheme.schemePointSpace W.toOver) 1
+      ((1 : ℂ) ⊗ₜ[ℚ] x) = _
+    rw [singularCohomologyComplexification_tmul, one_smul]
+    rfl
+  apply W.rationalCohomologyInclusion_injective 1
+  rw [← hcoeff, hz, map_zero]
+  exact (W.rationalCohomologyInclusion 1).hom.map_zero.symm
 
 /-- Resolve the components of an algebraic representative of the
 square of the ample class. The resulting finite family of actual curves

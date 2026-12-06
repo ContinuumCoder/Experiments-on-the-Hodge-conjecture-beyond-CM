@@ -23,15 +23,23 @@ set_option maxHeartbeats 980000
 
 private abbrev Ab := AddCommGrpCat.{0}
 private abbrev AS (X : TopCat.{0}) := X.Sheaf Ab
-private abbrev X := ambientTop
+private abbrev X : TopCat.{0} := ambientTop
 private abbrev U := ambientRegularOpen
-private abbrev W := ambientRegularTop
+private abbrev W : TopCat.{0} := ambientRegularTop
 local instance sheafDerived (T : TopCat.{0}) : HasDerivedCategory (AS T) := HasDerivedCategory.standard _
+local instance ambientDerived : HasDerivedCategory (AS X) := HasDerivedCategory.standard _
+local instance regularDerived : HasDerivedCategory (AS W) := HasDerivedCategory.standard _
 
 private abbrev F := TopCat.Sheaf.pushforward Ab U.inclusion'
 private abbrev R := U.isOpenEmbedding.sheafPullback Ab
 local instance F_additive : F.Additive where map_add := by intros; rfl
 local instance R_additive : R.Additive := OpenRestriction.TopCat.openSheafRestriction_additive X U
+local instance R_limits : PreservesFiniteLimits R := OpenRestriction.TopCat.openSheafRestriction_preservesFiniteLimits X U
+local instance R_colimits : PreservesFiniteColimits R := OpenRestriction.TopCat.openSheafRestriction_preservesFiniteColimits X U
+local instance supported_additive : (sheafSectionsSupportedOutside X ambientComplement).Additive where
+  map_add {F G} f g := by
+    apply (cancel_mono (kernel.ι _)).mp
+    simp [sheafSectionsSupportedOutside,Preadditive.add_comp,Preadditive.comp_add]
 
 private abbrev t := DerivedCategory.Plus.TStructure.t (C := AS X)
 private abbrev T := (t.truncLE 5).obj compactCubicAdditiveSupportModel
@@ -40,7 +48,8 @@ private abbrev H := DerivedCategory.Plus.homologyFunctor (AS W) 2
 private abbrev S := DerivedCategory.Plus.singleFunctor (AS W) 2
 
 private abbrev E := SingularFlasqueModel.Singular.rationalConstantInjectiveComplex X
-private abbrev K : CochainComplex.Plus (AS X) := ⟨E, ⟨0, inferInstance⟩⟩
+private abbrev K : CochainComplex.Plus (AS X) :=
+  ⟨E, ⟨0,SingularFlasqueModel.Singular.rationalConstantInjectiveComplex_isStrictlyGE X⟩⟩
 private abbrev A : DerivedCategory.Plus (AS W) := (DerivedCategory.Plus.Q (C := AS W)).obj
   ((sheafSectionsSupportedOutside X ambientComplement ⋙ R).mapCochainComplexPlus.obj K)
 private abbrev q := compactCubicSupportExcisionIso
@@ -59,6 +68,11 @@ private theorem regularSupport_isLE : A.IsLE 5 := by
 private def regularPureIso : P.obj T ≅ S.obj B := by
   let : A.IsLE 5 := regularSupport_isLE
   exact P.mapIso q ≪≫ restrictLowerDerivedImageIso R F a h 5 A ≪≫ compactRegularOrientedSingleIso
+
+/-- The ordinary degree-two restriction of the lower support truncation
+is the rational constant line on the regular divisor. -/
+def compactSupportRegularLineH2Iso : (P ⋙ H).obj T ≅ B :=
+  H.mapIso regularPureIso ≪≫ (singleCohomologyIso (AS W) 2).app B
 
 private def pureIsoOfH2 (A₀ B₀ : DerivedCategory.Plus (AS W))
     (p : A₀ ≅ S.obj B) (q : B₀ ≅ S.obj B) (e : H.obj A₀ ≅ H.obj B₀) : A₀ ≅ B₀ :=

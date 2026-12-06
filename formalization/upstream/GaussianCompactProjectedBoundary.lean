@@ -2,7 +2,7 @@ import MumfordUpstream.GaussianCompactGraphProjective
 import MumfordUpstream.GaussianNativeCurveProduct
 import MumfordUpstream.GaussianAuxiliarySmoothProjective
 import MumfordUpstream.CyclicPeriodDimension
-import MumfordUpstream.NativeProjectiveProductCycles
+import MumfordUpstream.NativeProjectiveProduct
 import MumfordUpstream.BranchUnionSupport
 
 /-! The branch-free restriction of the actual compact Gaussian product

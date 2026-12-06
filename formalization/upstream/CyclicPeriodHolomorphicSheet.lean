@@ -1,5 +1,6 @@
 import MumfordUpstream.CyclicPeriodCompactPaths
-import MumfordUpstream.CyclicPeriodClosedAnalyticForms
+import MumfordUpstream.CyclicEisensteinSmoothProjective
+import OAI.AlgebraicGeometry.Comparison.Betti.RegularSmoothness
 import OAI.AlgebraicGeometry.ComplexPoints.Analytic.IntrinsicSmoothSchemeMaps
 
 /-! Analytic sheets of the explicit Kummer curve in its native complex atlas. -/

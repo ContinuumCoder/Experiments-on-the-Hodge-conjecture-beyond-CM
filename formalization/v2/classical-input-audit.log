@@ -1,0 +1,221 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+The endpoint uses formal proofs of reducedness, generic smoothness, fundamental group surjectivity, fibre dimension, general-fibre density, orthogonal curve-factor projection, local-system monodromy, the relative Hilbert support bound, common marked resolution, finite étale compactification, omitted-fibre resolutions, and analytic path connectedness. Degree-five curve generation follows from the remaining bottom-weight localization input.
+The combined replay also checks degree-five coniveau pullback, integral principal fibres, dimension from the projective Hilbert polynomial, flat specialization of the surface class, and the deduction of affine rational connectedness from its projective form.
+Degree-three hard Lefschetz for ample line bundles on smooth projective complex fourfolds is proved with the actual rational Chern class. The fibre-edge correction constructs the invariant ample class and verifies cup with it raises coniveau.
+The compact correction also derives degree-three coniveau from the supported Betti diagonal, and it derives invariant cycles in the form needed for the correction from Deligne's degree-three statement. Flat Betti monodromy on the smooth Gaussian fibres fixes restricted global classes and commutes with their cup action.
+The supported Betti diagonal also implies Conte–Murre in degree four by factoring the action of each supported component through a smooth projective threefold and applying Lefschetz (1,1).
+The Eyral–Oka input is replaced by a normalized secant estimate using a common Newton weight. Integrality of the actual marked quartic fibres is proved from the Eisenstein specialization of their root equations.
+Parallel transport of the flat Hilbert cycle follows from its two specializations on the same normalized multisection. The resulting geometric covering coefficient is used in the compact correction.
+'Mumford.MumfordSquare.smoothComplexSchemeIsReduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MumfordUpstream.GaussianWeierstrassGraphComparison.genericSmoothnessOverComplexProjectiveLine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MumfordUpstream.GaussianWeierstrassGraphComparison.fundamentalGroupSurjectionAfterFiniteRemoval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MumfordUpstream.GaussianWeierstrassGraphComparison.gaussianAnalyticParameter_fundamentalGroup_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MumfordUpstream.PrincipalCurveFibre.projectiveLine_point_factors_polynomialChart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MumfordUpstream.PrincipalCurveFibre.dimensionOfDominantSmoothProjectiveCurveFibre' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MumfordUpstream.GaussianWeierstrassGraphComparison.generalFibreOpenDensity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MumfordUpstream.GaussianWeierstrassGraphComparison.orthogonalDegreeOneCurveProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MumfordUpstream.CurveProjectiveHilbertFamilies.classicalLocalSystemMonodromy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.MumfordUpstream.FiniteCoverGermEvaluation.0.MumfordUpstream.FiniteCoverGermEvaluation.evaluatePair_isLocallyConstant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.MumfordUpstream.FiniteCoverGermEvaluation.0.MumfordUpstream.FiniteCoverGermEvaluation.evaluateFibre_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MumfordUpstream.FiniteCoverGermEvaluation.finiteCoverMonodromy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MumfordUpstream.CurveProjectiveHilbertFamilies.classicalFlatFamilySupportDimension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mumford.Betti.projectiveCommonResolutionFromGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MumfordUpstream.CubicAlgebraicAmbient.cubicFamilyAlgebraicOver_projectivePresentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MumfordUpstream.CurveProjectiveHilbertFamilies.compactifyFiniteEtaleCoverOfLine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MumfordUpstream.GaussianWeierstrassGraphComparison.classicalProjectiveCurveFibreResolutions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MumfordUpstream.IntegralComplexAnalyticOpenPaths.integralComplexAnalyticOpen_pathConnected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mumford.Mumford1969LeraySupportAssembly.degreeFiveCurveGeneration_of_boundaryLocalization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mumford.Mumford1969LeraySupportAssembly.geometricConiveau_five_pullback_of_curveGeneration' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MumfordUpstream.GaussianWeierstrassGraphComparison.rationalConnectivityFromAffineGeneralFibres_of_projective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mumford.Betti.exists_fibreEdgeCorrection_of_hardLefschetz' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mumford.Betti.hardLefschetzFourfoldDegreeThree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mumford.Betti.rationalConnectivityConiveauThree_of_bettiDiagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mumford.Betti.exists_projectiveResolvedImageFactorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.Betti.projectiveImageDimension_le_of_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.Betti.resolvedFourfoldCorrespondenceAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.Betti.conteMurre_of_bettiDiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.Cubic.exists_joint_newton_face_coordinate_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.Cubic.exists_newton_radial_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MumfordUpstream.CubicAmbientTopology.eyralOkaIsolatedNewtonWhitneyB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MumfordUpstream.GaussianWeierstrassScheme.gaussianFixedQuarticFibre_isIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MumfordUpstream.GaussianWeierstrassGraphComparison.exists_gaussianNormalizedPointTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MumfordUpstream.GaussianWeierstrassGraphComparison.exists_gaussianSurfacePathCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MumfordUpstream.GaussianWeierstrassGraphComparison.gaussianFibreInvariantCycles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MumfordUpstream.GaussianWeierstrassScheme.gaussianFixedModel_rationallyConnected_of_pencils' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MumfordUpstream.CubicAmbientTopology.cubicWitnessLine_stratifiedProducts_from_newton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mumford.MumfordSquare.classicalGaussianSupports_of_projectiveMarkedCorrections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mumford.MumfordSquare.exists_classicalGaussianSupports_of_classical_theory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mumford.MumfordSquare.exists_mumford_1969_exceptional_basis_of_classical_theory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+The twenty-five-replacement replay on cab75 removes the relative simple normal crossings isotopy input as well. Its proof preserves the actual marked complement over contractible discs.
+'MumfordUpstream.GaussianWeierstrassGraphComparison.projectiveSNCIsotopy_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.MumfordSquare.exists_classicalGaussianSupports_of_classical_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.MumfordSquare.exists_mumford_1969_exceptional_basis_of_classical_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean 4.36.0 with the matching mathlib on cab75, twenty-five-replacement checkpoint.
+'Mumford.MumfordSquare.exists_classicalGaussianSupports_of_classical_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.MumfordSquare.exists_mumford_1969_exceptional_basis_of_classical_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean 4.34.1 on cab75, twenty-six-replacement checkpoint. Direct conic interpolation gives rational connectedness both for the total Gaussian quotient and for every nonzero parameter fibre used by the boundary correction.
+'MumfordUpstream.GaussianWeierstrassGraphComparison.gaussianQuotientFamily_rationallyConnected_of_conic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MumfordUpstream.GaussianWeierstrassScheme.gaussianFixedModel_rationallyConnected_of_conic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.MumfordSquare.exists_classicalGaussianSupports_of_classical_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.MumfordSquare.exists_mumford_1969_exceptional_basis_of_classical_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean 4.36.0 (611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9) on cab75, twenty-six-replacement checkpoint.
+'MumfordUpstream.GaussianWeierstrassGraphComparison.gaussianQuotientFamily_rationallyConnected_of_conic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MumfordUpstream.GaussianWeierstrassScheme.gaussianFixedModel_rationallyConnected_of_conic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.MumfordSquare.exists_classicalGaussianSupports_of_classical_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.MumfordSquare.exists_mumford_1969_exceptional_basis_of_classical_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean 4.34.1 on cab75, twenty-seven-replacement checkpoint. The two-pointed rational curve pencil proves the Betti supported diagonal, and each endpoint uses it for the consequences that formerly took this as an input.
+'Mumford.Betti.rationalConnectivityBettiDiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.MumfordSquare.coniveauThreeOfRationalConnectivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.MumfordSquare.degreeFourAlgebraicityOfRationalConnectivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.MumfordSquare.exists_classicalGaussianSupports_of_classical_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.MumfordSquare.exists_mumford_1969_exceptional_basis_of_classical_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean 4.36.0 (611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9) on cab75, twenty-seven-replacement checkpoint.
+'Mumford.Betti.rationalConnectivityBettiDiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.MumfordSquare.coniveauThreeOfRationalConnectivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.MumfordSquare.degreeFourAlgebraicityOfRationalConnectivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.MumfordSquare.exists_classicalGaussianSupports_of_classical_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.MumfordSquare.exists_mumford_1969_exceptional_basis_of_classical_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean 4.34.1 on cab75, twenty-eight-replacement checkpoint. Equivariant resolution and invariant principalization preserve the marked smooth open. The SNC strata have the expected dimensions, and the resulting resolution is used in both endpoints.
+'MumfordUpstream.GaussianWeierstrassGraphComparison.equivariantProjectiveLogResolutionForInvolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.MumfordSquare.exists_classicalGaussianSupports_of_classical_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.MumfordSquare.exists_mumford_1969_exceptional_basis_of_classical_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean 4.36.0 (611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9) on cab75, twenty-eight-replacement checkpoint.
+'MumfordUpstream.GaussianWeierstrassGraphComparison.equivariantProjectiveLogResolutionForInvolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.MumfordSquare.exists_classicalGaussianSupports_of_classical_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.MumfordSquare.exists_mumford_1969_exceptional_basis_of_classical_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean 4.34.1 on cab75, twenty-nine-replacement checkpoint. The compact dual Hilbert tests detect the parabolic image for the ordinary Leray edge. The branch assembly and both endpoints use this construction without an ordinary direct-image decomposition input.
+'MumfordUpstream.GaussianWeierstrassGraphComparison.exists_gaussianMarkedCorrections_of_tateFibreModels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.MumfordSquare.exists_classicalGaussianSupports_of_classical_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.MumfordSquare.exists_mumford_1969_exceptional_basis_of_classical_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean 4.36.0 (611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9) on cab75, twenty-nine-replacement checkpoint.
+'MumfordUpstream.GaussianWeierstrassGraphComparison.exists_gaussianMarkedCorrections_of_tateFibreModels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.MumfordSquare.exists_classicalGaussianSupports_of_classical_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.MumfordSquare.exists_mumford_1969_exceptional_basis_of_classical_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean 4.34.1 on cab75, thirty-replacement checkpoint. The primitive Hodge–Riemann pairing on the compact fivefold supplies the cohomological correction on the actual fibre. The global invariant-cycle input is removed from the classical record.
+'MumfordUpstream.GaussianWeierstrassGraphComparison.exists_gaussianFibreEdgeCorrection_of_nativePrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.MumfordSquare.exists_classicalGaussianSupports_of_classical_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.MumfordSquare.exists_mumford_1969_exceptional_basis_of_classical_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean 4.36.0 (611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9) on cab75, thirty-replacement checkpoint.
+'MumfordUpstream.GaussianWeierstrassGraphComparison.exists_gaussianFibreEdgeCorrection_of_nativePrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.MumfordSquare.exists_classicalGaussianSupports_of_classical_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.MumfordSquare.exists_mumford_1969_exceptional_basis_of_classical_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean 4.34.1 on cab75, thirty-one-replacement checkpoint. The native polarization of the compact fourfold, including its Tate Lefschetz complement, gives the odd restriction comparison used in both Gaussian surface constructions.
+'Mumford.Betti.rationallyConnectedFourfoldMiddlePolarization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.MumfordSquare.exists_classicalGaussianSupports_of_classical_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.MumfordSquare.exists_mumford_1969_exceptional_basis_of_classical_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean 4.36.0 (611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9) on cab75, thirty-one-replacement checkpoint.
+'Mumford.Betti.rationallyConnectedFourfoldMiddlePolarization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.MumfordSquare.exists_classicalGaussianSupports_of_classical_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.MumfordSquare.exists_mumford_1969_exceptional_basis_of_classical_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean 4.34.1 on cab75, thirty-two-entry checkpoint. The geometric compact restriction image removes the separate smooth-weight readout. The classical restriction input is limited to lifting diagonal classes in the compact restriction image of the regular cubic.
+'Mumford.MumfordSquare.exists_classicalGaussianSupports_of_classical_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.MumfordSquare.exists_mumford_1969_exceptional_basis_of_classical_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean 4.36.0 (611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9) on cab75, thirty-two-entry checkpoint.
+'Mumford.MumfordSquare.exists_classicalGaussianSupports_of_classical_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.MumfordSquare.exists_mumford_1969_exceptional_basis_of_classical_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean 4.34.1 on cab75, thirty-three-entry checkpoint. The degree-five localization proof uses the actual SNC strata, a de Rham primitive in their Čech total complex, descent of neighborhood vanishing to rational coefficients, and proper-cover Gysin transfer.
+'Mumford.Coniveau.projectiveBoundaryLocalizationDegreeFive_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.MumfordSquare.exists_classicalGaussianSupports_of_classical_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.MumfordSquare.exists_mumford_1969_exceptional_basis_of_classical_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean 4.36.0 (611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9) on cab75, thirty-three-entry checkpoint.
+'Mumford.Coniveau.projectiveBoundaryLocalizationDegreeFive_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.MumfordSquare.exists_classicalGaussianSupports_of_classical_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.MumfordSquare.exists_mumford_1969_exceptional_basis_of_classical_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean 4.34.1 and Lean 4.36.0 on cab75. Both endpoints were replayed after restricting the dual support input to filteredness of the canonical map on the compact cubic witness. This refinement leaves the number of inputs unchanged.
+'Mumford.MumfordSquare.exists_classicalGaussianSupports_of_classical_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.MumfordSquare.exists_mumford_1969_exceptional_basis_of_classical_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean 4.34.1 and Lean 4.36.0 on cab75. The compactly supported interior Hodge realization yields a second proof of both endpoints from the explicit negative-eigenspace Tate condition on a nonempty principal open of the cubic family. The specialization and branch correction are proved. The Tate condition is an explicit hypothesis.
+'Mumford.MumfordSquare.exists_cofiniteNativeCubicTate_of_jointOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.MumfordSquare.classicalGaussianSupports_of_nativeCubicTate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.MumfordSquare.exists_mumford_1969_exceptional_basis_of_nativeCubicTate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean 4.34.1 and Lean 4.36.0 on cab75. The literal shared reduced boundary gives the comparison for the logarithmic coefficient sheaves on the common étale modification. This discharges the coefficient input in the exceptional two-term hypercohomology vanishing and its degree-five surjectivity consequence for a short exact residue sequence.
+'MumfordUpstream.CubicWitnessFiniteAffineAmbient.witnessNewtonLogCompatibility_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MumfordUpstream.CubicWitnessFiniteAffineAmbient.witnessCompactExceptionalLog_hypercohomology6_isZero_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MumfordUpstream.CubicWitnessFiniteAffineAmbient.witnessCompactExceptionalLog_hypercohomology5_residue_epi' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean 4.36.0 (611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9) on cab75, 6 December 2026. Conductor-seven endpoint, version 2.
+Mathlib commit fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+The final source replay uses the matched compiled dependencies. The signed analytic residue identifies the regular boundary of the same compact logarithmic lift, giving the cubic Tate property used by both endpoints.
+'MumfordUpstream.CubicWitnessFiniteAffineAmbient.witnessFilteredRegularPoleBoundary_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.MumfordSquare.exists_conductor_seven_gaussian_supports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mumford.MumfordSquare.exists_conductor_seven_exceptional_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+Declaration references inspected: 276061. Axioms: [propext, Classical.choice, Quot.sound].
+All transitive declaration references resolved.
+The loaded-module and source-module sets agreed for 476 Mumford, 3123 MumfordUpstream, and 10514 patched OAI modules.

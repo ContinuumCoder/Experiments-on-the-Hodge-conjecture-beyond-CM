@@ -1,3 +1,4 @@
+import MumfordUpstream.CurveProductSchemes
 import MumfordUpstream.BettiProductPairing
 import MumfordUpstream.NativeProjectiveProductCycles
 
@@ -75,10 +76,6 @@ private theorem cup_sum_pullbacks_exterior_zero (X Y : Variety) (p q : ℕ)
     apply castDegree_injective (nativeProduct X Y) (add_add_add_comm p q 0 2)
     simpa only [hb, TensorProduct.tmul_zero, map_zero, smul_zero] using hR
   rw [map_add, hzL, hzR, add_zero]
-
-def productOfCurves : {n : ℕ} → (Fin (n + 1) → Variety) → Variety
-  | 0, C => C 0
-  | n + 1, C => nativeProduct (C 0) (productOfCurves (n := n) (fun i => C i.succ))
 
 def curveProductDegreeTwo : {n : ℕ} → (C : Fin (n + 1) → Variety) →
     ((i : Fin (n + 1)) → (C i).rationalCohomology 2) → (productOfCurves C).rationalCohomology 2

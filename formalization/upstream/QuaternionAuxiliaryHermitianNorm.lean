@@ -1,5 +1,5 @@
 import MumfordUpstream.QuaternionAuxiliaryTraceBasis
-import MumfordUpstream.QuaternionPrimitivePeriodNormalization
+import MumfordUpstream.QuaternionAuxiliaryHermitianForm
 import Mathlib.LinearAlgebra.Basis.Prod
 
 /-! The split corestriction supplies the negative-determinant norm of

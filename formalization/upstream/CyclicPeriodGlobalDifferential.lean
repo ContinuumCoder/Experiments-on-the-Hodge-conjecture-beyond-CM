@@ -1,5 +1,5 @@
 import MumfordUpstream.CyclicPeriodNativeOverlap
-import MumfordUpstream.CubicProjectiveExteriorSections
+import MumfordUpstream.AlgebraicExteriorSections
 import OAI.AlgebraicGeometry.Quotients.FiniteDescent.SectionOverlap
 
 /-! The first eigenform as an actual global section on the cyclic period curve. -/

@@ -125,7 +125,7 @@ theorem compactPeriod_straightLift_circle_uniqueTime
     abs_of_nonneg s.down.property.1,Complex.norm_pow,hNorm] at hx
   rw [norm_mul,Complex.norm_real,Complex.norm_real,Real.norm_eq_abs,Real.norm_eq_abs,
     abs_of_nonneg t.down.property.1,Complex.norm_pow] at hy
-  exact ULift.ext s t (Subtype.ext (mul_right_cancel₀ (abs_ne_zero.mpr hσ) (hx.trans hy.symm)))
+  exact congrArg ULift.up (Subtype.ext (mul_right_cancel₀ (abs_ne_zero.mpr hσ) (hx.trans hy.symm)))
 
 #print axioms compactPeriod_straightLift_circle_uniqueTime
 

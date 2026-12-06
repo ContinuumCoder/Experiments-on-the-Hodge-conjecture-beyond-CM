@@ -48,7 +48,7 @@ private abbrev H (m : MarkedPeriod E) :=
 matching rotations, on the original projective product. -/
 def gaussianCompactWordAction (p : IncidenceIndex → ℂ) (hp : Function.Injective p)
     (d : ∀ i, End (gaussianEllipticFactor i).toOver) (g : OrderedRotations) :
-    End (P p hp).toOver :=
+    (P p hp).toOver ⟶ (P p hp).toOver :=
   curveProductPermutation (C p hp) (auxiliaryCubePermutation g.1)
       (auxiliaryCurvePermutation_preserves_factor (V p hp) gaussianEllipticFactor g.1) ≫
     curveProductMap (C p hp) (C p hp) (matchingRotationMaps p hp d (fun i => (g.2 i).val))
@@ -76,7 +76,7 @@ theorem gaussianCompactWordAction_fixed_on_range (p : IncidenceIndex → ℂ)
     (hPull : ∀ u, pullback f 1 (B.comparison u) = k • (e u).val)
     (q : ∀ i, (gaussianEllipticFactor i).toOver ⟶ R.abelianVariety.toOver)
     (d : ∀ i, End (gaussianEllipticFactor i).toOver)
-    (hRot : ∀ (i : Fin 2) (u : K), pullback (d i) 1 (pullback (q i) 1 (R.comparison u)) =
+    (hRot : ∀ (i : Fin 2) (u : K), pullback (d i).asHom 1 (pullback (q i) 1 (R.comparison u)) =
       pullback (q i) 1 (R.comparison (primitiveDeckRoot .gaussian * u)))
     {S : Type} [AddCommGroup S] [Module ℚ S]
     (T : S →ₗ[ℚ] (P p hp).rationalCohomology 5)

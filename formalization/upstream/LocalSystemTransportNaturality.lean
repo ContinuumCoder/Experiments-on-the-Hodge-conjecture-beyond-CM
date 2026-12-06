@@ -1,4 +1,5 @@
-import MumfordUpstream.FlatHilbertSurfaceTransport
+import MumfordUpstream.LocalSystemPathTransport
+import Mumford.LocalSystemKernel
 import Mathlib.Topology.Subpath
 import Mathlib.Topology.MetricSpace.Pseudo.Real
 

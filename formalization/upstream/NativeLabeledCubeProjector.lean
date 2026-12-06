@@ -49,7 +49,11 @@ private theorem baseChange_compose_masks {U : Type*} [AddCommGroup U] [Module �
       ((l.foldr (fun i T => (M i).comp T) LinearMap.id : Module.End ℚ U).baseChange ℂ) x =
         if ∀ i ∈ l, a i then x else 0 := by
     induction l with
-    | nil => simp [LinearMap.baseChange_id]
+    | nil =>
+      have hn : ∀ i ∈ ([] : List ι), a i := by
+        intro i hi
+        cases hi
+      rw [if_pos hn, List.foldr_nil, LinearMap.baseChange_id, LinearMap.id_apply]
     | cons i l ih =>
       rw [List.foldr_cons, LinearMap.baseChange_comp, LinearMap.comp_apply, ih]
       have he : (∀ j ∈ i :: l, a j) ↔ a i ∧ ∀ j ∈ l, a j := List.forall_mem_cons

@@ -1,4 +1,4 @@
-import MumfordUpstream.CyclicPeriodIntersectionCup
+import MumfordUpstream.CyclicPeriodNativeIntervalIntersection
 import Mathlib.LinearAlgebra.BilinearForm.TensorProduct
 
 /-! Disjoint supports under scalar extension of the compact curve

@@ -244,5 +244,68 @@ def cartierLogModuleIsoTwistedSheafifiedKernel (q : ℕ)
 #print axioms cartierLogModuleIsoSheafifiedKernel
 #print axioms cartierLogModuleIsoTwistedSheafifiedKernel
 
+/-- Cancelling a trivialized double-pole factor in the intrinsic
+comparison recovers the untwisted comparison of kernels. -/
+theorem cartierLogModuleIsoTwisted_cancel (q : ℕ)
+    (hI : Invertible.Scheme.Modules.IsInvertible (idealModule Z c))
+    (e : poleLine Z c ≅ 𝟙_ Z.left.Modules) :
+    let e₂ := (e ⊗ᵢ e) ≪≫ (ρ_ (𝟙_ Z.left.Modules))
+    let M := (sheafify Z).obj (kernel (conormalWedgePresheaf Z c q))
+    (cartierLogModuleIsoTwistedSheafifiedKernel Z c q hI).hom ≫
+      (((Iso.refl M) ⊗ᵢ e₂) ≪≫ (ρ_ M)).hom =
+    (cartierLogModuleIsoSheafifiedKernel Z c q hI e).hom := by
+  dsimp only
+  let P := poleLine Z c ⊗ poleLine Z c
+  let Q := idealModule Z c ⊗ idealModule Z c
+  let F := conormalWedgeSheaf Z c q
+  let w := conormalWedgePresheaf Z c q
+  let M := (sheafify Z).obj (kernel w)
+  let a := cartierLogDomainIso Z c q hI
+  let e₂ := (e ⊗ᵢ e) ≪≫ (ρ_ (𝟙_ Z.left.Modules))
+  let H := squaredEvaluationIso Z c hI
+  let R := (InvertibleTensorEquivalence.tensorLeftEquivalenceOfInverse P Q (β_ P Q ≪≫ H) H).changeFunctor
+    (BraidedCategory.tensorLeftIsoTensorRight P)
+  let A := cartierLogModuleIsoTwistedSheafifiedKernel Z c q hI
+  let B := cartierLogModuleIsoSheafifiedKernel Z c q hI e
+  let i : cartierLogModule Z c q hI ≅ kernel (R.functor.map F) :=
+    kernel.mapIso (cartierLogObstruction Z c q hI) _ a (Iso.refl _) (by
+      rw [Iso.refl_hom, Category.comp_id]
+      rfl)
+  let j : kernel F ≅ kernel ((sheafify Z).map w) :=
+    kernel.mapIso F _ (conormalTensorSheafIso Z c q) (Iso.refl _) (by
+      simp only [conormalWedgeSheaf, F, w, Iso.refl_hom, Category.comp_id])
+  let S := cancelTwistIso Z e₂ (idealModule Z c ⊗ exteriorModuleSheaf Z q)
+  let T := cancelTwistIso Z e₂ (conormalQuotientSheaf Z c (q+1))
+  let k : cartierLogModule Z c q hI ≅ kernel F :=
+    kernel.mapIso (cartierLogObstruction Z c q hI) F (a ≪≫ S) T (by
+      change (a.hom ≫ (F ▷ _)) ≫ T.hom = (a.hom ≫ S.hom) ≫ F
+      rw [Category.assoc, Category.assoc, cancelTwistIso_naturality])
+  let d := PreservesKernel.iso (sheafify Z) w
+  let f : M ⟶ idealModule Z c ⊗ exteriorModuleSheaf Z q :=
+    (sheafify Z).map (kernel.ι w) ≫ (conormalTensorSheafIso Z c q).inv
+  have hf : (j ≪≫ d.symm).hom ≫ f = kernel.ι F := by
+    change (j.hom ≫ d.inv) ≫ (sheafify Z).map (kernel.ι w) ≫
+      (conormalTensorSheafIso Z c q).inv = _
+    rw [Category.assoc, ← Category.assoc d.inv, PreservesKernel.iso_inv_ι]
+    have h : j.hom ≫ kernel.ι ((sheafify Z).map w) = kernel.ι F ≫ (conormalTensorSheafIso Z c q).hom := by
+      simp [j]
+    rw [← Category.assoc, h, Category.assoc, Iso.hom_inv_id, Category.comp_id]
+  have hA : A.hom ≫ (f ▷ P) = kernel.ι (cartierLogObstruction Z c q hI) ≫ a.hom := by
+    change ((i.hom ≫ (PreservesKernel.iso R.functor F).inv) ≫
+      R.functor.map (j ≪≫ d.symm).hom) ≫ R.functor.map f = _
+    rw [Category.assoc, ← R.functor.map_comp, hf, Category.assoc, PreservesKernel.iso_inv_ι]
+    change i.hom ≫ kernel.ι (R.functor.map F) = _
+    simp [i]
+  have hB : B.hom ≫ f = kernel.ι (cartierLogObstruction Z c q hI) ≫ a.hom ≫ S.hom := by
+    change (k.hom ≫ (j ≪≫ d.symm).hom) ≫ f = _
+    rw [Category.assoc,hf]
+    simp [k]
+  have : Mono f := by dsimp only [f]; infer_instance
+  apply (cancel_mono f).mp
+  change (A.hom ≫ (cancelTwistIso Z e₂ M).hom) ≫ f = B.hom ≫ f
+  rw [Category.assoc, ← cancelTwistIso_naturality Z e₂ f, ← Category.assoc, hA, hB, Category.assoc]
+
+#print axioms cartierLogModuleIsoTwisted_cancel
+
 end
 end MumfordUpstream.AlgebraicExteriorModuleSheaf

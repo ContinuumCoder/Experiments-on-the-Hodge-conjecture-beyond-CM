@@ -140,7 +140,7 @@ kernel by correcting its restriction to the marked total space. -/
 theorem gaussianTrace_odd_le_of_markedCorrections
     (hp : Function.Injective p) (G : GaussianEquivariantTraceGraph p hp Y)
     (D : CompactSNCBoundary Y.W Y.openChart) (V : GaussianVerticalCover Y g)
-    (moving : GeometricConiveauPullback) (localization : ProjectiveBoundaryLocalizationDegreeFive)
+    (moving : GeometricConiveauPullbackInDegreeFive) (localization : ProjectiveBoundaryLocalizationDegreeFive)
     (proj adjoint : Module.End ℚ ((gaussianCompactBettiProduct p hp).rationalCohomology 5))
     (hAdj : ∀ a c, pairing _ 5 5 G.productDimension (proj a) c =
       pairing _ 5 5 G.productDimension a (adjoint c))

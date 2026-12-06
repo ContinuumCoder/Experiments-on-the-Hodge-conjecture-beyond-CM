@@ -88,23 +88,26 @@ theorem quarticRotation_finitePoint (s : compactCurve .E_g ≅ compactCurve .E_g
 private theorem power_map_finitePoint (b : AuxiliaryCurve) (d : End (compactOver b))
     (a c : ℂ)
     (h : ∀ z : FinitePoint b, ∃ w : FinitePoint b, w.val = (a*z.val.1,c*z.val.2) ∧
-      schemeComplexPoints.map d (finitePointInclusion b z) = finitePointInclusion b w)
+      schemeComplexPoints.map d.asHom (finitePointInclusion b z) = finitePointInclusion b w)
     (z : FinitePoint b) (n : ℕ) :
     ∃ w : FinitePoint b, w.val = (a^n*z.val.1,c^n*z.val.2) ∧
-      schemeComplexPoints.map (d^n) (finitePointInclusion b z) = finitePointInclusion b w := by
+      schemeComplexPoints.map (d^n).asHom (finitePointInclusion b z) = finitePointInclusion b w := by
   induction n with
   | zero =>
     refine ⟨z,by simp,?_⟩
-    change (finitePointInclusion b z) ≫ d^0 = _
-    rw [pow_zero, End.one_def, Category.comp_id]
+    change (finitePointInclusion b z) ≫ (d^0).asHom = _
+    rw [pow_zero]
+    exact Category.comp_id _
   | succ n ih =>
     obtain ⟨w,hValue,hMap⟩ := ih
     obtain ⟨v,hValue',hMap'⟩ := h w
     refine ⟨v,?_,?_⟩
     · rw [hValue',hValue,pow_succ',pow_succ',mul_assoc,mul_assoc]
-    · change (finitePointInclusion b z) ≫ d^(n+1) = _
-      rw [pow_succ',End.mul_def,← Category.assoc]
-      change schemeComplexPoints.map d (schemeComplexPoints.map (d^n) (finitePointInclusion b z)) = _
+    · change (finitePointInclusion b z) ≫ (d^(n+1)).asHom = _
+      rw [pow_succ']
+      change (finitePointInclusion b z) ≫ (d^n).asHom ≫ d.asHom = _
+      rw [← Category.assoc]
+      change schemeComplexPoints.map d.asHom (schemeComplexPoints.map (d^n).asHom (finitePointInclusion b z)) = _
       rw [hMap,hMap']
 
 theorem ellipticRotation_power_finitePoint (t : compactCurve .E₀ ≅ compactCurve .E₀)
@@ -113,10 +116,10 @@ theorem ellipticRotation_power_finitePoint (t : compactCurve .E₀ ≅ compactCu
       Spec.map (CommRingCat.ofHom ellipticAffineRotation.toRingHom) ≫
         (ellipticChartInclusion false).left)
     (z : FinitePoint .E₀) (n : ℕ) :
-    let d : End (compactOver .E₀) := Over.homMk t.hom ht
+    let d : End (compactOver .E₀) := End.of (Over.homMk t.hom ht)
     let r : End (compactOver .E₀) := d^n
     ∃ w : FinitePoint .E₀, w.val = ((-1)^n*z.val.1,(-Complex.I)^n*z.val.2) ∧
-      schemeComplexPoints.map r
+      schemeComplexPoints.map r.asHom
         (finitePointInclusion .E₀ z) = finitePointInclusion .E₀ w := by
   apply power_map_finitePoint .E₀ _ (-1) (-Complex.I) _ z n
   intro x
@@ -127,10 +130,10 @@ theorem quarticRotation_power_finitePoint (s : compactCurve .E_g ≅ compactCurv
     (hGeneric : compactAuxiliaryGenericPoint .E_g ≫ s.hom =
       Spec.map (CommRingCat.ofHom gaussianAuxiliaryQuarticDeck.toRingHom) ≫ compactAuxiliaryGenericPoint .E_g)
     (z : FinitePoint .E_g) (n : ℕ) :
-    let d : End (compactOver .E_g) := Over.homMk s.hom hs
+    let d : End (compactOver .E_g) := End.of (Over.homMk s.hom hs)
     let r : End (compactOver .E_g) := d^n
     ∃ w : FinitePoint .E_g, w.val = (z.val.1,(-Complex.I)^n*z.val.2) ∧
-      schemeComplexPoints.map r
+      schemeComplexPoints.map r.asHom
         (finitePointInclusion .E_g z) = finitePointInclusion .E_g w := by
   have h₁ (x : FinitePoint .E_g) : ∃ y : FinitePoint .E_g,
       y.val = ((1:ℂ)*x.val.1,-Complex.I*x.val.2) ∧
@@ -138,7 +141,7 @@ theorem quarticRotation_power_finitePoint (s : compactCurve .E_g ≅ compactCurv
         finitePointInclusion .E_g y := by
     simpa only [one_mul] using quarticRotation_finitePoint s hs hGeneric x
   simpa only [one_pow,one_mul] using
-    power_map_finitePoint .E_g (Over.homMk s.hom hs) 1 (-Complex.I) h₁ z n
+    power_map_finitePoint .E_g (End.of (Over.homMk s.hom hs)) 1 (-Complex.I) h₁ z n
 
 #print axioms ellipticRotation_finitePoint
 #print axioms quarticRotation_finitePoint

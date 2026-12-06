@@ -1,5 +1,6 @@
 import MumfordUpstream.MumfordHodgeGroupAction
 import Mumford.RankOneTorusContraction
+import Mathlib.Topology.Algebra.MvPolynomial
 
 /-! # Applying the torus contraction in the actual rational Hodge group -/
 
@@ -28,6 +29,7 @@ private theorem repr_change_coordinate (b : Basis (α × FactorWord) ℂ (Comple
   have h := congrArg (fun v => B.repr v i) (b.sum_repr v)
   simpa only [map_sum, map_smul, Finsupp.finsetSum_apply, Finsupp.smul_apply, smul_eq_mul] using h.symm
 
+omit [Fintype ι] [LinearOrder ι] in
 private theorem continuous_factorwise_coordinate (b : Basis (α × FactorWord) ℂ (Complexification U))
     (B : Basis ι ℂ (Complexification U)) (i j : ι) :
     Continuous (fun A : TupleMatrix => endomorphismMatrix B (factorwiseAction b A) i j) := by
@@ -51,17 +53,18 @@ private theorem continuous_factorwise_coordinate (b : Basis (α × FactorWord) �
   exact continuous_finsetProd _ fun l _ => (continuous_apply (y l)).comp
     ((continuous_apply (s.2 l)).comp (continuous_apply l))
 
+omit [Fintype ι] [LinearOrder ι] in
 private theorem continuous_polynomial_in_factorwise_coordinates
     (b : Basis (α × FactorWord) ℂ (Complexification U)) (B : Basis ι ℂ (Complexification U))
     (f : MvPolynomial (ι × ι) ℚ) :
     Continuous fun A : TupleMatrix => MvPolynomial.eval₂Hom (algebraMap ℚ ℂ)
       (fun ij => endomorphismMatrix B (factorwiseAction b A) ij.1 ij.2) f := by
-  induction f using MvPolynomial.induction_on with
-  | C c => simp only [MvPolynomial.eval₂Hom_C]; exact continuous_const
-  | add f g hf hg => simp only [map_add]; exact hf.add hg
-  | mul_X f ij hf =>
-    simp only [map_mul, MvPolynomial.eval₂Hom_X']
-    exact hf.mul (continuous_factorwise_coordinate b B ij.1 ij.2)
+  let coordinates (A : TupleMatrix) (ij : ι × ι) :=
+    endomorphismMatrix B (factorwiseAction b A) ij.1 ij.2
+  have hcoordinates : Continuous coordinates :=
+    continuous_pi fun ij => continuous_factorwise_coordinate b B ij.1 ij.2
+  have heval := (MvPolynomial.continuous_eval (MvPolynomial.map (algebraMap ℚ ℂ) f)).comp hcoordinates
+  simpa only [Function.comp_def, MvPolynomial.eval_map, MvPolynomial.coe_eval₂Hom, coordinates] using heval
 
 /-- The actual split tensor preimage is closed in the entrywise topology
 on three matrix factors. Its equations are the determinants and the

@@ -1,5 +1,5 @@
 import MumfordUpstream.QuaternionCMConjugation
-import MumfordUpstream.QuadraticCompanionDivisor
+import MumfordUpstream.QuadraticCompanionType
 import MumfordUpstream.QuaternionPeriodInput
 
 /-! The auxiliary marked period from the field embeddings and the split

@@ -1,6 +1,7 @@
 import MumfordUpstream.HilbertComponentPaths
 import MumfordUpstream.GaussianSurfaceCoversFromHilbert
-import MumfordUpstream.GaussianMarkedGraphSupport
+import MumfordUpstream.ComplexPointPullback
+import MumfordUpstream.GaussianRestrictedSchemePoints
 
 /-! Every analytic sheet of a completed Hilbert cover comes from the
 original algebraic multisection and hence from its chosen Hilbert

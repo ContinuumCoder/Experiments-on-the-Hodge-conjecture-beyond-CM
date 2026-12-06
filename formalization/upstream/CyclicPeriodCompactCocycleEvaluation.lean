@@ -64,8 +64,12 @@ private theorem CoverPeriodWord.singularCocycle_evaluation_one
   induction W with
   | nil x => simp [CoverPeriodWord.singularChain,CoverPeriodWord.integralOne]
   | segment P => exact P.singularCocycle_evaluation j c (fun _ => 1) (fun _ _ => differentiableAt_const _) hLocal
-  | append P Q hP hQ => simp [CoverPeriodWord.singularChain,CoverPeriodWord.integralOne,hP,hQ]
-  | reverse P hP => simp [CoverPeriodWord.singularChain,CoverPeriodWord.integralOne,hP]
+  | append P Q hP hQ =>
+    simp only [CoverPeriodWord.singularChain, CoverPeriodWord.integralOne, map_add]
+    exact congrArg₂ (· + ·) hP hQ
+  | reverse P hP =>
+    simp only [CoverPeriodWord.singularChain, CoverPeriodWord.integralOne, map_neg]
+    exact congrArg Neg.neg hP
 
 /-- The chart restriction comparison identifies the native Betti pairing
 on the exact closed word with the first-eigenform period used in the ratios.

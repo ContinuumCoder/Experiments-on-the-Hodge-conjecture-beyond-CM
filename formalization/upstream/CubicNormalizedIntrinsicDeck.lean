@@ -44,14 +44,19 @@ set_option maxHeartbeats 1300000
 private abbrev C := ModuleCat.{0} ℚ
 private abbrev Ab := AddCommGrpCat.{0}
 private abbrev AS (T : TopCat.{0}) := T.Sheaf Ab
-private abbrev X := ambientTop
+private abbrev X : TopCat.{0} := ambientTop
 private abbrev U := ambientRegularOpen
-private abbrev W := ambientRegularTop
-private abbrev Z := compactWitnessTop
+private abbrev W : TopCat.{0} := ambientRegularTop
+private abbrev Z : TopCat.{0} := compactWitnessTop
 private abbrev E : X ≅ X := TopCat.isoOfHomeo ambientSignHomeomorphism
 private abbrev EW : W ≅ W := TopCat.isoOfHomeo ambientRegularSignHomeomorphism
 local instance qDerived (T : TopCat.{0}) : HasDerivedCategory (RationalSheaves T) := HasDerivedCategory.standard _
 local instance aDerived (T : TopCat.{0}) : HasDerivedCategory (AS T) := HasDerivedCategory.standard _
+local instance ambientRationalDerived : HasDerivedCategory (RationalSheaves X) := HasDerivedCategory.standard _
+local instance regularRationalDerived : HasDerivedCategory (RationalSheaves W) := HasDerivedCategory.standard _
+local instance closedRationalDerived : HasDerivedCategory (RationalSheaves Z) := HasDerivedCategory.standard _
+local instance ambientAdditiveDerived : HasDerivedCategory (AS X) := HasDerivedCategory.standard _
+local instance regularAdditiveDerived : HasDerivedCategory (AS W) := HasDerivedCategory.standard _
 local instance qSheafify (T : TopCat.{0}) : HasSheafify (Opens.grothendieckTopology T) C := by
   have : PreservesFilteredColimitsOfSize.{0, 0} (forget C) := preservesFilteredColimitsOfSize_of_univLE.{0, 0, 0, 0} _
   exact HasSheafify.mk' _ _ (plusPlusAdjunction _ _)
@@ -66,6 +71,10 @@ private abbrev V := rationalSheafForget X
 private abbrev VW := rationalSheafForget W
 local instance pAdd : P.Additive where map_add := by intros; rfl
 local instance rAdd : R.Additive := OpenRestriction.TopCat.openSheafRestriction_additive X U
+local instance vAdd : V.Additive := rationalSheafForgetAdditive X
+local instance vwAdd : VW.Additive := rationalSheafForgetAdditive W
+local instance rLimits : PreservesFiniteLimits R := OpenRestriction.TopCat.openSheafRestriction_preservesFiniteLimits X U
+local instance rColimits : PreservesFiniteColimits R := OpenRestriction.TopCat.openSheafRestriction_preservesFiniteColimits X U
 local instance pEquiv : P.IsEquivalence :=
   (CategoryTheory.Equivalence.mk P (TopCat.Sheaf.pushforward Ab E.inv)
     (eqToIso (congrArg (TopCat.Sheaf.pushforward Ab) E.hom_inv_id.symm))
@@ -135,7 +144,9 @@ private def orientedRegularComparison : HR.obj S ≅ HR.obj D :=
   let d := h.app D ≪≫ R.mapIso cD ≪≫ coeffOpenIso.app L
   e ≪≫ VW.mapIso quotientComparison ≪≫ d.symm
 
-private def existingShiftedComparison : S ≅ D := by
+/-- The oriented support comparison in the same shift convention as the
+intrinsic relative realization. -/
+def compactShiftedOrientedSupportIso : S ≅ D := by
   let J₀ := derivedRationalPushforward f
   let G := V.rightDerivedFunctorPlus
   exact compactCubicOrientedAdditiveDeligneIso ≪≫ G.mapIso ((J₀.commShiftIso (-2 : ℤ)).app compactWitnessDeligneComplex) ≪≫
@@ -143,7 +154,7 @@ private def existingShiftedComparison : S ≅ D := by
 
 /-- The specified oriented comparison with the shifted closed intrinsic Deligne image. -/
 def compactNormalizedIntrinsicSupportIso : S ≅ D :=
-  compactSupportComparisonNormalized existingShiftedComparison orientedRegularComparison
+  compactSupportComparisonNormalized compactShiftedOrientedSupportIso orientedRegularComparison
 
 private theorem regularOrientation_square :
     R.map p ≫ R.map (H.map compactNormalizedIntrinsicSupportIso.hom) = R.map q := by
@@ -154,7 +165,7 @@ private theorem regularOrientation_square :
   let e := compactNormalizedIntrinsicSupportIso.hom
   let d := quotientComparison.hom
   have h₀ : HR.map e = orientedRegularComparison.hom :=
-    compactSupportComparisonNormalized_homology existingShiftedComparison orientedRegularComparison
+    compactSupportComparisonNormalized_homology compactShiftedOrientedSupportIso orientedRegularComparison
   have h₁ : F.map (H.map e) ≫ F.map cD.hom ≫ η.app L = F.map cS.hom ≫ η.app N ≫ G.map d := by
     apply (cancel_epi (h.app S)).mp
     have he : HR.map e ≫ h.app D = h.app S ≫ F.map (H.map e) := h.naturality e
@@ -234,7 +245,7 @@ theorem compactIntrinsicSupport_hom_eq_of_regular_orientation
   let T := compactCubicAdditiveSupportModel
   let e := compactNormalizedIntrinsicSupportIso
   let i : S ⟶ T := (t.truncLEι 5).app T
-  let η := (derivedExactCohomologyNatIso R 2).hom
+  let η : HR ≅ H ⋙ R := derivedExactCohomologyNatIso R 2
   let : Epi (R.map p) := regularOrientation_epi
   let : Epi (R.map q) := regularOrientation_square ▸
     (show Epi (R.map p ≫ R.map (H.map e.hom)) from inferInstance)
@@ -245,9 +256,12 @@ theorem compactIntrinsicSupport_hom_eq_of_regular_orientation
     (cancel_epi (R.map q)).1 (hf.trans hn.symm)
   apply compactCubicSupport_hom_ext_of_regularH2 e
   change HR.map f = HR.map (e.inv ≫ i)
-  apply (cancel_mono (η.app T)).1
-  exact (η.naturality f).trans ((congrArg (η.app D ≫ ·) h).trans
-    (η.naturality (e.inv ≫ i)).symm)
+  let u := (η.app T).hom
+  let : IsIso u := (η.app T).isIso_hom
+  let : Mono u := inferInstance
+  apply (cancel_mono u).1
+  exact (η.hom.naturality f).trans ((congrArg ((η.app D).hom ≫ ·) h).trans
+    (η.hom.naturality (e.inv ≫ i)).symm)
 
 private abbrev additiveStalk (x : W) :=
   sheafToPresheaf (Opens.grothendieckTopology W) Ab ⋙ TopCat.Presheaf.stalkFunctor Ab x

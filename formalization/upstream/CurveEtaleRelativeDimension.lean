@@ -52,6 +52,8 @@ theorem compactEtaleOpen_dimension {U : CS} [IsIntegral U.left] {R X : Variety}
     {V : X.toOver.left.Opens} (j : U ⟶ R.toOver) [IsOpenImmersion j.left]
     (u : U ⟶ openSchemeOver X.toOver V) [Etale u.left] [IsFinite u.left] :
     R.complexDimension = X.complexDimension := by
+  let : IsIntegral X.toOver.left := X.property
+  let : IsIntegral R.toOver.left := R.property
   let f := u ≫ openSchemeInclusion X.toOver V
   let : Etale f.left := inferInstanceAs (Etale (u.left ≫ V.ι))
   let : LocallyQuasiFinite f.left := inferInstanceAs (LocallyQuasiFinite (u.left ≫ V.ι))

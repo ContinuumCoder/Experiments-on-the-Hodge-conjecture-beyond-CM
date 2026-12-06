@@ -1,3 +1,4 @@
+import MumfordUpstream.AuxiliaryCurveFactors
 import MumfordUpstream.GaussianEllipticCompanionHodge
 import MumfordUpstream.GaussianAuxiliaryEllipticModels
 import MumfordUpstream.AlbaneseH1Product
@@ -96,17 +97,13 @@ theorem exists_gaussianEllipticCompanionMap_with_rotation (σ : K →ₐ[ℚ] �
       eK (primitiveDeckRoot .gaussian * u) at he
     rw [hAll,hAll,R.comparison.symm_apply_apply,R.comparison.symm_apply_apply,map_smul,he]
 
-/-- The native elliptic factors used in the Gaussian fivefold. -/
-def gaussianEllipticFactor : Fin 2 → Variety :=
-  Fin.cases (compactAuxiliaryVariety .E₀) (fun _ => compactAuxiliaryVariety .E_g)
-
 def gaussianEllipticMatchingActions
     (t : compactCurve .E₀ ≅ compactCurve .E₀)
     (ht : t.hom ≫ compactStructureMap .E₀ = compactStructureMap .E₀)
     (s : compactCurve .E_g ≅ compactCurve .E_g)
     (hs : s.hom ≫ compactStructureMap .E_g = compactStructureMap .E_g) :
     ∀ i, End (gaussianEllipticFactor i).toOver :=
-  Fin.cases (Over.homMk t.hom ht) (fun _ => Over.homMk s.hom hs)
+  Fin.cases (End.of (Over.homMk t.hom ht)) (fun _ => End.of (Over.homMk s.hom hs))
 
 /-- The specified common CM companion is reached from each original
 compact Gaussian elliptic factor by a proper map of positive generic
@@ -209,7 +206,7 @@ structure GaussianEllipticCompanionData (σ : K →ₐ[ℚ] ℂ)
   dominates : ∀ i, (map i).left (genericPoint (gaussianEllipticFactor i).carrier) =
     genericPoint R.abelianVariety.variety.carrier
   positiveDegree : ∀ i, (map i).left.residueDegree (genericPoint (gaussianEllipticFactor i).carrier) ≠ 0
-  rotation_pullback : ∀ i u, pullback (gaussianEllipticMatchingActions ordinary ordinary_over quartic quartic_over i) 1
+  rotation_pullback : ∀ i u, pullback (gaussianEllipticMatchingActions ordinary ordinary_over quartic quartic_over i).asHom 1
     (pullback (map i) 1 (R.comparison u)) = pullback (map i) 1 (R.comparison (primitiveDeckRoot .gaussian * u))
 
 theorem exists_gaussianEllipticCompanionData (σ : K →ₐ[ℚ] ℂ)
@@ -269,32 +266,34 @@ Betti character to the corresponding power. -/
 theorem markedGaussianEllipticPullback_power_character (σ : K →ₐ[ℚ] ℂ)
     (R : CMKnownResults.CM.HodgeRealization (Companion σ))
     (X : Variety) (q : X.toOver ⟶ R.abelianVariety.toOver) (d : End X.toOver)
-    (hRot : ∀ u : K, pullback d 1 (pullback q 1 (R.comparison u)) =
+    (hRot : ∀ u : K, pullback d.asHom 1 (pullback q 1 (R.comparison u)) =
       pullback q 1 (R.comparison (primitiveDeckRoot .gaussian * u))) (i : Fin 2) (n : ℕ) :
     let r : End X.toOver := d^n
     let v := (pullback q 1).baseChange ℂ
       (markedEllipticEigenvector
         (Mumford.QuadraticCompanion.chosenType (primitiveDeckField_finrank .gaussian) σ) R σ i)
-    (pullback r 1).baseChange ℂ v =
+    (pullback r.asHom 1).baseChange ℂ v =
       (twoEllipticEmbeddings σ i (primitiveDeckRoot .gaussian))^n • v := by
   let v := (pullback q 1).baseChange ℂ
     (markedEllipticEigenvector
       (Mumford.QuadraticCompanion.chosenType (primitiveDeckField_finrank .gaussian) σ) R σ i)
   let a := twoEllipticEmbeddings σ i (primitiveDeckRoot .gaussian)
-  have hEigen : (pullback d 1).baseChange ℂ v = a • v :=
-    markedGaussianEllipticPullback_character σ R X q d hRot i
-  change (pullback (d^n : End X.toOver) 1).baseChange ℂ v = a^n • v
+  have hEigen : (pullback d.asHom 1).baseChange ℂ v = a • v :=
+    markedGaussianEllipticPullback_character σ R X q d.asHom hRot i
+  change (pullback (d^n).asHom 1).baseChange ℂ v = a^n • v
   induction n with
   | zero =>
     have hId : pullback (𝟙 X.toOver) 1 = LinearMap.id := by
       let F := OAI.AlgebraicGeometry.Betti.Scheme.schemeBettiFunctor (ModuleCat.of ℚ ℚ) 1
       exact congrArg ModuleCat.Hom.hom (F.map_id (Opposite.op X.toOver))
-    rw [pow_zero,End.one_def,hId,LinearMap.baseChange_id,LinearMap.id_apply,pow_zero,one_smul]
+    rw [pow_zero]
+    change (pullback (𝟙 X.toOver) 1).baseChange ℂ v = a^0 • v
+    rw [hId,LinearMap.baseChange_id,LinearMap.id_apply,pow_zero,one_smul]
   | succ n ih =>
-    have hComp : pullback (d^(n+1) : End X.toOver) 1 =
-        (pullback d 1).comp (pullback (d^n : End X.toOver) 1) := by
-      rw [pow_succ,End.mul_def]
-      exact LinearMap.ext (fun x => (pullback_comp_eval d (d^n : End X.toOver) 1 x).symm)
+    have hComp : pullback (d^(n+1)).asHom 1 =
+        (pullback d.asHom 1).comp (pullback (d^n).asHom 1) := by
+      rw [pow_succ]
+      exact LinearMap.ext (fun x => (pullback_comp_eval d.asHom (d^n).asHom 1 x).symm)
     rw [hComp,LinearMap.baseChange_comp,LinearMap.comp_apply,ih,map_smul,hEigen,smul_smul,pow_succ]
 
 #print axioms exists_gaussianEllipticCompanionMaps

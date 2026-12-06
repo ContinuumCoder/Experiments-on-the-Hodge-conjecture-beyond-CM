@@ -1,5 +1,6 @@
 import MumfordUpstream.CubicRelativePointSigns
 import MumfordUpstream.RelativeBettiCoefficientExtension
+import MumfordUpstream.RelativeCochainCoefficientExtension
 
 /-! # Scalar extension of the actual two relative cohomology germs -/
 
@@ -124,7 +125,40 @@ theorem compactRelativeComplexPointGerm_zero_of_scalarExtension (i : Fin 2)
     rw [LinearMap.baseChange_tmul]
     exact complexGerm_tmul_zero i 6 a x.val (hV x.val x.property)
 
+/-- The same point-germ vanishing holds for scalar extension through the
+literal relative cochain inclusion. -/
+theorem compactRelativeComplexPointGerm_zero_of_cochainExtension (i : Fin 2)
+    (V : Submodule ℚ (relativeSingularCohomology (ModuleCat.of ℚ ℚ) X O 6))
+    (hV : ∀ v ∈ V, compactRelativePointGerm i 6 v = 0)
+    (v : ℂ ⊗[ℚ] V) :
+    compactRelativeComplexPointGerm i 6 (relativeCochainCoefficientExtension X O 6
+      (V.subtype.baseChange ℂ v)) = 0 := by
+  induction v using TensorProduct.induction_on with
+  | zero => simp only [map_zero]
+  | add v w hv hw => simp only [map_add,hv,hw,add_zero]
+  | tmul a x =>
+    rw [LinearMap.baseChange_tmul]
+    obtain ⟨W,hW,f,hf⟩ := rationalGerm_zero_neighborhood i 6 x.val (hV x.val x.property)
+    let s := compactWitnessAmbientSingularPoint i
+    let z := (top ℂ 6).inv (relativeCochainCoefficientExtension X O 6 (a ⊗ₜ[ℚ] x.val))
+    apply germ_zero_of_zero_restriction (Y := X) (K := ℂ) (P ℂ 6) s z hW f
+    have ht : z = relativeCochainCoefficientExtension (TopCat.of (⊤ : Opens X))
+        (relativeOpenSubspace O ⊤) 6 (a ⊗ₜ[ℚ] (top ℚ 6).inv x.val) := by
+      have h := relativeCochainCoefficientExtension_pullback (Opens.inclusionTopIso X).hom
+        (U := relativeOpenSubspace O ⊤) (V := O) (fun _ hx => hx) 6 (a ⊗ₜ[ℚ] x.val)
+      rw [LinearMap.baseChange_tmul] at h
+      exact h
+    have hG := relativeCochainCoefficientExtension_pullback ((Opens.toTopCat X).map f)
+      (U := relativeOpenSubspace O W) (V := relativeOpenSubspace O ⊤) (fun _ hx => hx) 6
+      (a ⊗ₜ[ℚ] (top ℚ 6).inv x.val)
+    change (P ℂ 6).map f.op (relativeCochainCoefficientExtension _ _ 6
+      (a ⊗ₜ[ℚ] (top ℚ 6).inv x.val)) =
+        relativeCochainCoefficientExtension _ _ 6 (((P ℚ 6).map f.op).hom.baseChange ℂ
+          (a ⊗ₜ[ℚ] (top ℚ 6).inv x.val)) at hG
+    rw [ht,hG,LinearMap.baseChange_tmul,hf,TensorProduct.tmul_zero,map_zero]
+
 #print axioms compactRelativeComplexPointGerm_zero_of_scalarExtension
+#print axioms compactRelativeComplexPointGerm_zero_of_cochainExtension
 
 end
 

@@ -28,9 +28,9 @@ theorem coefficientOrderedSlotCup_permutation {A : AbelianVariety} {H : HodgeOne
     coefficientOrderedSlotCup K A.variety r (v ∘ π) =
       π.sign • coefficientOrderedSlotCup K A.variety r v := by
   let : FiniteDimensional ℚ (A.variety.rationalCohomology 1) := H.finiteDimensional
+  have hPerm := (exteriorPower.ιMulti K r).map_perm v π
   rw [coefficientOrderedSlotCup_eq_exterior K C, coefficientOrderedSlotCup_eq_exterior K C,
-    (exteriorPower.ιMulti K r).map_perm, Units.smul_def, map_zsmul, map_zsmul]
-  rfl
+    hPerm, Units.smul_def, map_zsmul, map_zsmul] <;> rfl
 
 /-- The native scheme map permuting factors within blocks of identical
 abelian varieties. -/

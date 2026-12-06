@@ -58,7 +58,8 @@ theorem compactElliptic_readForm_smul (a : ℂ) (v : Γ(EllipticOneForms, ⊤)) 
   intro i
   let U := ellipticChartOpen i
   let t : op (⊤ : X.Opens) ⟶ op U := (homOfLE le_top).op
-  let vU := EllipticOneForms.val.map t v
+  let : Module Γ(X,U) Γ(EllipticOneForms,U) := (EllipticOneForms.val.obj (op U)).isModule
+  let vU : Γ(EllipticOneForms,U) := EllipticOneForms.val.map t v
   have hR : (X.ringCatSheaf.obj.map t) (algebraMap ℂ (R ⊤) a) = algebraMap ℂ (R U) a :=
     ((sectionAlgebras ℂ S).map t).hom.commutes a
   have hN (w : Γ(EllipticOneForms, ⊤)) :
@@ -66,9 +67,15 @@ theorem compactElliptic_readForm_smul (a : ℂ) (v : Γ(EllipticOneForms, ⊤)) 
     ConcreteCategory.congr_hom (g.naturality t).symm w
   change L.obj.map t (readForm ⊤ ((show Γ(X,⊤) from algebraMap ℂ (R ⊤) a) • v)) =
     L.obj.map t (a • readForm ⊤ v)
-  rw [map_smul (L.obj.map t).hom,hN,hN,PresheafOfModules.map_smul]
-  exact (congrArg (fun r : Γ(X,U) => readForm U (r • vU)) hR).trans
-    (forget_smul_on_chart i a vU)
+  rw [map_smul (L.obj.map t).hom,hN,hN]
+  let scalar (b : Γ(X,U)) : Γ(EllipticOneForms,U) := b • vU
+  let r : Γ(X,U) := (X.ringCatSheaf.obj.map t) (algebraMap ℂ (R ⊤) a)
+  have hp : EllipticOneForms.val.map t ((show Γ(X,⊤) from algebraMap ℂ (R ⊤) a) • v) =
+      scalar r :=
+    PresheafOfModules.map_smul EllipticOneForms.val t (algebraMap ℂ (R ⊤) a) v
+  exact (congrArg (readForm U) hp).trans
+    ((congrArg (fun b : Γ(X,U) => readForm U (scalar b)) hR).trans
+      (forget_smul_on_chart i a vU))
 
 private def globalSectionMap (e : SheafOfModules.unit X.ringCatSheaf ≅ EllipticOneForms) :
     ℂ →ₗ[ℂ] L.obj.obj (op ⊤) where

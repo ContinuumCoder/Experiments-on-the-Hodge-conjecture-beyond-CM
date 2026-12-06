@@ -287,6 +287,108 @@ def affineLogNumeratorSectionEquiv [Module.Free A Ω[A⁄ℂ]]
       rw [map_smul,map_smul]
   } (affineLogNumeratorSection_bijective A q t ht)
 
+/-- The numerator identification is linear over the actual affine
+coordinate ring, with the scalar action of the tilde adjunction. -/
+def affineLogNumeratorSpecSectionsIso [Module.Free A Ω[A⁄ℂ]]
+    (q : ℕ) (t : A) (ht : IsRegular t) :
+    ModuleCat.of A (logNumeratorLattice (K := ℂ) q t) ≅
+      moduleSpecΓFunctor.obj (affineCartierLogModule A q t ht) := by
+  let T : (X A).affineOpens := ⟨⊤,isAffineOpen_top _⟩
+  have ht₀ : IsRegular (algebraMap A Γ(X A,⊤) t) := by
+    rw [affineCoordinateMap_top A]
+    exact OAI.AlgebraicGeometry.Divisors.LineBundles.RegularRingEquiv.BundleCycles.regular_ringEquiv
+      (Scheme.ΓSpecIso (.of A)).commRingCatIsoToRingEquiv.symm t ht
+  let z := affineConormalCoordinateMap A q t T ht₀
+  let z₀ (w : logNumeratorLattice (K := ℂ) q t) : (F A q t).obj (op ⊤) := z w
+  let e := affineCartierLogModuleIsoSheafifiedKernel A q t ht
+  let u := Module.SheafificationUnit.unit ℂ (Z A) (F A q t) (op ⊤)
+  let D := moduleSpecΓFunctor.obj (affineCartierLogModule A q t ht)
+  let f : logNumeratorLattice (K := ℂ) q t →ₗ[A] D := {
+    toFun := fun w => e.inv.val.app (op ⊤) (u (z₀ w))
+    map_add' w v := by simp only [z₀,map_add]
+    map_smul' a w := by
+      let s : Γ(X A,⊤) := algebraMap A Γ(X A,⊤) a
+      let H := (Scheme.ΓSpecIso (.of A)).inv ≫ (X A).presheaf.map
+        ((⊤ : (X A).Opens).leTop).op
+      change e.inv.val.app (op ⊤) (u (z₀ (a • w))) =
+        H.hom a • e.inv.val.app (op ⊤) (u (z₀ w))
+      have hz : z₀ (a • w) = s • z₀ w := z.map_smul a w
+      have hs : s = H.hom a := by
+        change (algebraMap A Γ(X A,⊤)) a = H.hom a
+        rw [affineCoordinateMap_top A]
+        have hh : (X A).presheaf.map ((⊤ : (X A).Opens).leTop).op = 𝟙 _ := by
+          rw [Subsingleton.elim ((⊤ : (X A).Opens).leTop).op (𝟙 (op (⊤ : (X A).Opens)))]
+          exact (X A).presheaf.map_id _
+        dsimp only [H]
+        rw [hh,Category.comp_id]
+      rw [hz,map_smul,map_smul,hs]
+    }
+  have hE : Function.Bijective (e.inv.val.app (op ⊤)) :=
+    Function.bijective_iff_has_inverse.mpr ⟨e.hom.val.app (op ⊤),
+      fun x => congrArg (fun f => f.val.app (op ⊤) x) e.inv_hom_id,
+      fun x => congrArg (fun f => f.val.app (op ⊤) x) e.hom_inv_id⟩
+  let : IsIso u := affineConormalKernelSheafificationUnit_isIso A q t ht
+  exact (LinearEquiv.ofBijective f (hE.comp ((ConcreteCategory.bijective_of_isIso u).comp
+    (affineConormalCoordinateMap_top_bijective A q t ht₀)))).toModuleIso
+
+private theorem logNumerator_ofEq_val {q : ℕ} {s t : A} (h : s = t)
+    (w : (logNumeratorLattice (K := ℂ) q t).restrictScalars ℂ) :
+    ((LinearEquiv.ofEq _ _ (congrArg (fun a : A =>
+      (logNumeratorLattice (K := ℂ) q a).restrictScalars ℂ) h)).symm w).val = w.val := by
+  cases h
+  rfl
+
+set_option maxHeartbeats 5000000 in
+theorem affineLogNumeratorSpecSectionsIso_hom [Module.Free A Ω[A⁄ℂ]]
+    (q : ℕ) (t : A) (ht : IsRegular t) (w : logNumeratorLattice (K := ℂ) q t) :
+    (affineLogNumeratorSpecSectionsIso A q t ht).hom w = affineLogNumeratorSection A q t ht w := by
+  let B := Γ(X A,⊤)
+  let T : (X A).affineOpens := ⟨⊤,isAffineOpen_top _⟩
+  let e := (affineTopSectionAlgEquiv A).symm
+  let c := affineDivisorSchemeInclusion A t
+  have ht' : IsRegular (algebraMap A B t) := by
+    rw [affineCoordinateMap_top A]
+    exact OAI.AlgebraicGeometry.Divisors.LineBundles.RegularRingEquiv.BundleCycles.regular_ringEquiv
+      (Scheme.ΓSpecIso (.of A)).commRingCatIsoToRingEquiv.symm t ht
+  have htA : IsRegular (affineTopEquation A t) :=
+    OAI.AlgebraicGeometry.Divisors.LineBundles.RegularRingEquiv.BundleCycles.regular_ringEquiv
+      (Scheme.ΓSpecIso (.of A)).commRingCatIsoToRingEquiv.symm t ht
+  let v := affineConormalCoordinateMap A q t T ht' w
+  let z := affineConormalKernelTopEquiv A q t ht w
+  let I := affineCartierLogModuleIsoSheafifiedKernel A q t ht
+  let u := Module.SheafificationUnit.unit ℂ (Z A) (F A q t) (op ⊤)
+  change I.inv.val.app (op ⊤) (u v) = I.inv.val.app (op ⊤) (u z)
+  apply congrArg (fun x => I.inv.val.app (op ⊤) (u x))
+  apply conormalPresheafKernel_inclusion_injective (Z A) (affineDivisorSchemeInclusion A t) q (op ⊤)
+  change (kernel.ι (conormalWedgePresheaf (Z A) c q)).app (op ⊤)
+      (conormalKernelSectionEquiv (Z A) c q (op ⊤) (algebraMap A B t)
+        (affineConormalIdeal_span A t T) ht' (logNumeratorRestriction (K := ℂ) (B := B) q t w)) =
+    (kernel.ι (conormalWedgePresheaf (Z A) c q)).app (op ⊤)
+      (conormalKernelSectionEquiv (Z A) c q (op ⊤) (affineTopEquation A t)
+        (affineTopConormalIdeal_principal A t) htA ((affineTopLogNumeratorEquiv A q t).symm w))
+  rw [conormalKernelSectionEquiv_inclusion, conormalKernelSectionEquiv_inclusion,
+    principalConormalTensorFrame_apply, principalConormalTensorFrame_apply]
+  refine congrArg₂ (TensorProduct.tmul B) (Subtype.ext ?_) ?_
+  · exact DFunLike.congr_fun (affineCoordinateMap_top A) t
+  · let e₀ := affineTopSectionAlgEquiv A
+    have ht₀ : e₀ (affineTopEquation A t) = t :=
+      (Scheme.ΓSpecIso (.of A)).commRingCatIsoToRingEquiv.apply_symm_apply t
+    have ha : IsScalarTower.toAlgHom ℂ A B = e.toAlgHom :=
+      AlgHom.ext (fun x => DFunLike.congr_fun (affineCoordinateMap_top A) x)
+    change coefficientExteriorMap ℂ A B q w.val = _
+    have hv : coefficientExteriorMap ℂ A B q w.val = formsMap (CommAlgCat.ofHom e.toAlgHom) q w.val :=
+      (LinearMap.congr_fun (coefficientExteriorMap_restrict A B q) w.val).trans
+        (congrArg (fun f => formsMap (CommAlgCat.ofHom f) q w.val) ha)
+    refine hv.trans ?_
+    change formsMap (CommAlgCat.ofHom e.toAlgHom) q w.val =
+      formsMap (CommAlgCat.ofHom e.toAlgHom) q
+        (((LinearEquiv.ofEq _ _ (congrArg (fun s : A =>
+          (logNumeratorLattice (K := ℂ) q s).restrictScalars ℂ) ht₀)).symm w).val)
+    exact congrArg (formsMap (CommAlgCat.ofHom e.toAlgHom) q) (logNumerator_ofEq_val A ht₀ w).symm
+
+#print axioms affineLogNumeratorSpecSectionsIso
+#print axioms affineLogNumeratorSpecSectionsIso_hom
+
 #print axioms affineConormalIdeal_span
 #print axioms affineConormalCoordinateMap
 #print axioms affineConormalCoordinateMap_top_bijective

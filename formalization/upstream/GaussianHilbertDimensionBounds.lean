@@ -1,7 +1,7 @@
 import MumfordUpstream.CurveHilbertDimensionBounds
 import MumfordUpstream.CurveFlatFamilyFundamentalCycle
 import MumfordUpstream.GaussianHilbertRelativeProduct
-import MumfordUpstream.GaussianHilbertSelectedSurfaces
+import MumfordUpstream.GaussianSurfaceMultisection
 
 /-! The anchor surface gives the degree of the Hilbert polynomial, and
 the native relative family and sheet schemes inherit the resulting
@@ -62,6 +62,7 @@ private theorem rawFamily_dimLE (degree : ClassicalProjectiveHilbertDimension)
     SupportsDimensionLE (q Y D ≫ (S Y D).hom) 3 := by
   let i := D.completion.immersion.left
   let : IsOpenImmersion i := D.completion.openImmersion
+  let : IsIntegral D.completion.E.toOver.left := D.completion.E.property
   let : Nonempty (S Y D).left := ⟨schemeComplexPoints.underlying t⟩
   let : IsIntegral (S Y D).left := isIntegral_of_isOpenImmersion i
   let : IsIntegral (hilbertMultisectionOverAffine D.hilbertFamily D.component D.multisection (V g)).left :=

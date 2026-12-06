@@ -1,4 +1,4 @@
-import MumfordUpstream.CyclicPeriodHodge
+import MumfordUpstream.CyclicPeriodVariety
 import OAI.AlgebraicGeometry.Betti.ProjectiveCohomology
 
 /-! The actual smooth projective normalizations have complex dimension one. -/

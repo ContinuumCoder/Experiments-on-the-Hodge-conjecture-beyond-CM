@@ -47,9 +47,9 @@ theorem coefficientBettiCup_eq_wedge (C : CupComparison A H)
   have ha₁ (x y y') : w x (y + y') = w x y + w x y' := by
     simpa only [w, update_pair_one] using W.map_update_add ![x, y] 1 y y'
   have hs₀ (s : K) (x y) : w (s • x) y = s • w x y := by
-    simpa only [w, update_pair_zero] using W.map_update_smul ![x, y] 0 s x
+    simpa only [w, update_pair_zero, RingHom.id_apply] using W.map_update_smul ![x, y] 0 s x
   have hs₁ (s : K) (x y) : w x (s • y) = s • w x y := by
-    simpa only [w, update_pair_one] using W.map_update_smul ![x, y] 1 s y
+    simpa only [w, update_pair_one, RingHom.id_apply] using W.map_update_smul ![x, y] 1 s y
   have hR (x y : A.variety.rationalCohomology 1) :
       E (w ((1 : K) ⊗ₜ[ℚ] x) ((1 : K) ⊗ₜ[ℚ] y)) =
         (1 : K) ⊗ₜ[ℚ] Products.CupCohomology.singularCohomologyCup (P A) 1 1 x y := by

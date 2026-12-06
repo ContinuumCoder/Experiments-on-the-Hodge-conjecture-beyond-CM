@@ -58,7 +58,7 @@ theorem exists_gaussianIntervalEndArc
       (affineTimePath 0 t.down ≫ (a ≫ d 1) = k ≫ U) ∧
       l 0 = k 0 ∧ g 0 = l 1 ∧ g 1 = k 1 ∧
       ∃ G : IntervalEndCrossing (M := M p hp) (dim p hp) (compactPeriod_complexDimension b p hp) a c A,
-        G.P 0 = a t ∧ ∀ w : TopCat.I, A w ∈ range a ∪ range c → A w = G.P 0 := by
+        G.P.toFun 0 = a t ∧ ∀ w : TopCat.I, A w ∈ range a ∪ range c → A w = G.P.toFun 0 := by
   dsimp only
   let d := stabilizerDeck b p hp i
   have ha₀ : schemeComplexPoints.map (compactPeriodProjectionOver b p hp) (a 0) =

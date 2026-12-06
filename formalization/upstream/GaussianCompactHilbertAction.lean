@@ -1,6 +1,6 @@
 import MumfordUpstream.GaussianCompactSurfaceGeometry
 import MumfordUpstream.GaussianCompactSurfaceAction
-import MumfordUpstream.GaussianCompactLerayCorrections
+import MumfordUpstream.GaussianCompactSurfaceActionData
 
 /-! The compact model of a Hilbert surface family acts on the actual
 compact Gaussian cohomology by its algebraic curve correspondence. -/
@@ -67,7 +67,7 @@ end GaussianCompactHilbertAction
 finite relative product. No normalization factor changes the action. -/
 def gaussianCompactHilbertAction
     (connected : IntegralComplexAnalyticOpenPathConnected)
-    (hSmooth : Smooth (Y.parameter.left ∣_ S g)) (hIntegral : GeometricallyIntegral (Y.parameter.left ∣_ S g))
+    (hSmooth : Smooth (Y.parameter.left ∣_ S g)) (hIntegral : GaussianIntegralPrincipalFibres Y g)
     (hW : Y.W.complexDimension = 5)
     {R : Variety} (F : R.toOver ⟶ (nativeProduct D.E Y.W).toOver)
     (j : relativeProductOpen D.parameter Y.parameter (A Y g) ⟶ R.toOver)

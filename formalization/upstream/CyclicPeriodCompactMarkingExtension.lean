@@ -1,5 +1,8 @@
 import MumfordUpstream.CurvePunctureHomeomorphExtension
-import MumfordUpstream.CyclicPeriodBettiRestrictionInjectivity
+import MumfordUpstream.CyclicPeriodFiniteComplement
+import MumfordUpstream.CyclicPeriodAnalyticBettiRestriction
+import MumfordUpstream.CyclicPeriodDimension
+import OAI.AlgebraicGeometry.Comparison.Betti.RegularSmoothness
 
 /-! A marking of the analytic unbranched period covers extends to their
 native compact complex-point spaces and retains deck equivariance. -/

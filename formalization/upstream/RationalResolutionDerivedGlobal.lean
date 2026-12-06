@@ -160,6 +160,25 @@ def resolutionDerivedGlobalIso (I : InjectiveResolution A) :
   exact asIso ((Γ X).rightDerivedFunctorPlusUnit.app (injectiveResolutionPlus I)) ≪≫
     (ΓD X).mapIso (injectiveResolutionToSingle I)
 
+/-- The inverse of the integer augmentation is the resolution adapter in
+the given ordinary global-sections comparison. -/
+theorem resolutionDerivedGlobalIso_hom_unit (I : InjectiveResolution A) :
+    (resolutionDerivedGlobalIso I).hom =
+      (Γ X).rightDerivedFunctorPlusUnit.app (injectiveResolutionPlus I) ≫
+        (ΓD X).map (inv ((Q X).map (intAug I))) := by
+  let e := (Q X).map (intAug I)
+  let t := (injectiveResolutionToSingle I).hom
+  let i := resolutionAugIso I
+  have h : t = i.inv :=
+    (congrArg (i.inv ≫ ·) (singleIso_hom_id A)).trans (Category.comp_id i.inv)
+  have he : i.inv = inv e := rfl
+  change (Γ X).rightDerivedFunctorPlusUnit.app (injectiveResolutionPlus I) ≫ (ΓD X).map t =
+    (Γ X).rightDerivedFunctorPlusUnit.app (injectiveResolutionPlus I) ≫ (ΓD X).map (inv e)
+  exact congrArg (fun m => (Γ X).rightDerivedFunctorPlusUnit.app (injectiveResolutionPlus I) ≫
+    (ΓD X).map m) (h.trans he)
+
+#print axioms resolutionDerivedGlobalIso_hom_unit
+
 theorem resolutionDerivedGlobalIso_naturality (I : InjectiveResolution A) (J : InjectiveResolution B) (u : A ⟶ B) :
     QM.map ((Γ X).mapCochainComplexPlus.map (injectiveResolutionPlusMap I J u)) ≫
       (resolutionDerivedGlobalIso J).hom = (resolutionDerivedGlobalIso I).hom ≫

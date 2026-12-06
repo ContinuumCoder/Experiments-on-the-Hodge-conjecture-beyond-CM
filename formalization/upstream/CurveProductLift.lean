@@ -1,4 +1,4 @@
-import MumfordUpstream.AuxiliaryCurveProductPullback
+import MumfordUpstream.CurveProductSchemes
 import MumfordUpstream.GaussianCompactGraphProjective
 
 /-! The ordinary universal property of the right-associated compact curve product. -/

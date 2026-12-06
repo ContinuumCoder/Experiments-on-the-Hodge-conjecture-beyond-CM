@@ -33,8 +33,7 @@ theorem gaussianTrace_odd_le_of_projectiveBoundary
     (hp : Function.Injective p) (G : GaussianEquivariantTraceGraph p hp Y)
     (D : CompactSNCBoundary Y.W Y.openChart)
     (fibreResolutions : ClassicalProjectiveCurveFibreResolutions)
-    (fano : SmoothQuarticDoubleSolidModel) (ghs : RationalConnectivityFromAffineGeneralFibres)
-    (BS : RationalConnectivityConiveauThree) (moving : GeometricConiveauPullback)
+    (BS : RationalConnectivityConiveauThree) (moving : GeometricConiveauPullbackInDegreeFive)
     (localization : ProjectiveBoundaryLocalizationDegreeFive) (g : ℂ[X]) (hg : g ≠ 0)
     (corrections : GaussianMarkedRestrictionCorrections Y g)
     (proj : Module.End ℚ ((gaussianCompactBettiProduct p hp).rationalCohomology 5))
@@ -44,7 +43,7 @@ theorem gaussianTrace_odd_le_of_projectiveBoundary
     Y.odd.map G.trace ≤ geometricConiveau (gaussianCompactBettiProduct p hp) 2 5 ⊔ proj.ker := by
   have hW : Y.W.complexDimension = 5 := by have h := G.quotientDimension; omega
   obtain ⟨V⟩ := exists_gaussianVerticalCover Y fibreResolutions BS g hg hW
-    (gaussianActualNonzeroFibre_model_rationallyConnected Y fano ghs hp)
+    (gaussianActualNonzeroFibre_model_rationallyConnected_of_conic Y hp)
   apply gaussianTrace_odd_le_of_markedCorrections Y g hp G D V moving localization proj proj hAdj _ corrections
   intro a
   rw [← hRange]

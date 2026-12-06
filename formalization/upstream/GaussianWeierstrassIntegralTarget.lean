@@ -63,7 +63,8 @@ private theorem x_not_dvd_coefficient : ¬ x ∣ coefficient p := by
 private theorem equation_monic : (weierstrassEquation p).Monic :=
   monic_X_pow_sub_C _ (by decide)
 
-private theorem equation_natDegree : (weierstrassEquation p).natDegree = 2 := natDegree_X_pow_sub_C _
+private theorem equation_natDegree : (weierstrassEquation p).natDegree = 2 := by
+  rw [weierstrassEquation,natDegree_X_pow_sub_C]
 
 theorem weierstrassEquation_irreducible : Irreducible (weierstrassEquation p) := by
   let P : Ideal R := Ideal.span {x}
@@ -103,7 +104,7 @@ theorem weierstrassEquation_irreducible : Irreducible (weierstrassEquation p) :=
   exact hE.irreducible hP h.isPrimitive (by rw [equation_natDegree]; decide)
 
 set_option backward.isDefEq.respectTransparency true in
-private theorem rawWeierstrass_isDomain : IsDomain (WeierstrassRing p) := by
+theorem rawWeierstrass_isDomain : IsDomain (WeierstrassRing p) := by
   let I : Ideal R[X] := Ideal.span {weierstrassEquation p}
   let : UniqueFactorizationMonoid R := MvPolynomial.uniqueFactorizationMonoid (Fin 5)
   let : UniqueFactorizationMonoid R[X] := Polynomial.uniqueFactorizationMonoid

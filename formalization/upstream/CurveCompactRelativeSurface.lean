@@ -1,12 +1,13 @@
 import MumfordUpstream.CurveEtaleRelativeDimension
 import MumfordUpstream.CurveCompactSurfaceCycleExtension
 import MumfordUpstream.CurveCorrespondence
-import OAI.AlgebraicGeometry.Comparison.Betti.Projective.IntegrationDerivedClass
 
 /-! The curve correspondence obtained by closing and pushing a native
 surface family on the actual smooth relative product. -/
 
 namespace MumfordUpstream.CurveSmoothRelativeProductModel
+
+open MumfordUpstream.CurveRationalFibreIntegrality
 
 open AlgebraicGeometry CategoryTheory Limits TopologicalSpace
 open Mumford.Betti MumfordUpstream.CurvePrincipalFiberTrace
@@ -52,7 +53,7 @@ private abbrev B := relativeProductOpen a b (V b U)
 to a compact correspondence preserving the exact open normalization. -/
 theorem exists_compactRelativeSurface_preservingProjections [IsProper a.left] [IsProper b.left]
     [IsFinite (a.left ∣_ U)] [Etale (a.left ∣_ U)] [Smooth (b.left ∣_ U)]
-    [GeometricallyIntegral (b.left ∣_ U)] [Nonempty (a.left ⁻¹ᵁ U)]
+    [IntegralRationalFibres (b.left ∣_ U) (U.ι ≫ S.hom)] [Nonempty (a.left ⁻¹ᵁ U)]
     (hE : E.complexDimension = 1) (hX : X.complexDimension = 5)
     (z : SchemeDimensionCyclePoint (B a b U).hom 3 →₀ ℚ) :
     ∃ (R : Variety) (F : R.toOver ⟶ (nativeProduct E X).toOver)
@@ -85,7 +86,7 @@ theorem exists_compactRelativeSurface_preservingProjections [IsProper a.left] [I
   let hN : IsNoetherian (B a b U).left := ⟨⟩
   let : IsNoetherian (B a b U).left := hN
   let : MetrizableSpace (schemeComplexPoints R.toOver) :=
-    Comparison.Betti.Projective.IntegrationDerivedClass.projectivePointIntegrationMetrizable R
+    inferInstanceAs (MetrizableSpace R.analyticSpace)
   let : MetrizableSpace (schemeComplexPoints (B a b U)) :=
     (schemeComplexPoints.isOpenEmbedding_map_of_isOpenImmersion j).isEmbedding.metrizableSpace
   obtain ⟨w,hw,_⟩ := exists_compactSurfaceCycle_restrict R j 3
@@ -96,7 +97,7 @@ theorem exists_compactRelativeSurface_preservingProjections [IsProper a.left] [I
 relative product open. -/
 theorem exists_compactRelativeSurface [IsProper a.left] [IsProper b.left]
     [IsFinite (a.left ∣_ U)] [Etale (a.left ∣_ U)] [Smooth (b.left ∣_ U)]
-    [GeometricallyIntegral (b.left ∣_ U)] [Nonempty (a.left ⁻¹ᵁ U)]
+    [IntegralRationalFibres (b.left ∣_ U) (U.ι ≫ S.hom)] [Nonempty (a.left ⁻¹ᵁ U)]
     (hE : E.complexDimension = 1) (hX : X.complexDimension = 5)
     (z : SchemeDimensionCyclePoint (B a b U).hom 3 →₀ ℚ) :
     ∃ (R : Variety) (F : R.toOver ⟶ (nativeProduct E X).toOver)

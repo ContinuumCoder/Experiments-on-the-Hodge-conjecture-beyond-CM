@@ -36,6 +36,29 @@ theorem witnessOddPole_eq_zero_of_ordinaryGerms_zero (w : WitnessGlobalDoublePol
     exact h
   exact actualOddPoleForm_eq_zero_of_local_jet_maps w hOdd h₀ h₁
 
+/-- A pole-represented relative class vanishes if it is odd and its
+two ordinary point germs vanish. -/
+theorem witnessRelativePoleClass_eq_zero_of_odd_germs (a : WitnessPoleHypercohomology5)
+    (hOdd : actualDeckOnDegreeSix ℂ (ambientPoleToRelativeBetti a) = -ambientPoleToRelativeBetti a)
+    (hg : ∀ j : Fin 2, compactRelativeComplexPointGerm j 6 (ambientPoleToRelativeBetti a) = 0) :
+    ambientPoleToRelativeBetti a = 0 := by
+  let w := witnessPoleHypercohomologyForm a
+  let z := ambientPoleToRelativeBetti a
+  let w' := oddGlobalPoleProjection 5 2 singularSupport singularSupport_sign w
+  have hw : witnessGlobalDoublePoleClass w = z := witnessGlobalDoublePoleClass_of_hypercohomology a
+  have hproj : witnessGlobalDoublePoleClass w' = z := by
+    have hs : actualDeckOnDegreeSix ℂ (witnessGlobalDoublePoleClass w) = -witnessGlobalDoublePoleClass w := by
+      rw [hw]
+      exact hOdd
+    exact (witnessGlobalDoublePoleClass_oddProjection w hs).trans hw
+  have hSign : globalPoleSign 5 2 singularSupport singularSupport_sign w' = -w' :=
+    oddGlobalPoleProjection_odd 5 2 singularSupport singularSupport_sign w
+  have hG (j : Fin 2) : compactRelativeComplexPointGerm j 6 (witnessIntegratedDoublePoleClass w') = 0 := by
+    rw [← witnessGlobalDoublePoleClass_eq_integration,hproj]
+    exact hg j
+  have hzero := witnessOddPole_eq_zero_of_ordinaryGerms_zero w' hSign hG
+  rw [show ambientPoleToRelativeBetti a = z from rfl,← hproj,hzero,map_zero]
+
 /-- An odd class in the intrinsic intersection subgroup cannot be
 represented by a nonzero global double pole in the ambient complement. -/
 theorem compactIntrinsicOddIH4_pole_range_inter_eq_bot :
@@ -45,25 +68,15 @@ theorem compactIntrinsicOddIH4_pole_range_inter_eq_bot :
   rintro _ ⟨⟨x,hx,rfl⟩,⟨a,ha⟩⟩
   let z := compactIntrinsicComplexIH4ToRelative x
   change z = 0
-  let w := witnessPoleHypercohomologyForm a
-  let w' := oddGlobalPoleProjection 5 2 singularSupport singularSupport_sign w
   have hsign : compactWitnessSignComplexIH4 x = -x :=
     eq_neg_of_add_eq_zero_left (LinearMap.mem_ker.mp hx)
   have hodd : actualDeckOnDegreeSix ℂ z = -z := by
     rw [compactIntrinsicComplexIH4ToRelative_deck,hsign,map_neg]
-  have hw : witnessGlobalDoublePoleClass w = z := (witnessGlobalDoublePoleClass_of_hypercohomology a).trans ha
-  have hproj : witnessGlobalDoublePoleClass w' = z := by
-    have hz : actualDeckOnDegreeSix ℂ (witnessGlobalDoublePoleClass w) = -witnessGlobalDoublePoleClass w := by
-      rw [hw]
-      exact hodd
-    exact (witnessGlobalDoublePoleClass_oddProjection w hz).trans hw
-  have hOdd' : globalPoleSign 5 2 singularSupport singularSupport_sign w' = -w' :=
-    oddGlobalPoleProjection_odd 5 2 singularSupport singularSupport_sign w
-  have hg (j : Fin 2) : compactRelativeComplexPointGerm j 6 (witnessIntegratedDoublePoleClass w') = 0 := by
-    rw [← witnessGlobalDoublePoleClass_eq_integration,hproj]
-    exact compactIntrinsicComplexIH4ToRelative_pointGerm_zero j x
-  have hz := witnessOddPole_eq_zero_of_ordinaryGerms_zero w' hOdd' hg
-  rw [← hproj,hz,map_zero]
+  have hA : ambientPoleToRelativeBetti a = z := ha
+  have hg (j : Fin 2) : compactRelativeComplexPointGerm j 6 (ambientPoleToRelativeBetti a) = 0 :=
+    (congrArg (compactRelativeComplexPointGerm j 6) hA).trans
+      (compactIntrinsicComplexIH4ToRelative_pointGerm_zero j x)
+  exact hA.symm.trans (witnessRelativePoleClass_eq_zero_of_odd_germs a (hA.symm ▸ hodd) hg)
 
 /-- The only remaining filtered input is that the intrinsic odd Hodge
 level has a lift represented by an actual global constrained pole. -/
@@ -113,6 +126,7 @@ theorem compactIntrinsicOddFiltration_eq_bot_of_strict_poles
 
 #print axioms compactIntrinsicOddIH4_pole_range_inter_eq_bot
 #print axioms witnessOddPole_eq_zero_of_ordinaryGerms_zero
+#print axioms witnessRelativePoleClass_eq_zero_of_odd_germs
 #print axioms compactIntrinsicOddFiltration_eq_bot_of_pole_range
 #print axioms compactIntrinsicOddFiltration_eq_bot_of_complement_pole_range
 #print axioms compactIntrinsicOddFiltration_eq_bot_of_strict_poles

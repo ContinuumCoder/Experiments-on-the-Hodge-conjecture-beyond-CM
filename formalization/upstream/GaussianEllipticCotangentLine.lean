@@ -1,7 +1,7 @@
 import MumfordUpstream.GaussianEllipticChartBasis
 import MumfordUpstream.AffineExteriorLineBasis
 import MumfordUpstream.AffineRankOneExteriorSections
-import OAI.AlgebraicGeometry.SurfaceCones.AffineExteriorSections
+import MumfordUpstream.CurveLineFrames
 import OAI.AlgebraicGeometry.AbelianModuli.HilbertConstruction.Proper.IntegralGlobalSections
 
 /-! The invariant differential trivializes the cotangent line of the
@@ -15,7 +15,7 @@ open MumfordUpstream.CyclicPeriodCompactCurve
 open OAI.AlgebraicGeometry.Foundations.Scheme.AffineComplexPoints
 open OAI.AlgebraicGeometry.Comparison.Betti
 open OAI.AlgebraicGeometry.Crystalline.Cohomology.AlgebraicForms.AlgebraicDeRham
-open OAI.ActualLineFrames
+open MumfordUpstream.CurveLineFrames
 open OAI.AlgebraicGeometry.AbelianModuli.HilbertConstruction.Line.Bundles
 open scoped KaehlerDifferential
 
@@ -137,32 +137,13 @@ private theorem oneForms_coversTop : (⨆ i, ellipticChartOpen i) = (⊤ : X.Ope
 theorem compactEllipticCotangentLine :
     Nonempty (SheafOfModules.unit X.ringCatSheaf ≅ EllipticOneForms) := by
   obtain ⟨s,hs⟩ := exists_compactEllipticInvariantDifferential
-  let M := SheafOfModules.unit X.ringCatSheaf
-  let N := EllipticOneForms
-  let U := ellipticChartOpen
-  let uM (i : Bool) : M.over (U i) ≅ SheafOfModules.unit (X.ringCatSheaf.over (U i)) := Iso.refl _
-  let uN (i : Bool) : N.over (U i) ≅ SheafOfModules.unit (X.ringCatSheaf.over (U i)) :=
-    letI := compactEllipticLocalForm_isFrame i
-    (asIso (overFromSection N (U i) (compactEllipticLocalForm i))).symm
-  apply exists_iso_of_matching_frames M N U oneForms_coversTop uM uN
-  intro i j V hi hj
-  refine ⟨1,?_ ,?_⟩
-  · change (1 : Γ(X,V)) = (1 : Γ(X,V)) • (1 : Γ(X,V))
-    rw [one_smul]
-  · rw [one_smul]
-    have hRestrict (k : Bool) (hk : V ≤ U k) :
-        frame (uN k) V hk = s.app V (1 : Γ(X,V)) := by
-      let : IsIso (overFromSection N (U k) (compactEllipticLocalForm k)) :=
-        compactEllipticLocalForm_isFrame k
-      have h := OAI.ActualLineFrames.overFromSection_frame (compactEllipticLocalForm k) V hk
-      have hNat := PresheafOfModules.naturality_apply s.val
-        (homOfLE hk).op (1 : Γ(X,U k))
-      rw [show s.val.app (op (U k)) (1 : Γ(X,U k)) = compactEllipticLocalForm k from hs k] at hNat
-      have hone : (structureModule X).val.map (homOfLE hk).op (1 : Γ(X,U k)) = (1 : Γ(X,V)) :=
-        map_one (X.presheaf.map (homOfLE hk).op).hom
-      rw [hone] at hNat
-      exact h.trans hNat.symm
-    rw [hRestrict i hi,hRestrict j hj]
+  have hIso : IsIso s := by
+    apply unitSection_isIso_of_chartCover ellipticChartOpen oneForms_coversTop
+    intro i
+    have he : s.val.app (op (ellipticChartOpen i)) (1 : Γ(X,ellipticChartOpen i)) =
+        compactEllipticLocalForm i := hs i
+    exact he.symm ▸ compactEllipticLocalForm_isFrame i
+  exact ⟨asIso s⟩
 
 #print axioms compactEllipticCotangentLine
 #print axioms compactEllipticFiniteLocalForm_ne_zero

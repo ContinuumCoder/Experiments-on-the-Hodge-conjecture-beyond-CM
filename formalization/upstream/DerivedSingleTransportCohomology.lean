@@ -80,6 +80,15 @@ private theorem singleCohomologyIso_at_complex {A : Type*} [Category A] [Abelian
   change F.map (𝟙 Y) ≫ F.map (𝟙 Y) ≫ 𝟙 (F.obj Y) ≫ s = s
   simp only [F.map_id, Category.id_comp]
 
+/-- The derived single is evaluated with the ordinary normalization of
+the original one-term cochain complex. -/
+theorem singleCohomologyIso_from_cochain {A : Type*} [Category A] [Abelian A]
+    [HasDerivedCategory A] (M : A) (n : ℤ) :
+    (singleCohomologyIso A n).hom.app M =
+      (DerivedCategory.homologyFunctorFactors A n).hom.app ((CochainComplex.singleFunctor A n).obj M) ≫
+        (singleObjHomologySelfIso (.up ℤ) n M).hom :=
+  singleCohomologyIso_at_complex M n
+
 /-- On the surviving cohomology sheaf, exact derived transport of a single
 complex agrees with the coefficient morphism used to define it. -/
 theorem rightDerivedSingleTransport_cohomology

@@ -1,6 +1,7 @@
 import MumfordUpstream.GaussianRestrictedSchemePoints
 import MumfordUpstream.GaussianEquivariantSNCBoundary
 import MumfordUpstream.PuncturedPlaneHomeomorphicLeray
+import MumfordUpstream.CurveFibreClassCartesianContinuation
 import Mumford.PrincipalCurveOpenShrink
 
 /-! The relative normal crossings boundary gives local product charts
@@ -10,6 +11,7 @@ namespace MumfordUpstream.GaussianWeierstrassGraphComparison
 
 open AlgebraicGeometry CategoryTheory Set TopologicalSpace
 open Mumford.Betti Mumford.Cubic Mumford.FiberBettiStalk
+open Mumford.CurveFiberStalk (HasBasePreservingProductCharts)
 open Mumford.RationalLerayEdgeNaturality
 open Mumford.DeligneIntersectionComplex Mumford.CurveDerivedPushforward
 open MumfordUpstream.CyclicPeriodCompactCurve
@@ -65,14 +67,16 @@ def ProjectiveSNCIsotopy : Prop :=
         (L.inclusion j ≫ (divisorIntersectionIdeal D.component D.inclusion s).subschemeι) (L.overBase j)
       stratifiedSmoothOrAbsent U (π ≫ f)),
     ContractibleProductChartBasis (restrictedMap (map f) V) ∧
-      ContractibleProductChartBasis ((markedTotalOpen f i hI V).inclusion' ≫ restrictedMap (map f) V)
+      ContractibleProductChartBasis ((markedTotalOpen f i hI V).inclusion' ≫ restrictedMap (map f) V) ∧
+      HasBasePreservingProductCharts (restrictedMap (map f) V)
 
 theorem gaussianSNC_principalProductCharts (isotopy : ProjectiveSNCIsotopy)
     {p : IncidenceIndex → ℂ} (Y : GaussianQuotientFamily p)
     (D : CompactSNCBoundary Y.W Y.openChart) (smooth : GenericSmoothnessOverComplexProjectiveLine) :
     ∃ (g : ℂ[X]), g ≠ 0 ∧ Polynomial.X ∣ g ∧
       ContractibleProductChartBasis (gaussianPrincipalRestrictedMap Y g) ∧
-      ContractibleProductChartBasis (gaussianPrincipalMarkedInclusion Y g ≫ gaussianPrincipalRestrictedMap Y g) := by
+      ContractibleProductChartBasis (gaussianPrincipalMarkedInclusion Y g ≫ gaussianPrincipalRestrictedMap Y g) ∧
+      HasBasePreservingProductCharts (gaussianPrincipalRestrictedMap Y g) := by
   obtain ⟨g,hg,hX,hSmooth,hProper,hEach⟩ := D.exists_smoothProperHorizontalPrincipalOpen smooth
   have he := gaussianPrincipalAnalyticParameter_eq_schemeAnalyticOpen g
   have h := isotopy Y.W Y.parameter Y.openChart Y.chartOpen D (gaussianPrincipalParameterOpen g).opensRange
@@ -100,7 +104,8 @@ theorem gaussianSNC_principalProductCharts_avoiding (isotopy : ProjectiveSNCIsot
       (∀ c, g.eval c ≠ 0 → c ∉ bad) ∧
       Smooth (Y.parameter.left ∣_ (gaussianPrincipalParameterOpen g).opensRange) ∧
       ContractibleProductChartBasis (gaussianPrincipalRestrictedMap Y g) ∧
-      ContractibleProductChartBasis (gaussianPrincipalMarkedInclusion Y g ≫ gaussianPrincipalRestrictedMap Y g) := by
+      ContractibleProductChartBasis (gaussianPrincipalMarkedInclusion Y g ≫ gaussianPrincipalRestrictedMap Y g) ∧
+      HasBasePreservingProductCharts (gaussianPrincipalRestrictedMap Y g) := by
   obtain ⟨e,he,hX,hSmooth,hProper,hEach⟩ := D.exists_smoothProperHorizontalPrincipalOpen smooth
   obtain ⟨g,hg,heg,hAvoid⟩ := Mumford.exists_principalOpen_shrink_finite (e * d) (mul_ne_zero he hd) bad hbad
   have hD : d ∣ g := (dvd_mul_left d e).trans heg

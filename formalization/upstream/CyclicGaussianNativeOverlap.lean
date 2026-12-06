@@ -125,8 +125,9 @@ theorem gaussianChartOverlap_kaehler_injective :
   let A := gaussianOverlapAlgebra p hp
   let E₀ := E p
   let : Fact (Irreducible (coverPolynomial .gaussian p)) := ⟨coverPolynomial_irreducible .gaussian p hp⟩
-  let : Algebra A E₀ := (overlapGenericAlgHom p hp).toAlgebra
-  let : IsScalarTower ℂ A E₀ := IsScalarTower.of_algebraMap_eq' (overlapGenericAlgHom p hp).comp_algebraMap.symm
+  let f := overlapGenericAlgHom p hp
+  letI : Algebra A E₀ := f.toAlgebra
+  letI := IsScalarTower.of_algHom f
   let : IsFractionRing A (X p hp).functionField := gaussianChartOverlap_isFractionRing p hp
   let e : (X p hp).functionField ≃ₐ[A] E₀ :=
     AlgEquiv.ofRingEquiv (f := compactPeriodFunctionFieldEquiv .gaussian p hp) (fun _ => rfl)

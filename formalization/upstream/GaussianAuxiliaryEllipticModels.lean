@@ -113,22 +113,37 @@ theorem exists_compactAuxiliaryEllipticIso_with_rotations :
   obtain ⟨s,hs,hsη⟩ := exists_compactAuxiliary_iso_of_fieldEquiv .E_g .E_g u
   obtain ⟨t,ht,htη⟩ := exists_compactAuxiliary_iso_of_fieldEquiv .E₀ .E₀ v
   let : IsProper (π .E₀) := compactStructureMap_isProper .E₀
+  let uR := CommRingCat.ofHom u.toRingHom
+  let vR := CommRingCat.ofHom v.toRingHom
+  let eR := CommRingCat.ofHom e.toRingHom
+  have hRing : eR ≫ uR = vR ≫ eR := by
+    apply CommRingCat.hom_ext
+    apply RingHom.ext
+    intro x
+    change u (e x) = e (e.symm (u (e x)))
+    exact (e.apply_symm_apply _).symm
+  have hSpec : Spec.map uR ≫ Spec.map eR = Spec.map eR ≫ Spec.map vR := by
+    calc
+      Spec.map uR ≫ Spec.map eR = Spec.map (eR ≫ uR) := (Spec.map_comp _ _).symm
+      _ = Spec.map (vR ≫ eR) := congrArg Spec.map hRing
+      _ = Spec.map eR ≫ Spec.map vR := Spec.map_comp _ _
   refine ⟨g,s,t,hg,hs,ht,hgη,hsη,htη,?_⟩
   apply ext_of_isDominant_of_isSeparated (π .E₀) _ (ξ .E_g)
   · calc
-      _ = Spec.map (CommRingCat.ofHom u.toRingHom) ≫
-          Spec.map (CommRingCat.ofHom e.toRingHom) ≫ ξ .E₀ := by
-        rw [← Category.assoc,hsη,Category.assoc,hgη]
-      _ = Spec.map (CommRingCat.ofHom e.toRingHom) ≫
-          Spec.map (CommRingCat.ofHom v.toRingHom) ≫ ξ .E₀ := by
-        rw [← Category.assoc,← Category.assoc,← Spec.map_comp,← Spec.map_comp]
-        congr 2
-        apply CommRingCat.hom_ext
-        apply RingHom.ext
-        intro x
-        change u (e x) = e (e.symm (u (e x)))
-        exact (e.apply_symm_apply _).symm
-      _ = _ := by rw [← htη,← Category.assoc,← hgη,Category.assoc]
+      ξ .E_g ≫ (s.hom ≫ g.hom) = (ξ .E_g ≫ s.hom) ≫ g.hom :=
+        (Category.assoc _ _ _).symm
+      _ = (Spec.map uR ≫ ξ .E_g) ≫ g.hom :=
+        congrArg (fun f => f ≫ g.hom) hsη
+      _ = Spec.map uR ≫ (ξ .E_g ≫ g.hom) := Category.assoc _ _ _
+      _ = Spec.map uR ≫ (Spec.map eR ≫ ξ .E₀) :=
+        congrArg (fun f => Spec.map uR ≫ f) hgη
+      _ = (Spec.map uR ≫ Spec.map eR) ≫ ξ .E₀ := (Category.assoc _ _ _).symm
+      _ = (Spec.map eR ≫ Spec.map vR) ≫ ξ .E₀ := congrArg (fun f => f ≫ ξ .E₀) hSpec
+      _ = Spec.map eR ≫ (Spec.map vR ≫ ξ .E₀) := Category.assoc _ _ _
+      _ = Spec.map eR ≫ (ξ .E₀ ≫ t.hom) := congrArg (fun f => Spec.map eR ≫ f) htη.symm
+      _ = (Spec.map eR ≫ ξ .E₀) ≫ t.hom := (Category.assoc _ _ _).symm
+      _ = (ξ .E_g ≫ g.hom) ≫ t.hom := congrArg (fun f => f ≫ t.hom) hgη.symm
+      _ = ξ .E_g ≫ (g.hom ≫ t.hom) := Category.assoc _ _ _
   · simp only [Category.assoc,hg,hs,ht]
 
 #print axioms exists_compactAuxiliary_map_of_fieldHom

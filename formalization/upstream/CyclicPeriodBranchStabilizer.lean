@@ -1,5 +1,5 @@
 import MumfordUpstream.CyclicPeriodDeckBranchDisk
-import MumfordUpstream.CyclicPeriodHomologyCharacter
+import MumfordUpstream.CyclicPeriodCompactHomology
 import MumfordUpstream.CyclicPeriodCompactMarkingExtension
 
 /-! The finite ramification fibres are deck orbits. The local rotation

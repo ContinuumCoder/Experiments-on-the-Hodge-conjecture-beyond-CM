@@ -1,4 +1,5 @@
 import MumfordUpstream.FlatHilbertSurfaceTransport
+import MumfordUpstream.FiniteCoverGermEvaluation
 
 /-! The classical monodromy theorem for local systems, expressed using
 actual sheaf germs and homotopy classes of paths. -/
@@ -28,6 +29,18 @@ structure LocalSystemMonodromy (S : TopCat.{0}) where
 def ClassicalLocalSystemMonodromy : Prop :=
   ∀ (S : TopCat.{0}) [PathConnectedSpace S] [LocallyPathConnectedSpace S]
     [StronglyLocallyContractibleSpace S], Nonempty (LocalSystemMonodromy S)
+
+theorem classicalLocalSystemMonodromy : ClassicalLocalSystemMonodromy := by
+  intro S _ _ _
+  refine ⟨{
+    transport := RationalLocalSystemMonodromy.pathTransport
+    continuation := RationalLocalSystemMonodromy.pathTransport_continuation
+    frame := RationalLocalSystemMonodromy.stalkMonodromy
+    loop := RationalLocalSystemMonodromy.stalkMonodromy_loop
+    finiteCover := fun s {_} f hf hfin h =>
+      FiniteCoverGermEvaluation.finiteCoverMonodromy s f hf hfin h }⟩
+
+#print axioms classicalLocalSystemMonodromy
 
 end
 end MumfordUpstream.CurveProjectiveHilbertFamilies

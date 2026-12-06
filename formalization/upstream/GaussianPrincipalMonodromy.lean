@@ -1,4 +1,5 @@
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+import Mumford.ComplexOpenAvoidFinite
 import MumfordUpstream.GaussianPrincipalProductChartRestriction
 
 /-! Removing further roots of a polynomial on the original Gauss
@@ -45,6 +46,10 @@ def FundamentalGroupSurjectionAfterFiniteRemoval : Prop :=
     (∀ x, (a (j x)).val = (b x).val) →
     ∀ x, Function.Surjective (FundamentalGroup.map j x)
 
+theorem fundamentalGroupSurjectionAfterFiniteRemoval : FundamentalGroupSurjectionAfterFiniteRemoval := by
+  intro U V j u v huv hFin a b h x
+  exact Mumford.ComplexOpenAvoidFinite.fundamentalGroup_map_surjective u.isOpen huv hFin a b j h x
+
 theorem gaussianAnalyticParameter_fundamentalGroup_surjective
     (remove : FundamentalGroupSurjectionAfterFiniteRemoval) {d g : ℂ[X]}
     (hg : g ≠ 0) (h : d ∣ g) (x : S g) :
@@ -66,6 +71,7 @@ theorem gaussianAnalyticParameter_fundamentalGroup_surjective
   apply nativeFiniteParameterPoint_injective
   exact (coordinate_over d (gaussianAnalyticParameterInclusion h y)).trans (coordinate_over g y).symm
 
+#print axioms fundamentalGroupSurjectionAfterFiniteRemoval
 #print axioms gaussianAnalyticParameter_fundamentalGroup_surjective
 
 end

@@ -13,6 +13,8 @@ open MumfordUpstream.CubicAmbientTopology MumfordUpstream.CubicRegularAmbient
 open MumfordUpstream.CubicRegularSupportedComplex MumfordUpstream.CubicRegularInjectiveOrientation
 open MumfordUpstream.SupportedInjectiveCohomologyDeck
 open OAI.AlgebraicTopology.Sheaf
+open OAI.AlgebraicTopology.Support
+open OAI.AlgebraicTopology.Support.DerivedSections.TopCat.Sheaf
 
 noncomputable section
 
@@ -39,12 +41,28 @@ private abbrev I := supportedInjectiveComplex X O
 local instance : HasDerivedCategory D := HasDerivedCategory.standard _
 local instance P_additive : P.Additive := OpenRestriction.TopCat.openSheafRestriction_additive X U
 
-private abbrev K : CochainComplex.Plus D := ⟨(P.mapHomologicalComplex (.up ℤ)).obj I, ⟨0, inferInstance⟩⟩
+private abbrev K : CochainComplex.Plus D := ⟨(P.mapHomologicalComplex (.up ℤ)).obj I, ⟨0, by
+  let F := OAI.AlgebraicTopology.Support.DerivedSections.TopCat.Sheaf.sheafSectionsSupportedOutside X O
+  let M := SingularFlasqueModel.Singular.rationalConstantInjectiveComplex X
+  let : M.IsStrictlyGE 0 := SingularFlasqueModel.Singular.rationalConstantInjectiveComplex_isStrictlyGE X
+  let : F.Additive := by
+    constructor
+    intro A B f g
+    apply (cancel_mono (Limits.kernel.ι _)).mp
+    simp [F,sheafSectionsSupportedOutside,Preadditive.add_comp,Preadditive.comp_add]
+  let : CochainComplex.IsStrictlyGE I 0 := by
+    change CochainComplex.IsStrictlyGE ((F.mapHomologicalComplex (.up ℤ)).obj M) 0
+    infer_instance
+  infer_instance⟩⟩
 private abbrev Q := DerivedCategory.Plus.Q (C := D)
 private abbrev L := Q.obj K
 private abbrev H := DerivedCategory.Plus.homologyFunctor D 2
 private abbrev S := DerivedCategory.Plus.singleFunctor D 2
 private abbrev t := DerivedCategory.Plus.TStructure.t (C := D)
+
+/-- The restriction of the native additive supported complex to the
+regular ambient open. -/
+abbrev compactRegularSupportedDerived := L
 
 private instance : L.IsLE 2 := by
   let e := compactCubicRegularSupportedComplexIso

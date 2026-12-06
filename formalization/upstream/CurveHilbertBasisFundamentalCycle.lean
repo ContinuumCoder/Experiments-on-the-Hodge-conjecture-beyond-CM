@@ -1,6 +1,7 @@
 import MumfordUpstream.CurveFlatFamilyFundamentalCycle
 import MumfordUpstream.CurveSurfaceHilbertFamily
-import MumfordUpstream.CurvePrincipalFiberTrace
+import MumfordUpstream.ProjectiveNativeCycleNormalization
+import MumfordUpstream.BettiPushforward
 
 /-! A reduced Hilbert fibre representing an actual integral surface has
 exactly the rational cycle chosen in Conte–Murre's basis. -/

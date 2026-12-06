@@ -50,7 +50,7 @@ theorem coefficientOrderedSlotCup_eq_exterior {A : AbelianVariety} {H : HodgeOne
     change (1 : K) ⊗ₜ[ℚ] A.rationalH1Cup n u =
       ((C.rational n).toLinearMap.baseChange K) (E.symm (exteriorPower.ιMulti K n (fun i => 1 ⊗ₜ[ℚ] u i)))
     rw [he, LinearMap.baseChange_tmul, LinearEquiv.coe_coe, C.wedge]
-  exact congrArg (fun (T : MultilinearMap K _ _) => T v) h
+  exact DFunLike.congr_fun h v
 
 /-- The actual ordered cup of classes of the indicated Hodge types belongs
 to the corresponding geometric pure Betti subspace. -/

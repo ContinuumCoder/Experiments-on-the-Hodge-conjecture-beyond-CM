@@ -128,6 +128,20 @@ def PointIdealPoleTerms.filteredPresentation (B : PointIdealOrdinaryComparison (
     (toCochainComplex ((sheafify X).map K.d) 5 (ambientForms X O)
       (leftTerm K) (rightTerm K) (term_differential K) (B.degreeSix.eq_zero_of_tgt _) ≫ B.directImage.hom)
 
+/-- The last-degree edge induces the sheaf map of the actual highest
+pole term into holomorphic forms on the complement. -/
+theorem PointIdealPoleTerms.lastTermInclusion_filteredPresentation_f
+    (B : PointIdealOrdinaryComparison (X := X) (O := O)) :
+    ((lastTermInclusion ((sheafify X).map K.d) 5).hom ≫ (K.filteredPresentation B).inclusion.hom).f 5 =
+      (HomologicalComplex.singleObjXSelf (.up ℤ) 5 ((sheafify X).obj K.five)).hom ≫
+        (sheafify X).map K.inclFive ≫ (ambientFormsAt X O 5).inv ≫ B.directImage.hom.f 5 := by
+  let d := (sheafify X).map K.d
+  let g := toCochainComplex d 5 (ambientForms X O) (leftTerm K) (rightTerm K)
+    (term_differential K) (B.degreeSix.eq_zero_of_tgt _)
+  change ((lastTermInclusion d 5).hom ≫ g ≫ B.directImage.hom).f 5 = _
+  rw [← Category.assoc,HomologicalComplex.comp_f,lastTermInclusion_toCochainComplex_f]
+  simp only [rightTerm,Category.assoc]
+
 /-- The algebraic regular locus away from the marked points. -/
 structure SmoothAwayFromMarks (P : AlgebraicPair X (O : Set X)) (S : Set X) where
   regular : Over (Spec (.of ℂ))

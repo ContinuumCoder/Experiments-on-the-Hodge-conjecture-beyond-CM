@@ -1,4 +1,5 @@
-import OAI.AlgebraicGeometry.ComplexMultiplication.HodgeComparison.AlgebraicPeriodMap
+import OAI.Geometry.ComplexTorus.RiemannProjectivity.HolomorphicAlgebraizationGraph
+import OAI.AlgebraicGeometry.ComplexPoints.Analytic.ProjectiveVarietyRealization
 import OAI.AlgebraicGeometry.Foundations.Scheme.ComplexPointExistence
 import OAI.AlgebraicTopology.Cohomology.Singular.ChartLocalContractible
 import Mathlib.Topology.Connected.LocallyConnected
@@ -10,7 +11,7 @@ namespace Mumford
 open CategoryTheory AlgebraicGeometry Set Filter Topology
 open OAI.AlgebraicGeometry.Foundations.Scheme
 open OAI.AlgebraicGeometry.Foundations.Scheme.IntegralProjective
-open OAI.AlgebraicGeometry.ComplexMultiplication.HodgeComparison.AlgebraicPeriodMap.CM.Construction
+open OAI.Geometry.ComplexTorus.RiemannProjectivity.HolomorphicAlgebraizationGraph.Constructions
 open OAI.AlgebraicGeometry.ComplexPoints.Analytic.SchemePointHomeomorphs
 open scoped Manifold
 
@@ -50,7 +51,11 @@ theorem integralProjective_analyticPathConnected (V : IntegralProjectiveVariety)
     have hhol : MDifferentiable 𝓘(ℂ,V.analyticModel) 𝓘(ℂ,V.analyticModel) c := by
       intro x
       exact mdifferentiableAt_const.congr_of_eventuallyEq (hloc x)
-    obtain ⟨g,hg⟩ := exists_algebraic_map_of_holomorphic V V c hhol
+    let _ : IsIntegral V.toOver.left := V.property
+    let _ : Smooth V.toOver.hom := V.presentation.smooth
+    let _ : IsProper V.toOver.hom := V.presentation.projective.isProper
+    obtain ⟨g,hg⟩ := HolomorphicAlgebraization.exists_algebraic_map
+      V.presentation.projective V.presentation.projective c hhol
     let E := ComplexPointExistence.complexOverPointsEquivClosedPoints V.structureMap
     have hE (x : V.analyticSpace) : (E x).val = x.left (IsLocalRing.closedPoint ℂ) := rfl
     let a₀ : V.carrier := (E a).val
@@ -59,7 +64,7 @@ theorem integralProjective_analyticPathConnected (V : IntegralProjectiveVariety)
     have hgE (x : V.analyticSpace) : g.left (E x).val = (E (f x)).val := by
       rw [hE,hE]
       exact congrArg (fun v : V.analyticSpace => v.left (IsLocalRing.closedPoint ℂ))
-        (congrFun hg x)
+        (hg x)
     have hga : g.left a₀ = a₀ := by simpa [f,ha,a₀] using hgE a
     have hgb : g.left b₀ = b₀ := by simpa [f,hb,U,b₀] using hgE b
     have hclosed : IsClosed ({a₀,b₀} : Set V.carrier) :=
@@ -87,7 +92,6 @@ theorem integralProjective_analyticPathConnected (V : IntegralProjectiveVariety)
       change g.left a₀ ≠ b₀
       rw [hga]
       exact hab
-    let : IsIntegral V.carrier := V.property
     have hi : IsPreirreducible (Set.univ : Set V.carrier) := PreirreducibleSpace.isPreirreducible_univ
     obtain ⟨x,_,hx₁,hx₂⟩ := hi Ua Ub hUa hUb ⟨b₀,Set.mem_univ _,ha'⟩ ⟨a₀,Set.mem_univ _,hb'⟩
     have hx := hall (Set.mem_univ x)

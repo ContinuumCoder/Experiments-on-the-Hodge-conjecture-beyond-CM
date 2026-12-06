@@ -35,8 +35,7 @@ theorem exists_gaussianBranchCorrections_of_classical_theory (T : Mumford1969Cla
   exists_gaussianBranchCorrections_of_realized_surfaces T
     (fun {p} Y hW {g} hg hS hI {c} {F} {Z} D =>
       exists_gaussianHilbertRealizedSurface (p := p) Y (g := g) hg (c := c) (F := F) (Z := Z) D
-        T.hilbertPolynomialDimension T.flatSupportDimension T.fibreSpecialization
-        T.analyticallyPathConnected hW hS hI)
+        MumfordUpstream.CurveProjectiveHilbertFamilies.integralComplexAnalyticOpenPathConnected hW hS hI)
 
 variable {F E : Type}
   [Field F] [NumberField F] [Algebra ℚ F] [NumberField.IsTotallyReal F]
@@ -52,7 +51,7 @@ theorem exists_classicalGaussianSupports_of_classical_theory (T : Mumford1969Cla
     ∃ r : PeriodBranchRestriction, ∀ (τ : Fin 3 ≃ (E →ₐ[K] ℂ)) (m : MarkedPeriod E),
       ClassicalGaussianSupports m τ r := by
   obtain ⟨r,hr⟩ := exists_gaussianBranchCorrections_of_classical_theory T
-  exact ⟨r,classicalGaussianSupports_of_branchCorrections T hE r hr⟩
+  exact ⟨r,classicalGaussianSupports_of_branchCorrections hE r hr⟩
 
 private abbrev σ : K →ₐ[ℚ] ℂ := IsScalarTower.toAlgHom ℚ K ℂ
 private abbrev H1 (A : AbelianVariety) := A.variety.rationalCohomology 1
@@ -85,7 +84,7 @@ theorem exists_mumford_1969_exceptional_basis_of_classical_theory
     (hMatrix : (∑ j, coeff j • (conjugateTensorEquiv realLabels a₀ μ r hr hμ₀ hrSq (op j).val).map c) =
       tensorMatrix (oneFactorMatrix active W.val)) :
     Mumford1969ExceptionalBasis hE τC realLabelsC hLabelsC μ hμ₀ A :=
-  exists_mumford_1969_exceptional_basis_of_branchCorrections T hE τ realLabels hLabels d hd hτ
+  exists_mumford_1969_exceptional_basis_of_branchCorrections hE τ realLabels hLabels d hd hτ
     a₀ μ r hr hμ₀ hrSq hPolynomial τC realLabelsC hLabelsC c hc hσ A hA hnonCM ρ op coeff active W
     hRealSplit hCircle hMatrix (exists_gaussianBranchCorrections_of_classical_theory T)
 

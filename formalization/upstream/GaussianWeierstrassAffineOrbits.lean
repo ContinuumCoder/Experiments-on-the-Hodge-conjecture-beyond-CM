@@ -153,7 +153,7 @@ private theorem coordinate_equal_of_chart_equal (a b : OrderedOpen p)
 
 /-- Equality of maps from the chart is detected on its five base
 coordinates and the Weierstrass root. -/
-theorem targetCharacter_ext {D : Type} [CommRing D] [Algebra ℂ D]
+theorem targetCharacter_ext {D : Type*} [CommRing D] [Algebra ℂ D]
     {a b : WeierstrassOpenRing p →ₐ[ℂ] D}
     (hBase : ∀ i : Fin 5, a (openBase p (MvPolynomial.X i)) = b (openBase p (MvPolynomial.X i)))
     (hRoot : a (openRoot p) = b (openRoot p)) : a = b := by

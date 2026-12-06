@@ -95,7 +95,7 @@ theorem ellipticLabelTensor_eq_marked_pair (ε : TypeHodgeStructure.CMEmbeddingT
       rw [← Finset.sum_mul, hρ]
       by_cases h : σ = ρ
       · subst ρ
-        by_cases h' : υ = τ <;> simp [h', dρ, d, τ] at *
+        by_cases h' : υ = conjugateEmbedding σ <;> simp [h', dρ, d, τ]
       · simp only [h, Ne.symm h, ite_false, zero_mul, mul_zero]
 
 /-- The specified elliptic realization supplies an actual divisor for

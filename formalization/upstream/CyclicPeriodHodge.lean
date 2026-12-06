@@ -1,6 +1,5 @@
-import MumfordUpstream.CyclicEisensteinSmoothProjective
+import MumfordUpstream.CyclicPeriodVariety
 import OAI.AlgebraicGeometry.Comparison.Betti.Projective.Filtration
-import OAI.AlgebraicGeometry.Foundations.Scheme.IntegralProjective
 
 /-! The degree-one Hodge filtration of the actual period curves. -/
 
@@ -14,20 +13,6 @@ open OAI.Analysis.HodgeTheory.Decomposition.Core.Constructions
 noncomputable section
 
 variable (b : CoverType) (p : IncidenceIndex → ℂ) (hp : Function.Injective p)
-
-def compactPeriodSmoothProjectivePresentation :
-    Foundations.Scheme.SmoothProjective.SmoothProjectivePresentation :=
-  ⟨compactPeriodCurve b p hp, compactPeriodStructureMap b p hp,
-    Classical.choice (compactPeriodProjectivePresentation_nonempty b p hp), by
-      cases b
-      · exact compactGaussianStructureMap_smooth p hp
-      · exact compactEisensteinStructureMap_smooth p hp⟩
-
-def compactPeriodVariety : Foundations.Scheme.IntegralProjective.IntegralProjectiveVariety :=
-  ⟨compactPeriodSmoothProjectivePresentation b p hp, compactPeriodCurve_isIntegral b p hp⟩
-
-theorem compactPeriodVariety_toOver :
-    (compactPeriodVariety b p hp).toOver = compactPeriodOver b p hp := rfl
 
 private def bidegreeTen : Bidegree 1 := ⟨(1,0), rfl⟩
 
@@ -52,7 +37,6 @@ theorem compactPeriodBetti_F1_eq_holomorphic :
   · exact le_iSup_of_le bidegreeTen
       (le_iSup_of_le (show (1 : ℤ) ≤ (bidegreeTen.val.1 : ℤ) from le_rfl) (le_rfl : hodgePiece C 1 bidegreeTen ≤ _))
 
-#print axioms compactPeriodVariety_toOver
 #print axioms compactPeriodBetti_F1_eq_holomorphic
 
 end

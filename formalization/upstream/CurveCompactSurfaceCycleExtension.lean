@@ -1,4 +1,5 @@
 import MumfordUpstream.ProjectiveSchemeCycleComparison
+import MumfordUpstream.BettiPushforward
 
 /-! Closing an actual open surface family in a smooth projective model
 preserves its coefficients and Betti class on the open. -/

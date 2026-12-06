@@ -1,6 +1,7 @@
 import MumfordUpstream.RelativeRegularLevelChart
 import MumfordUpstream.CubicLineAffineChartAnalytic
 import MumfordUpstream.CubicProjectiveRegularChart
+import MumfordUpstream.CubicBranchCertifiedZariski
 
 /-! Every regular point of a certified cubic line has a relative
 complex hypersurface chart in which projection is the base coordinate. -/
@@ -130,7 +131,7 @@ theorem branchLine_has_joint_analytic_projective_equations
   dsimp only [F]
   rw [eval_fullChartPolynomial,funext (fun i => (hA i s).2),cubicCoefficientTuple_coordinates]
 
-theorem branchLine_regular_has_relativeChart
+theorem branchLine_regular_has_relativeChart_analytic
     {S : Set ℂ} (q : CubicBranchParameter)
     (hGood : ∀ s ∈ S, Function.Injective (branchLineFromWitness q s).points ∧
       (branchLineFromWitness q s).toPlaneParameter ∈ certifiedCubicPlaneParameters)
@@ -141,6 +142,7 @@ theorem branchLine_regular_has_relativeChart
     ∃ (b : Bool) (p : Fin 5) (x : ProjectivePatchIndex p → ℂ) (i : ProjectivePatchIndex p)
       (U : OpenPartialHomeomorph (ℂ × (ProjectivePatchIndex p → ℂ)) (ℂ × (ProjectivePatchIndex p → ℂ))),
       projectivePatchMap b p x = z ∧ (s.val,x) ∈ U.source ∧
+      AnalyticAt ℂ (U : ℂ × (ProjectivePatchIndex p → ℂ) → ℂ × (ProjectivePatchIndex p → ℂ)) (s.val,x) ∧
       AnalyticAt ℂ (U.symm : ℂ × (ProjectivePatchIndex p → ℂ) → ℂ × (ProjectivePatchIndex p → ℂ)) (U (s.val,x)) ∧
       ∀ (t : S) (w : ProjectivePatchIndex p → ℂ), (U (t.val,w)).1 = t.val ∧
         ((U (t.val,w)).2 i = 0 ↔ projectivePatchMap b p w ∈
@@ -192,11 +194,30 @@ theorem branchLine_regular_has_relativeChart
     change L (Pi.single j 1) = 0
     exact h j
   obtain ⟨i,hi⟩ := hi
-  obtain ⟨U,hU,hE,hI⟩ := exists_relativeRegularLevelChart F s.val x i hFa hd hi
-  refine ⟨b,p,x,i,U,hP,hU,hI,fun t w => ⟨(hE (t.val,w)).1,?_⟩⟩
+  obtain ⟨U,hU,hE,hUanalytic,hI⟩ := exists_relativeRegularLevelChart_analytic F s.val x i hFa hd hi
+  refine ⟨b,p,x,i,U,hP,hU,hUanalytic,hI,fun t w => ⟨(hE (t.val,w)).1,?_⟩⟩
   rw [(hE (t.val,w)).2,hF]
   exact (projectivePatchMap_mem_cubicAnalyticLocus_iff (B t) b p w).symm
 
+theorem branchLine_regular_has_relativeChart
+    {S : Set ℂ} (q : CubicBranchParameter)
+    (hGood : ∀ s ∈ S, Function.Injective (branchLineFromWitness q s).points ∧
+      (branchLineFromWitness q s).toPlaneParameter ∈ certifiedCubicPlaneParameters)
+    (s : S) (z : CompactAmbient)
+    (hz : z ∈ cubicAnalyticLocus (coefficients (branchLineFromWitness q s.val).rows (branchLineFromWitness q s.val).gamma))
+    (hJ : z ∉ cubicProjectiveJacobianLocus
+      (coefficients (branchLineFromWitness q s.val).rows (branchLineFromWitness q s.val).gamma)) :
+    ∃ (b : Bool) (p : Fin 5) (x : ProjectivePatchIndex p → ℂ) (i : ProjectivePatchIndex p)
+      (U : OpenPartialHomeomorph (ℂ × (ProjectivePatchIndex p → ℂ)) (ℂ × (ProjectivePatchIndex p → ℂ))),
+      projectivePatchMap b p x = z ∧ (s.val,x) ∈ U.source ∧
+      AnalyticAt ℂ (U.symm : ℂ × (ProjectivePatchIndex p → ℂ) → ℂ × (ProjectivePatchIndex p → ℂ)) (U (s.val,x)) ∧
+      ∀ (t : S) (w : ProjectivePatchIndex p → ℂ), (U (t.val,w)).1 = t.val ∧
+        ((U (t.val,w)).2 i = 0 ↔ projectivePatchMap b p w ∈
+          cubicAnalyticLocus (coefficients (branchLineFromWitness q t.val).rows (branchLineFromWitness q t.val).gamma)) := by
+  obtain ⟨b,p,x,i,U,hP,hU,_,hI,h⟩ := branchLine_regular_has_relativeChart_analytic q hGood s z hz hJ
+  exact ⟨b,p,x,i,U,hP,hU,hI,h⟩
+
+#print axioms branchLine_regular_has_relativeChart_analytic
 #print axioms branchLine_regular_has_relativeChart
 #print axioms branchLine_has_joint_analytic_projective_equations
 

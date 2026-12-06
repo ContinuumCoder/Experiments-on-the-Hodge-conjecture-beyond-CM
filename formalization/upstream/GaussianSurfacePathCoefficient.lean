@@ -1,6 +1,8 @@
 import MumfordUpstream.GaussianHilbertRealizedSurface
-import MumfordUpstream.GaussianHilbertAnchorTransport
+import MumfordUpstream.GaussianNormalizedPointTransport
+import MumfordUpstream.GaussianSurfaceMultisectionSelectedSheet
 import MumfordUpstream.GaussianOddHilbertTransport
+import MumfordUpstream.CurveProjectiveHilbertDimensionProof
 
 /-! The transported class of one chosen surface belongs to the image
 of its own geometric covering coefficient at the comparison fibre. -/
@@ -19,7 +21,7 @@ noncomputable section
 
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
-set_option maxHeartbeats 2200000
+set_option maxHeartbeats 3000000
 
 variable {p : IncidenceIndex → ℂ} (Y : GaussianQuotientFamily p)
 
@@ -60,16 +62,18 @@ private abbrev R (b : ℂ[X]) (c : ℂ) (hc : schemeComplexPoints.underlying (fi
 
 theorem exists_gaussianSurfacePathCoefficient
     {d g : ℂ[X]} (hg : g ≠ 0) (hdg : d ∣ g)
-    (connected : IntegralComplexAnalyticOpenPathConnected)
-    (flatTransport : ClassicalFlatHilbertSurfaceParallelTransport)
+    (hW : Y.W.complexDimension = 5)
     (hSmooth : Smooth (Y.parameter.left ∣_ S d))
+    (hInt : GaussianIntegralPrincipalFibres Y d)
     (hCompact : ContractibleProductChartBasis (f Y d))
     (hMarked : ContractibleProductChartBasis (gaussianPrincipalMarkedInclusion Y d ≫ f Y d))
+    (hProducts : HasBasePreservingProductCharts (f Y d))
     (τ : LocalSystemPathTransport (R₄ Y d)) (hτ : IsLocalSectionTransport τ)
     (T : LocalSystemPathTransport (L Y d)) (hT : IsLocalSectionTransport T)
     (c₀ c₁ : ℂ) (hc₀ : d.eval c₀ ≠ 0) (hc₁ : schemeComplexPoints.underlying (finiteParameterPoint c₁) ∈ S g)
     (F₀ : GaussianSmoothFibre Y c₀) (F₁ : GaussianSmoothFibre Y c₁)
     (Z : DimensionCycleSupport F₀.F 2) (D : GaussianSurfaceMultisection Y F₀ g Z)
+    (hAnchor : GaussianSurfaceMultisectionRetainsAnchor Y D)
     (B : GaussianHilbertRealizedSurface Y hg D)
     (z : (D.completion.cover hg).openCurve) (hz : (D.completion.cover hg).ν z = s g c₁ hc₁)
     (w : directImageStalk (f Y d) 4 (a d c₀ hc₀))
@@ -91,12 +95,17 @@ theorem exists_gaussianSurfacePathCoefficient
           (T.along r ((ST (a d c₀ hc₀)).map (gaussianCompactFourToOdd Y d)
             (toFourthStalk (f Y d) (a d c₀ hc₀) w))) ∈
         ((ST t).map (gaussianSurfaceOddCoefficient Y g (D.completion.cover hg) B.lift.action)).hom.range := by
+  have hSheet := @GaussianSurfaceMultisection.exists_selectedSheet p Y g c₀ F₀ Z D hg c₁ hc₁ z hz
+  let x := hSheet.choose
+  have hx := hSheet.choose_spec.1
+  have hPoint := hSheet.choose_spec.2
+  have hTransport := @exists_gaussianNormalizedPointTransport p Y d g c₀ F₀ Z D
+    (gaussianSurfacePathTotalPaths Y d) (gaussianSurfacePathTotalContractible Y d) (gaussianSurfacePathTotalMetrizable Y d)
+    (J Y d) τ hτ classicalProjectiveHilbertDimension hW hSmooth hInt hCompact hProducts hAnchor
+    hdg c₁ hc₀ hc₁ F₁ x hPoint w hw
+  let r := hTransport.choose
+  have hClass := hTransport.choose_spec
   intro h t t' e₀ ed eg he₀ hed heg
-  have hAnchor := @exists_gaussianHilbertAnchorTransport p Y d g D.1 D.hilbertFamily D.component D.multisection
-    (gaussianSurfacePathTotalPaths Y d) (gaussianSurfacePathTotalContractible Y d)
-    (gaussianSurfacePathTotalMetrizable Y d) (J Y d) τ hτ connected flatTransport hSmooth hdg hg
-    D.completion c₀ c₁ hc₀ hc₁ F₀ F₁ Z D.point D.point_mem D.fibre z hz w hw
-  obtain ⟨x,hx,r,hPoint,hClass⟩ := hAnchor
   let w₄ := toFourthStalk (f Y d) (a d c₀ hc₀) w
   have hRead := gaussianOddHilbertTransport Y hdg c₁ h hc₁ F₁ e₀ ed eg he₀ hed heg hCompact hMarked τ T hτ hT r w₄
   let v := (gaussianOddCoefficientStalkIso Y hdg t).hom

@@ -31,7 +31,7 @@ def nativeWordImage (D : Module.End ℚ (V n A)) : Submodule ℚ (V n A) :=
 
 /-- The multilinear cup of the factorwise degree-one classes in the
 complexification of genuine product cohomology. -/
-def complexNativeWord : MultilinearMap ℂ
+def complexNativeWord : MultilinearMap (by first | exact RingHom.id ℂ | exact ℂ)
     (fun j => ℂ ⊗[ℚ] (A j).variety.rationalCohomology 1) (ℂ ⊗[ℚ] (V n A)) :=
   (coefficientOrderedSlotCup ℂ (finiteProduct n A).variety (n + 1)).compLinearMap
     (fun j => (pullback (factorProjection n A j) 1).baseChange ℂ)
@@ -99,7 +99,7 @@ theorem nativeWordImage_complexification (D : Module.End ℚ (V n A)) :
       let u : U := ⟨D (rationalNativeWord n A (fun j => B j (i j))),
         Submodule.subset_span (Set.mem_range_self _)⟩
       exact ⟨(1 : ℂ) ⊗ₜ[ℚ] u, by rw [LinearMap.baseChange_tmul]; rfl⟩
-    have h := congrArg (fun (G : MultilinearMap ℂ _ _) => G v) hΩ
+    have h := DFunLike.congr_fun hΩ v
     simp only [LinearMap.compMultilinearMap_apply, _root_.zero_apply, f, LinearMap.comp_apply,
       Ω, complexNativeWord_apply] at h
     exact (Submodule.Quotient.mk_eq_zero (p := L)).mp h
@@ -139,7 +139,7 @@ theorem nativeWordImage_complexification_eq_span_basis
       simp only [LinearMap.compMultilinearMap_apply, complexNativeWord_apply, Ω, _root_.zero_apply]
       change Q.mkQ (D.baseChange ℂ (nativeH1ProductClass ℂ n A (fun j => b j (i j)))) = 0
       exact (Submodule.Quotient.mk_eq_zero (p := Q)).mpr (Submodule.subset_span (Set.mem_range_self i))
-    have h := congrArg (fun (G : MultilinearMap ℂ _ _) => G v) he
+    have h := DFunLike.congr_fun he v
     simp only [LinearMap.compMultilinearMap_apply, _root_.zero_apply, f, LinearMap.comp_apply,
       Ω, complexNativeWord_apply] at h
     exact (Submodule.Quotient.mk_eq_zero (p := Q)).mp h

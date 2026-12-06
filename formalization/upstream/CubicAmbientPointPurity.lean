@@ -26,6 +26,14 @@ private abbrev Ab := AddCommGrpCat.{0}
 private abbrev UQ : ModuleCat.{0} ℚ ⥤ Ab := forget₂ _ _
 private abbrev I := SingularFlasqueModel.Singular.rationalConstantInjectiveComplex ambientTop
 
+local instance ambientPointSupportAdditive (U : Opens ambientTop) :
+    (DerivedSections.TopCat.Sheaf.sheafSectionsSupportedOutside ambientTop U).Additive where
+  map_add := by
+    intro F G f g
+    apply (cancel_mono (kernel.ι _)).1
+    rw [Preadditive.add_comp]
+    simp [DerivedSections.TopCat.Sheaf.sheafSectionsSupportedOutside,Preadditive.comp_add]
+
 private abbrev supported (U : Opens ambientTop) :=
   ((DerivedSections.TopCat.Sheaf.sheafSectionsSupportedOutside ambientTop U).mapHomologicalComplex (.up ℤ)).obj I
 
@@ -47,6 +55,8 @@ theorem ambientFiniteSupportCohomologySheaf_isZero (S : Set ambientTop) (hS : S.
     intro W hxW
     let V := U ⊓ W
     refine ⟨V, inf_le_right, ⟨hx, hxW⟩, ?_⟩
+    let : (DerivedSectionsLocalization.TopCat.Sheaf.supportEvaluation ambientTop V).Additive :=
+      ⟨by intros; rfl⟩
     let S := (((DerivedSectionsLocalization.TopCat.Sheaf.supportEvaluation ambientTop V).mapHomologicalComplex
       (.up ℤ)).obj K).sc (n : ℤ)
     exact S.isZero_homology_of_isZero_X₂
@@ -59,9 +69,11 @@ private theorem nestedSupportShortExact {U V : Opens ambientTop} (h : V ≤ U) :
   apply HomologicalComplex.shortExact_of_degreewise_shortExact
   intro n
   let F := I.X n
+  let : Injective (I.X n) :=
+    SingularFlasqueModel.Singular.rationalConstantInjectiveComplex_injective ambientTop n
   change (NestedLocalization.TopCat.Sheaf.nestedSupportRestrictionShortComplex ambientTop h F).ShortExact
   rw [NestedLocalization.TopCat.Sheaf.nestedSupportRestrictionShortComplex_eq]
-  let : F.IsFlasque := InjectiveFlasque.TopCat.injective_isFlasque ambientTop F
+  let : F.IsFlasque := InjectiveFlasque.TopCat.injective_isFlasque ambientTop (I.X n)
   let : Epi ((DerivedSections.TopCat.Sheaf.toOpenRestrictionPushforward ambientTop U).app F) :=
     DerivedSectionsLocalization.TopCat.Sheaf.toOpenRestrictionPushforward_epi ambientTop U F
   exact OAI.CategoryTheory.Abelian.KernelCompositionShortExact.kernelFactorizationShortComplex_shortExact _ _ _ _

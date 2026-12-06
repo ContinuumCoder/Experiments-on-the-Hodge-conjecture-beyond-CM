@@ -1,7 +1,7 @@
-import MumfordUpstream.GaussianCofiniteTateFibres
+import MumfordUpstream.GaussianTateViaRegularCubic
 import MumfordUpstream.GaussianRationalSmoothFibre
 import MumfordUpstream.ProjectiveCurveSNCProductCharts
-import MumfordUpstream.GaussianSmoothGeometricIntegral
+import MumfordUpstream.GaussianPointedSurfaceMultisections
 
 /-! The actual Tate quotient admits a basis from surfaces that spread in
 the relative Hilbert scheme, over the same principal base as the Leray
@@ -11,6 +11,7 @@ namespace MumfordUpstream.GaussianWeierstrassGraphComparison
 
 open AlgebraicGeometry CategoryTheory Set Polynomial
 open Mumford.Betti Mumford.Cubic Mumford.CubicPlaneConfiguration
+open Mumford.Coniveau (ProjectiveBoundaryLocalizationDegreeFive)
 open MumfordUpstream.CubicAmbientTopology MumfordUpstream.CubicAlgebraicDivisorGlobal
 open MumfordUpstream.GaussianCompactCubicChart
 open MumfordUpstream.GaussianWeierstrassScheme
@@ -32,14 +33,14 @@ variable {p : IncidenceIndex → ℂ} (Y : GaussianQuotientFamily p)
 def GaussianPrincipalSurfaceBasis : Prop :=
   ∃ (g : ℂ[X]), g ≠ 0 ∧ Polynomial.X ∣ g ∧
     Smooth (Y.parameter.left ∣_ (gaussianPrincipalParameterOpen g).opensRange) ∧
-    GeometricallyIntegral (Y.parameter.left ∣_ (gaussianPrincipalParameterOpen g).opensRange) ∧
     (∀ c : ℂ, g.eval c ≠ 0 → Nonempty (GaussianSmoothFibre Y c)) ∧
     ContractibleProductChartBasis (gaussianPrincipalRestrictedMap Y g) ∧
     ContractibleProductChartBasis (gaussianPrincipalMarkedInclusion Y g ≫ gaussianPrincipalRestrictedMap Y g) ∧
+    Mumford.CurveFiberStalk.HasBasePreservingProductCharts (gaussianPrincipalRestrictedMap Y g) ∧
     ∃ (c : ℂ) (_ : g.eval c ≠ 0) (F : GaussianSmoothFibre Y c)
       (n : ℕ) (T : Fin n → DimensionCycleSupport F.F 2),
       let v := fun i => gaussianActualFibreOddRestriction Y c F (T i).rationalCycleClass
-      LinearIndependent ℚ v ∧ Submodule.span ℚ (range v) = ⊤ ∧ ∀ i, SurfaceHilbertMultisection F (T i)
+      LinearIndependent ℚ v ∧ Submodule.span ℚ (range v) = ⊤ ∧ ∀ i, PointedSurfaceHilbertMultisection F (T i)
 
 /-- The choice of very general parameter for the Hilbert scheme is made
 after the certified affine open has been selected and on that same open. -/
@@ -48,12 +49,11 @@ theorem exists_gaussianPrincipalTateHilbertBasis
     (hp : Function.Injective p)
     (smooth : GenericSmoothnessOverComplexProjectiveLine) (density : GeneralFibreOpenDensity)
     (reduced : SmoothComplexSchemeIsReduced) (dim : DimensionOfDominantSmoothProjectiveCurveFibre)
-    (constancy : SmoothProperGeometricConnectedness)
-    (fano : SmoothQuarticDoubleSolidModel) (ghs : RationalConnectivityFromAffineGeneralFibres)
     (isotopy : ProjectiveSNCIsotopy) (conteMurre : ConteMurreForRationallyConnectedFourfolds)
-    (H : AbsoluteIntersectionHodgeReadout) (MHS : DeligneSmoothWeightFour)
-    (saito : SaitoProjectiveIntersectionRestriction H MHS)
-    (resolve : ProjectiveCommonMarkedResolution) (decomp : IsolatedFourfoldDecompositionImage)
+    (H : AbsoluteIntersectionHodgeReadout)
+    (saito : SaitoRegularCubicHodgeRestriction H)
+    (loc : ProjectiveBoundaryLocalizationDegreeFive)
+    (polarize : RationallyConnectedFourfoldMiddlePolarization)
     (bad : Set ℂ) (hBad : bad.Finite)
     (hCubic : ∀ c ∉ bad,
       let q := gaussianCubicParameter p c
@@ -64,8 +64,8 @@ theorem exists_gaussianPrincipalTateHilbertBasis
         cubicFamilyIH4Sign q x = -x → x ∈ (cubicFamilyHodgeOfSaito H q).hodgeClasses 2) :
     GaussianPrincipalSurfaceBasis Y := by
   classical
-  obtain ⟨d,hd,_,hF⟩ := exists_gaussianRationalSmoothFibres Y fano ghs smooth density reduced dim hp hW 1 one_ne_zero
-  obtain ⟨g,hg,hdg,hX,hAvoid,hSmooth,hCompact,hMarked⟩ :=
+  obtain ⟨d,hd,_,hF⟩ := exists_gaussianRationalSmoothFibres Y smooth density reduced dim hp hW 1 one_ne_zero
+  obtain ⟨g,hg,hdg,hX,hAvoid,hSmooth,hCompact,hMarked,hProducts⟩ :=
     gaussianSNC_principalProductCharts_avoiding isotopy Y D smooth d hd bad hBad
   have hEval (c : ℂ) (hc : g.eval c ≠ 0) : d.eval c ≠ 0 := by
     obtain ⟨e,he⟩ := hdg
@@ -93,19 +93,18 @@ theorem exists_gaussianPrincipalTateHilbertBasis
     (E c hc).hom.hom.comp (gaussianActualFibreOddRestriction Y c (F c hc))
   have hQ (c : ℂ) (hc : g.eval c ≠ 0) : ((F c hc).F.rationalHodgeClasses 2).map (q c hc) = ⊤ := by
     obtain ⟨hn,hJ,hI,hType⟩ := hCubic c (hAvoid c hc)
-    have h := gaussianActualFibreOddRestriction_map_hodgeClasses_of_cubic Y c hp hn hJ hI H MHS
-      saito resolve decomp hType (F c hc)
+    have h := gaussianActualFibreOddRestriction_tate_via_regularCubic Y c hp hn hJ hI H
+      saito loc hType polarize (F c hc)
     change ((F c hc).F.rationalHodgeClasses 2).map ((E c hc).hom.hom.comp _) = _
     rw [Submodule.map_comp,h,Submodule.map_top]
     exact LinearMap.range_eq_top.mpr (ModuleCat.epi_iff_surjective (E c hc).hom |>.mp inferInstance)
-  obtain ⟨c,hc,n,T,hInd,hSpan,hSpread⟩ := exists_gaussianSurfaceBasisWithHilbertMultisections Y g hg
+  obtain ⟨c,hc,n,T,hInd,hSpan,hSpread⟩ := exists_gaussianPointedSurfaceBasis Y g hg
     conteMurre F L q hQ
   let e := (E c hc).toLinearEquiv
   let y (i : Fin n) := gaussianActualFibreOddRestriction Y c (F c hc) (T i).rationalCycleClass
   have hImage (i : Fin n) : q c hc (T i).rationalCycleClass = e (y i) := rfl
   have hFib (c : ℂ) (hc : g.eval c ≠ 0) : Nonempty (GaussianSmoothFibre Y c) := ⟨F c hc⟩
-  have hGeo := gaussianSmoothPrincipalRestriction_geometricallyIntegral constancy Y g hg hSmooth hFib
-  refine ⟨g,hg,hX,hSmooth,hGeo,hFib,hCompact,hMarked,c,hc,F c hc,n,T,?_,?_,hSpread⟩
+  refine ⟨g,hg,hX,hSmooth,hFib,hCompact,hMarked,hProducts,c,hc,F c hc,n,T,?_,?_,hSpread⟩
   · change LinearIndependent ℚ y
     have heq : e.symm.toLinearMap ∘ (fun i => q c hc (T i).rationalCycleClass) = y := by
       funext i

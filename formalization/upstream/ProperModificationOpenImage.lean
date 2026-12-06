@@ -1,4 +1,4 @@
-import MumfordUpstream.GaussianMarkedGraphSupport
+import MumfordUpstream.ComplexPointPullback
 import MumfordUpstream.ProperOpenPushPull
 
 /-! The image of compact Betti cohomology on a common open is
@@ -49,14 +49,19 @@ private theorem chartIso_comp {A B : TopCat.{0}} (j : A ⟶ B) (hj : IsOpenEmbed
     (U : Opens B) (hU : range j = (U : Set _)) :
     (chartIso j hj U hU).hom ≫ U.inclusion' = j := rfl
 
-theorem restriction_range_eq_of_marked_properModification {X Y : Variety} {S : CS}
+/-- Restriction of the normalized pushforward along a proper modification
+agrees with restriction on the marked open. -/
+theorem restriction_eq_normalized_pushforward_of_marked_properModification
+    {X Y : Variety} {S : CS}
     (f : X.toOver ⟶ Y.toOver) (i : S ⟶ X.toOver) (j : S ⟶ Y.toOver)
     [IsOpenImmersion i.left] [IsOpenImmersion j.left]
     (hSquare : IsPullback (𝟙 S.left) i.left j.left f.left) (hProper : IsProper f.left)
     (hη : f.left (genericPoint X.carrier) = genericPoint Y.carrier)
     (hDegree : f.left.residueDegree (genericPoint X.carrier) ≠ 0)
-    (n m : ℕ) (hX : n + m = 2 * X.complexDimension) (hY : n + m = 2 * Y.complexDimension) :
-    (pull (points i) n).hom.range = (pull (points j) n).hom.range := by
+    (n m : ℕ) (hX : n + m = 2 * X.complexDimension) (hY : n + m = 2 * Y.complexDimension)
+    (x : X.rationalCohomology n) :
+    pull (points j) n ((f.left.residueDegree (genericPoint X.carrier) : ℚ)⁻¹ •
+      pushforward f n n m hX hY x) = pull (points i) n x := by
   have hcomp : i ≫ f = j := Over.OverMorphism.ext (hSquare.w.symm.trans (Category.id_comp _))
   let M := TopCat.of X.analyticSpace
   let N := TopCat.of Y.analyticSpace
@@ -69,45 +74,55 @@ theorem restriction_range_eq_of_marked_properModification {X Y : Variety} {S : C
   have hPoints : i' ≫ f' = j' := by
     change points i ≫ points f = points j
     rw [← schemeComplexPointsFunctor.map_comp, hcomp]
-  change (pull i' n).hom.range = (pull j' n).hom.range
+  let V : Opens N := ⟨range j', hj'.isOpen_range⟩
+  let U : Opens M := (Opens.map f').obj V
+  let a : TopCat.of U ⟶ TopCat.of V := inverseImageOpenMap f' V
+  have hU : range i' = U.1 := complexPoint_range_eq_preimage_of_pullback (𝟙 S) i j f hSquare
+  let e := chartIso i' hi' U hU
+  let e' := chartIso j' hj' V rfl
+  have he : e.hom ≫ U.inclusion' = i' := chartIso_comp i' hi' U hU
+  have he' : e'.hom ≫ V.inclusion' = j' := chartIso_comp j' hj' V rfl
+  let z := pull e'.inv n (pull i' n x)
+  have hz : pull e'.hom n z = pull i' n x := by
+    change pull e'.hom n (pull e'.inv n _) = _
+    rw [pull_comp, e'.hom_inv_id, pull_id]
+  have hLift : e.hom ≫ a = e'.hom := by
+    apply TopCat.hom_ext
+    apply ContinuousMap.ext
+    intro u
+    apply Subtype.ext
+    exact ConcreteCategory.congr_hom hPoints u
+  have hlift : pull U.inclusion' n x = pull a n z := by
+    apply pull_iso_injective e n
+    exact (pull_comp e.hom U.inclusion' n x).trans ((congrArg (fun g => pull g n x) he).trans
+      (hz.symm.trans ((congrArg (fun g => pull g n z) hLift.symm).trans (pull_comp e.hom a n z).symm)))
+  let x' := (f.left.residueDegree (genericPoint X.carrier) : ℚ)⁻¹ • pushforward f n n m hX hY x
+  have hx' : pull V.inclusion' n x' = z :=
+    restrict_normalized_pushforward_of_openLift f V (pointsMap f).hom.continuous.isProperMap
+      (inverseImageOpenMap_isProperMap_of_compact (pointsMap f) V) hProper hη n m hX hY hDegree x z hlift
+  exact (congrArg (fun g => pull g n x') he'.symm).trans
+    ((pull_comp e'.hom V.inclusion' n x').symm.trans ((congrArg (pull e'.hom n) hx').trans hz))
+
+theorem restriction_range_eq_of_marked_properModification {X Y : Variety} {S : CS}
+    (f : X.toOver ⟶ Y.toOver) (i : S ⟶ X.toOver) (j : S ⟶ Y.toOver)
+    [IsOpenImmersion i.left] [IsOpenImmersion j.left]
+    (hSquare : IsPullback (𝟙 S.left) i.left j.left f.left) (hProper : IsProper f.left)
+    (hη : f.left (genericPoint X.carrier) = genericPoint Y.carrier)
+    (hDegree : f.left.residueDegree (genericPoint X.carrier) ≠ 0)
+    (n m : ℕ) (hX : n + m = 2 * X.complexDimension) (hY : n + m = 2 * Y.complexDimension) :
+    (pull (points i) n).hom.range = (pull (points j) n).hom.range := by
   apply le_antisymm
   · rintro _ ⟨x,rfl⟩
-    let V : Opens N := ⟨range j', hj'.isOpen_range⟩
-    let U : Opens M := (Opens.map f').obj V
-    let a : TopCat.of U ⟶ TopCat.of V := inverseImageOpenMap f' V
-    have hU : range i' = U.1 := complexPoint_range_eq_preimage_of_pullback (𝟙 S) i j f hSquare
-    let e := chartIso i' hi' U hU
-    let e' := chartIso j' hj' V rfl
-    have he : e.hom ≫ U.inclusion' = i' := chartIso_comp i' hi' U hU
-    have he' : e'.hom ≫ V.inclusion' = j' := chartIso_comp j' hj' V rfl
-    let z := pull e'.inv n (pull i' n x)
-    have hz : pull e'.hom n z = pull i' n x := by
-      change pull e'.hom n (pull e'.inv n _) = _
-      rw [pull_comp,e'.hom_inv_id,pull_id]
-    have hLift : e.hom ≫ a = e'.hom := by
-      apply TopCat.hom_ext
-      apply ContinuousMap.ext
-      intro u
-      apply Subtype.ext
-      exact ConcreteCategory.congr_hom hPoints u
-    have hlift : pull U.inclusion' n x = pull a n z := by
-      apply pull_iso_injective e n
-      exact (pull_comp e.hom U.inclusion' n x).trans ((congrArg (fun g => pull g n x) he).trans
-        (hz.symm.trans ((congrArg (fun g => pull g n z) hLift.symm).trans (pull_comp e.hom a n z).symm)))
-    let x' := (f.left.residueDegree (genericPoint X.carrier) : ℚ)⁻¹ • pushforward f n n m hX hY x
-    have hx' : pull V.inclusion' n x' = z :=
-      restrict_normalized_pushforward_of_openLift f V (pointsMap f).hom.continuous.isProperMap
-        (inverseImageOpenMap_isProperMap_of_compact (pointsMap f) V) hProper hη n m hX hY hDegree x z hlift
-    refine ⟨x',?_⟩
-    change pull j' n x' = pull i' n x
-    exact (congrArg (fun g => pull g n x') he'.symm).trans
-      ((pull_comp e'.hom V.inclusion' n x').symm.trans ((congrArg (pull e'.hom n) hx').trans hz))
+    exact ⟨_, restriction_eq_normalized_pushforward_of_marked_properModification f i j hSquare
+      hProper hη hDegree n m hX hY x⟩
   · rintro _ ⟨y,rfl⟩
     refine ⟨pullback f n y,?_⟩
-    change pull i' n (pull f' n y) = pull j' n y
-    exact (pull_comp i' f' n y).trans
-      (congrArg (fun z => pull z n y) hPoints)
+    have hcomp : i ≫ f = j := Over.OverMorphism.ext (hSquare.w.symm.trans (Category.id_comp _))
+    have hPoints : points i ≫ points f = points j := by
+      rw [← schemeComplexPointsFunctor.map_comp, hcomp]
+    exact (pull_comp (points i) (points f) n y).trans (congrArg (fun z => pull z n y) hPoints)
 
+#print axioms restriction_eq_normalized_pushforward_of_marked_properModification
 #print axioms restriction_range_eq_of_marked_properModification
 
 end

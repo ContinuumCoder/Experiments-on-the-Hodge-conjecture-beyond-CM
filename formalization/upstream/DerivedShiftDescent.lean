@@ -73,6 +73,27 @@ theorem commShift_of_normalizedUnit
 
 #print axioms commShift_of_normalizedUnit
 
+section EssentiallySurjectiveSource
+
+variable {B : Type*} [Category B] [HasShift B ℤ]
+  (P : B ⥤ D) [P.CommShift ℤ] [P.EssSurj]
+  {F₀ F₁ : D ⥤ V} [F₀.CommShift ℤ] [F₁.CommShift ℤ]
+  (t : F₀ ⟶ F₁) [NatTrans.CommShift (Functor.whiskerLeft P t) ℤ]
+include P
+
+/-- Shift compatibility can be checked on an essentially surjective
+family of models. -/
+theorem commShift_of_essSurj_whiskering : NatTrans.CommShift t ℤ := by
+  let u := 𝟙 (P ⋙ F₀)
+  have he : u ≫ Functor.whiskerLeft P t = Functor.whiskerLeft P t := Category.id_comp _
+  let : NatTrans.CommShift (u ≫ Functor.whiskerLeft P t) ℤ := he.symm ▸ inferInstance
+  exact commShift_of_normalizedUnit P (P ⋙ F₀) F₀ F₁ u t fun _ X =>
+    ⟨P.objPreimage X, ⟨P.objObjPreimageIso X⟩, inferInstanceAs (Epi (𝟙 _))⟩
+
+#print axioms commShift_of_essSurj_whiskering
+
+end EssentiallySurjectiveSource
+
 section FaithfulTarget
 
 variable {B : Type*} [Category B] [HasShift B ℤ]

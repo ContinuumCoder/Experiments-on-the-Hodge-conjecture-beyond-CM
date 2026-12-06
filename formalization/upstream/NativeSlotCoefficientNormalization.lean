@@ -25,8 +25,8 @@ private abbrev H1coeff (X : Variety) := K ⊗[ℚ] X.rationalCohomology 1
 /-- The ordered actual cup of degree-one Betti classes over the coefficient
 field of the marked period. -/
 def coefficientOrderedSlotCup (X : Variety) : (n : ℕ) →
-    MultilinearMap K (fun _ : Fin n => H1coeff K X) (K ⊗[ℚ] X.rationalCohomology n)
-  | 0 => MultilinearMap.constOfIsEmpty K (fun _ : Fin 0 => H1coeff K X)
+    MultilinearMap (by first | exact RingHom.id K | exact K) (fun _ : Fin n => H1coeff K X) (K ⊗[ℚ] X.rationalCohomology n)
+  | 0 => MultilinearMap.constOfIsEmpty (by first | exact RingHom.id K | exact K) (fun _ : Fin 0 => H1coeff K X)
       ((1 : K) ⊗ₜ[ℚ] Cycles.Functoriality.UnitCap.cohomologyUnit X)
   | n + 1 => ((coefficientBettiCup K (TopCat.of X.analyticSpace) n 1).compMultilinearMap
       (coefficientOrderedSlotCup X n)).uncurryRight
@@ -47,7 +47,7 @@ theorem coefficientOrderedSlotCup_rational (X : Variety) (n : ℕ)
     rfl
 
 private def nativeH1ProductMultilinear : (n : ℕ) → (A : Fin (n + 1) → AbelianVariety) →
-    MultilinearMap K (fun i => H1coeff K (A i).variety) (K ⊗[ℚ] (finiteProduct n A).variety.rationalCohomology (n + 1))
+    MultilinearMap (by first | exact RingHom.id K | exact K) (fun i => H1coeff K (A i).variety) (K ⊗[ℚ] (finiteProduct n A).variety.rationalCohomology (n + 1))
   | 0, A => by
     refine MultilinearMap.mk' (fun v => v 0) ?_ ?_
     · intro v i x y
@@ -65,7 +65,7 @@ private def nativeH1ProductMultilinear : (n : ℕ) → (A : Fin (n + 1) → Abel
     let Q := coefficientNativeExternalCup K X Y 1 (n + 1)
     let t := (degreeCast Z (by omega : 1 + (n + 1) = n + 2)).baseChange K
     let G := nativeH1ProductMultilinear n (fun i => A i.succ)
-    let P : H1coeff K X →ₗ[K] MultilinearMap K (fun i : Fin (n + 1) => H1coeff K (A i.succ).variety)
+    let P : H1coeff K X →ₗ[K] MultilinearMap (by first | exact RingHom.id K | exact K) (fun i : Fin (n + 1) => H1coeff K (A i.succ).variety)
         (K ⊗[ℚ] Z.rationalCohomology (n + 2)) :=
       { toFun := fun v => (t.comp (Q v)).compMultilinearMap G
         map_add' := by
@@ -113,7 +113,7 @@ theorem nativeH1ProductClass_eq_coefficientOrderedSlotCup (n : ℕ) (A : Fin (n 
     intro w
     simp only [P, Q, Basis.baseChange_apply, nativeH1ProductMultilinear_apply, MultilinearMap.compLinearMap_apply,
       LinearMap.baseChange_tmul, nativeH1ProductClass_on_rational, coefficientOrderedSlotCup_rational]
-  have hw := congrArg (fun (t : MultilinearMap K _ _) => t v) h
+  have hw := DFunLike.congr_fun h v
   simpa only [P, Q, nativeH1ProductMultilinear_apply, MultilinearMap.compLinearMap_apply] using hw
 
 #print axioms nativeH1ProductClass_eq_coefficientOrderedSlotCup

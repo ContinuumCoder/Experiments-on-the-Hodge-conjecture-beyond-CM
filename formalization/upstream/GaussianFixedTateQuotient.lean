@@ -1,3 +1,4 @@
+import OAI.AlgebraicTopology.DeRham.Comparison.RationalHodgeClasses
 import MumfordUpstream.GaussianFixedCubicRestriction
 import MumfordUpstream.GaussianCompactFibrePointSign
 import Mumford.OddHodgeQuotientLift
@@ -58,7 +59,7 @@ weight four from the smooth compact model, and compatibility of the
 intersection-cohomology restriction with Hodge classes on the smooth
 open. The odd lift and passage to the image quotient are checked here. -/
 theorem gaussianFixedOddQuotient_hodgeLifts
-    (resolution : ProjectiveCommonMarkedResolution) (decomp : IsolatedFourfoldDecompositionImage)
+    (decomp : IsolatedFourfoldDecompositionImage)
     (hZ : IsIntegral (cubicDivisorScheme (A p r)))
     (hT : IsIntegral (T p r).left) (hAff : IsAffine (T p r).left)
     (W : Variety) (hW : W.complexDimension = 4) (v : T p r ⟶ W.toOver) [IsOpenImmersion v.left]
@@ -77,7 +78,7 @@ theorem gaussianFixedOddQuotient_hodgeLifts
   have hB : (cubicFamilyIH4Sign (q p r)).toLinearMap.comp (cubicFamilyIH4Sign (q p r)).toLinearMap =
       LinearMap.id := LinearMap.ext (cubicFamilyIH4Sign_involutive (q p r))
   have hImage : (res v).range ≤ (gaussianFixedIHRestriction p hp r hJ).range :=
-    gaussianFixedRestriction_range_le_cubicIH p hp r hJ resolution decomp hZ hT hAff W hW v
+    gaussianFixedRestriction_range_le_cubicIH p hp r hJ decomp hZ hT hAff W hW v
   exact hodge_surjects_onto_odd_restrictionImage (res d) (cubicFamilyIH4Sign (q p r)).toLinearMap
     (res (σ p r)) (res v) (gaussianFixedIHRestriction p hp r hJ) (res_involution d hd) hB hA hDeck
     hImage (W.rationalHodgeClasses 2) middleLowestWeight (fun x hx => hPreserve x (hType x hx)) hStrict

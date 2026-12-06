@@ -2,6 +2,7 @@ import OAI.AlgebraicGeometry.Cycles.Functoriality.AnalyticRestriction
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
 import MumfordUpstream.CurveProjectiveHilbertFamilies
 import MumfordUpstream.ClosedImmersionComplexPointRange
+import MumfordUpstream.IntegralComplexAnalyticOpenPaths
 
 /-! A path between two classifying points in a dominating complex
 Hilbert component can be taken over a specified algebraic open. -/
@@ -26,6 +27,10 @@ complex variety is path connected. -/
 def IntegralComplexAnalyticOpenPathConnected : Prop :=
   ∀ (P : CS) (_ : IsIntegral P.left) (_ : LocallyOfFiniteType P.hom) (V : P.left.Opens),
     Nonempty (schemeAnalyticOpen P V) → Nonempty (PathConnectedSpace (schemeAnalyticOpen P V))
+
+theorem integralComplexAnalyticOpenPathConnected : IntegralComplexAnalyticOpenPathConnected :=
+  fun P hI hFT V hV =>
+    ⟨IntegralComplexAnalyticOpenPaths.integralComplexAnalyticOpen_pathConnected P hI hFT V hV⟩
 
 /-- Apply analytic path connectedness to the open of the actual
 integral component lying over the selected parameter open. -/
