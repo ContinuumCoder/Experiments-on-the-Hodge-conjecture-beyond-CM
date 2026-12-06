@@ -8,7 +8,7 @@ The papers on Mumford, O’Grady and generalized Kummer varieties use cyclic cov
 | --- | --- | --- |
 | *Exceptional Hodge Classes on Mumford Fourfolds* | [Read](papers/mumford-fourfolds.pdf) | [Source](papers/mumford-fourfolds.tex) |
 | *Hodge Classes on Powers of Generalized Kummer and O’Grady Varieties* | [Read](papers/generalized-kummer-varieties.pdf) | [Source](papers/generalized-kummer-varieties.tex) |
-| *Elliptic-Elliptic Surfaces Hide K3 Surfaces, as the Hodge Conjecture Predicts* | [Read](papers/elliptic-elliptic-surfaces-k3.pdf) | [Source](papers/elliptic-elliptic-surfaces-k3.tex) |
+| *Elliptic-Elliptic Surfaces Hide K3 Surfaces, as the Hodge Conjecture Predicts* · [DOI 10.13140/RG.2.2.20043.43046](https://doi.org/10.13140/RG.2.2.20043.43046) | [Read](papers/elliptic-elliptic-surfaces-k3.pdf) | [Source](papers/elliptic-elliptic-surfaces-k3.tex) |
 
 ### Lean formalization 1.0 for the conductor-seven Mumford fourfold
 
