@@ -2,7 +2,7 @@ PDFLATEX ?= pdflatex
 PYTHON ?= python3
 
 BUILD_DIR := build
-PAPER_NAMES := mumford-fourfolds generalized-kummer-varieties
+PAPER_NAMES := mumford-fourfolds generalized-kummer-varieties elliptic-elliptic-surfaces-k3
 PAPER_PDFS := $(PAPER_NAMES:%=$(BUILD_DIR)/%.pdf)
 
 .PHONY: all papers check
